@@ -311,6 +311,14 @@ func init() {
             "computed": true
           },
           {
+            "name": "ignore_body_changes",
+            "type": [
+              "list",
+              "string"
+            ],
+            "optional": true
+          },
+          {
             "name": "ignore_casing",
             "type": "bool",
             "optional": true,
@@ -700,6 +708,19 @@ func init() {
             "optional": true
           },
           {
+            "name": "sensitive_body",
+            "type": "dynamic",
+            "optional": true
+          },
+          {
+            "name": "sensitive_body_version",
+            "type": [
+              "map",
+              "string"
+            ],
+            "optional": true
+          },
+          {
             "name": "sensitive_output",
             "type": "dynamic",
             "computed": true,
@@ -829,6 +850,25 @@ func init() {
               "map",
               "string"
             ],
+            "optional": true
+          },
+          {
+            "name": "read_override",
+            "nested_type": {
+              "Attributes": [
+                {
+                  "name": "action",
+                  "type": "string",
+                  "required": true
+                },
+                {
+                  "name": "method",
+                  "type": "string",
+                  "required": true
+                }
+              ],
+              "Nesting": 1
+            },
             "optional": true
           },
           {
@@ -1002,6 +1042,104 @@ func init() {
             "name": "tenant_id",
             "type": "string",
             "computed": true
+          }
+        ],
+        "block_types": [
+          {
+            "type_name": "timeouts",
+            "block": {
+              "attributes": [
+                {
+                  "name": "read",
+                  "type": "string",
+                  "optional": true
+                }
+              ]
+            },
+            "nesting_mode": 1
+          }
+        ]
+      }
+    },
+    "azapi_data_plane_resource": {
+      "block": {
+        "attributes": [
+          {
+            "name": "body",
+            "type": "dynamic",
+            "computed": true
+          },
+          {
+            "name": "id",
+            "type": "string",
+            "computed": true
+          },
+          {
+            "name": "name",
+            "type": "string",
+            "optional": true,
+            "computed": true
+          },
+          {
+            "name": "output",
+            "type": "dynamic",
+            "computed": true
+          },
+          {
+            "name": "parent_id",
+            "type": "string",
+            "required": true
+          },
+          {
+            "name": "response_export_values",
+            "type": "dynamic",
+            "optional": true
+          },
+          {
+            "name": "retry",
+            "nested_type": {
+              "Attributes": [
+                {
+                  "name": "error_message_regex",
+                  "type": [
+                    "list",
+                    "string"
+                  ],
+                  "required": true
+                },
+                {
+                  "name": "interval_seconds",
+                  "type": "number",
+                  "optional": true,
+                  "computed": true
+                },
+                {
+                  "name": "max_interval_seconds",
+                  "type": "number",
+                  "optional": true,
+                  "computed": true
+                },
+                {
+                  "name": "multiplier",
+                  "type": "number",
+                  "optional": true,
+                  "computed": true
+                },
+                {
+                  "name": "randomization_factor",
+                  "type": "number",
+                  "optional": true,
+                  "computed": true
+                }
+              ],
+              "Nesting": 1
+            },
+            "optional": true
+          },
+          {
+            "name": "type",
+            "type": "string",
+            "required": true
           }
         ],
         "block_types": [
@@ -1512,5 +1650,5 @@ func init() {
         fmt.Fprintf(os.Stderr, "unmarshalling the provider schema (azapi): %s", err)
 		os.Exit(1)
 	}
-    ProviderSchemaInfo.Version = "2.10.0"
+    ProviderSchemaInfo.Version = "2.13.0"
 }

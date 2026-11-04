@@ -827,273 +827,6 @@ func init() {
         ]
       }
     },
-    "azurerm_ai_services": {
-      "block": {
-        "attributes": [
-          {
-            "name": "custom_subdomain_name",
-            "type": "string",
-            "optional": true,
-            "force_new": true
-          },
-          {
-            "name": "endpoint",
-            "type": "string",
-            "computed": true,
-            "force_new": false
-          },
-          {
-            "name": "fqdns",
-            "type": [
-              "list",
-              "string"
-            ],
-            "optional": true,
-            "force_new": false
-          },
-          {
-            "name": "local_authentication_enabled",
-            "type": "bool",
-            "optional": true,
-            "default": true,
-            "force_new": false
-          },
-          {
-            "name": "location",
-            "type": "string",
-            "required": true,
-            "force_new": true
-          },
-          {
-            "name": "name",
-            "type": "string",
-            "required": true,
-            "force_new": true
-          },
-          {
-            "name": "outbound_network_access_restricted",
-            "type": "bool",
-            "optional": true,
-            "default": false,
-            "force_new": false
-          },
-          {
-            "name": "primary_access_key",
-            "type": "string",
-            "computed": true,
-            "sensitive": true,
-            "force_new": false
-          },
-          {
-            "name": "public_network_access",
-            "type": "string",
-            "optional": true,
-            "default": "Enabled",
-            "force_new": false
-          },
-          {
-            "name": "resource_group_name",
-            "type": "string",
-            "required": true,
-            "force_new": true
-          },
-          {
-            "name": "secondary_access_key",
-            "type": "string",
-            "computed": true,
-            "sensitive": true,
-            "force_new": false
-          },
-          {
-            "name": "sku_name",
-            "type": "string",
-            "required": true,
-            "force_new": false
-          },
-          {
-            "name": "tags",
-            "type": [
-              "map",
-              "string"
-            ],
-            "optional": true,
-            "force_new": false
-          }
-        ],
-        "block_types": [
-          {
-            "type_name": "customer_managed_key",
-            "block": {
-              "attributes": [
-                {
-                  "name": "identity_client_id",
-                  "type": "string",
-                  "optional": true,
-                  "force_new": false
-                },
-                {
-                  "name": "key_vault_key_id",
-                  "type": "string",
-                  "optional": true,
-                  "computed": true,
-                  "force_new": false,
-                  "exactly_one_of": [
-                    "customer_managed_key.0.managed_hsm_key_id",
-                    "customer_managed_key.0.key_vault_key_id"
-                  ]
-                },
-                {
-                  "name": "managed_hsm_key_id",
-                  "type": "string",
-                  "optional": true,
-                  "computed": true,
-                  "force_new": false,
-                  "exactly_one_of": [
-                    "customer_managed_key.0.managed_hsm_key_id",
-                    "customer_managed_key.0.key_vault_key_id"
-                  ]
-                }
-              ]
-            },
-            "nesting_mode": 2,
-            "max_items": 1,
-            "required": false,
-            "optional": true,
-            "computed": false,
-            "force_new": false
-          },
-          {
-            "type_name": "identity",
-            "block": {
-              "attributes": [
-                {
-                  "name": "identity_ids",
-                  "type": [
-                    "set",
-                    "string"
-                  ],
-                  "optional": true,
-                  "force_new": false
-                },
-                {
-                  "name": "principal_id",
-                  "type": "string",
-                  "computed": true,
-                  "force_new": false
-                },
-                {
-                  "name": "tenant_id",
-                  "type": "string",
-                  "computed": true,
-                  "force_new": false
-                },
-                {
-                  "name": "type",
-                  "type": "string",
-                  "required": true,
-                  "force_new": false
-                }
-              ]
-            },
-            "nesting_mode": 2,
-            "max_items": 1,
-            "required": false,
-            "optional": true,
-            "computed": false,
-            "force_new": false
-          },
-          {
-            "type_name": "network_acls",
-            "block": {
-              "attributes": [
-                {
-                  "name": "bypass",
-                  "type": "string",
-                  "optional": true,
-                  "default": "AzureServices",
-                  "force_new": false
-                },
-                {
-                  "name": "default_action",
-                  "type": "string",
-                  "required": true,
-                  "force_new": false
-                },
-                {
-                  "name": "ip_rules",
-                  "type": [
-                    "set",
-                    "string"
-                  ],
-                  "optional": true,
-                  "force_new": false
-                }
-              ],
-              "block_types": [
-                {
-                  "type_name": "virtual_network_rules",
-                  "block": {
-                    "attributes": [
-                      {
-                        "name": "ignore_missing_vnet_service_endpoint",
-                        "type": "bool",
-                        "optional": true,
-                        "default": false,
-                        "force_new": false
-                      },
-                      {
-                        "name": "subnet_id",
-                        "type": "string",
-                        "required": true,
-                        "force_new": false
-                      }
-                    ]
-                  },
-                  "nesting_mode": 3,
-                  "required": false,
-                  "optional": true,
-                  "computed": false,
-                  "force_new": false
-                }
-              ]
-            },
-            "nesting_mode": 2,
-            "max_items": 1,
-            "required": false,
-            "optional": true,
-            "computed": false,
-            "force_new": false,
-            "required_with": [
-              "custom_subdomain_name"
-            ]
-          },
-          {
-            "type_name": "storage",
-            "block": {
-              "attributes": [
-                {
-                  "name": "identity_client_id",
-                  "type": "string",
-                  "optional": true,
-                  "force_new": false
-                },
-                {
-                  "name": "storage_account_id",
-                  "type": "string",
-                  "required": true,
-                  "force_new": false
-                }
-              ]
-            },
-            "nesting_mode": 2,
-            "required": false,
-            "optional": true,
-            "computed": false,
-            "force_new": false
-          }
-        ]
-      }
-    },
     "azurerm_analysis_services_server": {
       "block": {
         "attributes": [
@@ -1645,14 +1378,6 @@ func init() {
                         "name": "key_vault_certificate_id",
                         "type": "string",
                         "optional": true,
-                        "computed": true,
-                        "force_new": false
-                      },
-                      {
-                        "name": "key_vault_id",
-                        "type": "string",
-                        "optional": true,
-                        "computed": true,
                         "force_new": false
                       },
                       {
@@ -1741,14 +1466,6 @@ func init() {
                         "name": "key_vault_certificate_id",
                         "type": "string",
                         "optional": true,
-                        "computed": true,
-                        "force_new": false
-                      },
-                      {
-                        "name": "key_vault_id",
-                        "type": "string",
-                        "optional": true,
-                        "computed": true,
                         "force_new": false
                       },
                       {
@@ -1837,14 +1554,6 @@ func init() {
                         "name": "key_vault_certificate_id",
                         "type": "string",
                         "optional": true,
-                        "computed": true,
-                        "force_new": false
-                      },
-                      {
-                        "name": "key_vault_id",
-                        "type": "string",
-                        "optional": true,
-                        "computed": true,
                         "force_new": false
                       },
                       {
@@ -1940,14 +1649,6 @@ func init() {
                         "name": "key_vault_certificate_id",
                         "type": "string",
                         "optional": true,
-                        "computed": true,
-                        "force_new": false
-                      },
-                      {
-                        "name": "key_vault_id",
-                        "type": "string",
-                        "optional": true,
-                        "computed": true,
                         "force_new": false
                       },
                       {
@@ -2036,14 +1737,6 @@ func init() {
                         "name": "key_vault_certificate_id",
                         "type": "string",
                         "optional": true,
-                        "computed": true,
-                        "force_new": false
-                      },
-                      {
-                        "name": "key_vault_id",
-                        "type": "string",
-                        "optional": true,
-                        "computed": true,
                         "force_new": false
                       },
                       {
@@ -2140,24 +1833,11 @@ func init() {
             "block": {
               "attributes": [
                 {
-                  "name": "enable_http2",
-                  "type": "bool",
-                  "optional": true,
-                  "computed": true,
-                  "force_new": false,
-                  "conflicts_with": [
-                    "protocols.0.http2_enabled"
-                  ]
-                },
-                {
                   "name": "http2_enabled",
                   "type": "bool",
                   "optional": true,
-                  "computed": true,
-                  "force_new": false,
-                  "conflicts_with": [
-                    "protocols.0.enable_http2"
-                  ]
+                  "default": false,
+                  "force_new": false
                 }
               ]
             },
@@ -2176,121 +1856,43 @@ func init() {
                   "name": "backend_ssl30_enabled",
                   "type": "bool",
                   "optional": true,
-                  "computed": true,
-                  "force_new": false,
-                  "conflicts_with": [
-                    "security.0.enable_backend_ssl30"
-                  ]
+                  "default": false,
+                  "force_new": false
                 },
                 {
                   "name": "backend_tls10_enabled",
                   "type": "bool",
                   "optional": true,
-                  "computed": true,
-                  "force_new": false,
-                  "conflicts_with": [
-                    "security.0.enable_backend_tls10"
-                  ]
+                  "default": false,
+                  "force_new": false
                 },
                 {
                   "name": "backend_tls11_enabled",
                   "type": "bool",
                   "optional": true,
-                  "computed": true,
-                  "force_new": false,
-                  "conflicts_with": [
-                    "security.0.enable_backend_tls11"
-                  ]
-                },
-                {
-                  "name": "enable_backend_ssl30",
-                  "type": "bool",
-                  "optional": true,
-                  "computed": true,
-                  "force_new": false,
-                  "conflicts_with": [
-                    "security.0.backend_ssl30_enabled"
-                  ]
-                },
-                {
-                  "name": "enable_backend_tls10",
-                  "type": "bool",
-                  "optional": true,
-                  "computed": true,
-                  "force_new": false,
-                  "conflicts_with": [
-                    "security.0.backend_tls10_enabled"
-                  ]
-                },
-                {
-                  "name": "enable_backend_tls11",
-                  "type": "bool",
-                  "optional": true,
-                  "computed": true,
-                  "force_new": false,
-                  "conflicts_with": [
-                    "security.0.backend_tls11_enabled"
-                  ]
-                },
-                {
-                  "name": "enable_frontend_ssl30",
-                  "type": "bool",
-                  "optional": true,
-                  "computed": true,
-                  "force_new": false,
-                  "conflicts_with": [
-                    "security.0.frontend_ssl30_enabled"
-                  ]
-                },
-                {
-                  "name": "enable_frontend_tls10",
-                  "type": "bool",
-                  "optional": true,
-                  "computed": true,
-                  "force_new": false,
-                  "conflicts_with": [
-                    "security.0.frontend_tls10_enabled"
-                  ]
-                },
-                {
-                  "name": "enable_frontend_tls11",
-                  "type": "bool",
-                  "optional": true,
-                  "computed": true,
-                  "force_new": false,
-                  "conflicts_with": [
-                    "security.0.frontend_tls11_enabled"
-                  ]
+                  "default": false,
+                  "force_new": false
                 },
                 {
                   "name": "frontend_ssl30_enabled",
                   "type": "bool",
                   "optional": true,
-                  "computed": true,
-                  "force_new": false,
-                  "conflicts_with": [
-                    "security.0.enable_frontend_ssl30"
-                  ]
+                  "default": false,
+                  "force_new": false
                 },
                 {
                   "name": "frontend_tls10_enabled",
                   "type": "bool",
                   "optional": true,
-                  "computed": true,
-                  "force_new": false,
-                  "conflicts_with": [
-                    "security.0.enable_frontend_tls10"
-                  ]
+                  "default": false,
+                  "force_new": false
                 },
                 {
                   "name": "frontend_tls11_enabled",
                   "type": "bool",
                   "optional": true,
-                  "computed": true,
-                  "force_new": false,
-                  "conflicts_with": [
-                    "security.0.enable_frontend_tls11"
-                  ]
+                  "default": false,
+                  "force_new": false
                 },
                 {
                   "name": "tls_ecdhe_ecdsa_with_aes128_cbc_sha_ciphers_enabled",
@@ -2881,6 +2483,12 @@ func init() {
             "type": "bool",
             "optional": true,
             "computed": true,
+            "force_new": false
+          },
+          {
+            "name": "metrics_enabled",
+            "type": "bool",
+            "optional": true,
             "force_new": false
           },
           {
@@ -5211,14 +4819,6 @@ func init() {
                   "name": "key_vault_certificate_id",
                   "type": "string",
                   "optional": true,
-                  "computed": true,
-                  "force_new": false
-                },
-                {
-                  "name": "key_vault_id",
-                  "type": "string",
-                  "optional": true,
-                  "computed": true,
                   "force_new": false
                 },
                 {
@@ -5314,14 +4914,6 @@ func init() {
                   "name": "key_vault_certificate_id",
                   "type": "string",
                   "optional": true,
-                  "computed": true,
-                  "force_new": false
-                },
-                {
-                  "name": "key_vault_id",
-                  "type": "string",
-                  "optional": true,
-                  "computed": true,
                   "force_new": false
                 },
                 {
@@ -5410,14 +5002,6 @@ func init() {
                   "name": "key_vault_certificate_id",
                   "type": "string",
                   "optional": true,
-                  "computed": true,
-                  "force_new": false
-                },
-                {
-                  "name": "key_vault_id",
-                  "type": "string",
-                  "optional": true,
-                  "computed": true,
                   "force_new": false
                 },
                 {
@@ -5506,14 +5090,6 @@ func init() {
                   "name": "key_vault_certificate_id",
                   "type": "string",
                   "optional": true,
-                  "computed": true,
-                  "force_new": false
-                },
-                {
-                  "name": "key_vault_id",
-                  "type": "string",
-                  "optional": true,
-                  "computed": true,
                   "force_new": false
                 },
                 {
@@ -5602,14 +5178,6 @@ func init() {
                   "name": "key_vault_certificate_id",
                   "type": "string",
                   "optional": true,
-                  "computed": true,
-                  "force_new": false
-                },
-                {
-                  "name": "key_vault_id",
-                  "type": "string",
-                  "optional": true,
-                  "computed": true,
                   "force_new": false
                 },
                 {
@@ -5695,6 +5263,12 @@ func init() {
             "type": "bool",
             "optional": true,
             "computed": true,
+            "force_new": false
+          },
+          {
+            "name": "metrics_enabled",
+            "type": "bool",
+            "optional": true,
             "force_new": false
           },
           {
@@ -6748,6 +6322,18 @@ func init() {
                   "at_least_one_of": [
                     "application_insights.0.connection_string",
                     "application_insights.0.instrumentation_key"
+                  ]
+                },
+                {
+                  "name": "identity_client_id",
+                  "type": "string",
+                  "optional": true,
+                  "force_new": false,
+                  "conflicts_with": [
+                    "application_insights.0.instrumentation_key"
+                  ],
+                  "required_with": [
+                    "application_insights.0.connection_string"
                   ]
                 },
                 {
@@ -8434,1191 +8020,6 @@ func init() {
         ]
       }
     },
-    "azurerm_app_service": {
-      "block": {
-        "attributes": [
-          {
-            "name": "app_service_plan_id",
-            "type": "string",
-            "required": true,
-            "force_new": false
-          },
-          {
-            "name": "app_settings",
-            "type": [
-              "map",
-              "string"
-            ],
-            "optional": true,
-            "computed": true,
-            "force_new": false
-          },
-          {
-            "name": "client_affinity_enabled",
-            "type": "bool",
-            "optional": true,
-            "default": false,
-            "force_new": false
-          },
-          {
-            "name": "client_cert_enabled",
-            "type": "bool",
-            "optional": true,
-            "default": false,
-            "force_new": false
-          },
-          {
-            "name": "client_cert_mode",
-            "type": "string",
-            "optional": true,
-            "computed": true,
-            "force_new": false
-          },
-          {
-            "name": "custom_domain_verification_id",
-            "type": "string",
-            "computed": true,
-            "force_new": false
-          },
-          {
-            "name": "default_site_hostname",
-            "type": "string",
-            "computed": true,
-            "force_new": false
-          },
-          {
-            "name": "enabled",
-            "type": "bool",
-            "optional": true,
-            "default": true,
-            "force_new": false
-          },
-          {
-            "name": "https_only",
-            "type": "bool",
-            "optional": true,
-            "default": false,
-            "force_new": false
-          },
-          {
-            "name": "key_vault_reference_identity_id",
-            "type": "string",
-            "optional": true,
-            "computed": true,
-            "force_new": false
-          },
-          {
-            "name": "location",
-            "type": "string",
-            "required": true,
-            "force_new": true
-          },
-          {
-            "name": "name",
-            "type": "string",
-            "required": true,
-            "force_new": true
-          },
-          {
-            "name": "outbound_ip_address_list",
-            "type": [
-              "list",
-              "string"
-            ],
-            "computed": true,
-            "force_new": false
-          },
-          {
-            "name": "outbound_ip_addresses",
-            "type": "string",
-            "computed": true,
-            "force_new": false
-          },
-          {
-            "name": "possible_outbound_ip_address_list",
-            "type": [
-              "list",
-              "string"
-            ],
-            "computed": true,
-            "force_new": false
-          },
-          {
-            "name": "possible_outbound_ip_addresses",
-            "type": "string",
-            "computed": true,
-            "force_new": false
-          },
-          {
-            "name": "resource_group_name",
-            "type": "string",
-            "required": true,
-            "force_new": true
-          },
-          {
-            "name": "site_credential",
-            "type": [
-              "list",
-              [
-                "object",
-                {
-                  "password": "string",
-                  "username": "string"
-                }
-              ]
-            ],
-            "computed": true,
-            "force_new": false
-          },
-          {
-            "name": "tags",
-            "type": [
-              "map",
-              "string"
-            ],
-            "optional": true,
-            "force_new": false
-          }
-        ],
-        "block_types": [
-          {
-            "type_name": "auth_settings",
-            "block": {
-              "attributes": [
-                {
-                  "name": "additional_login_params",
-                  "type": [
-                    "map",
-                    "string"
-                  ],
-                  "optional": true,
-                  "force_new": false
-                },
-                {
-                  "name": "allowed_external_redirect_urls",
-                  "type": [
-                    "list",
-                    "string"
-                  ],
-                  "optional": true,
-                  "force_new": false
-                },
-                {
-                  "name": "default_provider",
-                  "type": "string",
-                  "optional": true,
-                  "force_new": false
-                },
-                {
-                  "name": "enabled",
-                  "type": "bool",
-                  "required": true,
-                  "force_new": false
-                },
-                {
-                  "name": "issuer",
-                  "type": "string",
-                  "optional": true,
-                  "force_new": false
-                },
-                {
-                  "name": "runtime_version",
-                  "type": "string",
-                  "optional": true,
-                  "force_new": false
-                },
-                {
-                  "name": "token_refresh_extension_hours",
-                  "type": "number",
-                  "optional": true,
-                  "default": 72,
-                  "force_new": false
-                },
-                {
-                  "name": "token_store_enabled",
-                  "type": "bool",
-                  "optional": true,
-                  "default": false,
-                  "force_new": false
-                },
-                {
-                  "name": "unauthenticated_client_action",
-                  "type": "string",
-                  "optional": true,
-                  "force_new": false
-                }
-              ],
-              "block_types": [
-                {
-                  "type_name": "active_directory",
-                  "block": {
-                    "attributes": [
-                      {
-                        "name": "allowed_audiences",
-                        "type": [
-                          "list",
-                          "string"
-                        ],
-                        "optional": true,
-                        "force_new": false
-                      },
-                      {
-                        "name": "client_id",
-                        "type": "string",
-                        "required": true,
-                        "force_new": false
-                      },
-                      {
-                        "name": "client_secret",
-                        "type": "string",
-                        "optional": true,
-                        "sensitive": true,
-                        "force_new": false
-                      }
-                    ]
-                  },
-                  "nesting_mode": 2,
-                  "max_items": 1,
-                  "required": false,
-                  "optional": true,
-                  "computed": false,
-                  "force_new": false
-                },
-                {
-                  "type_name": "facebook",
-                  "block": {
-                    "attributes": [
-                      {
-                        "name": "app_id",
-                        "type": "string",
-                        "required": true,
-                        "force_new": false
-                      },
-                      {
-                        "name": "app_secret",
-                        "type": "string",
-                        "required": true,
-                        "sensitive": true,
-                        "force_new": false
-                      },
-                      {
-                        "name": "oauth_scopes",
-                        "type": [
-                          "list",
-                          "string"
-                        ],
-                        "optional": true,
-                        "force_new": false
-                      }
-                    ]
-                  },
-                  "nesting_mode": 2,
-                  "max_items": 1,
-                  "required": false,
-                  "optional": true,
-                  "computed": false,
-                  "force_new": false
-                },
-                {
-                  "type_name": "google",
-                  "block": {
-                    "attributes": [
-                      {
-                        "name": "client_id",
-                        "type": "string",
-                        "required": true,
-                        "force_new": false
-                      },
-                      {
-                        "name": "client_secret",
-                        "type": "string",
-                        "required": true,
-                        "sensitive": true,
-                        "force_new": false
-                      },
-                      {
-                        "name": "oauth_scopes",
-                        "type": [
-                          "list",
-                          "string"
-                        ],
-                        "optional": true,
-                        "force_new": false
-                      }
-                    ]
-                  },
-                  "nesting_mode": 2,
-                  "max_items": 1,
-                  "required": false,
-                  "optional": true,
-                  "computed": false,
-                  "force_new": false
-                },
-                {
-                  "type_name": "microsoft",
-                  "block": {
-                    "attributes": [
-                      {
-                        "name": "client_id",
-                        "type": "string",
-                        "required": true,
-                        "force_new": false
-                      },
-                      {
-                        "name": "client_secret",
-                        "type": "string",
-                        "required": true,
-                        "sensitive": true,
-                        "force_new": false
-                      },
-                      {
-                        "name": "oauth_scopes",
-                        "type": [
-                          "list",
-                          "string"
-                        ],
-                        "optional": true,
-                        "force_new": false
-                      }
-                    ]
-                  },
-                  "nesting_mode": 2,
-                  "max_items": 1,
-                  "required": false,
-                  "optional": true,
-                  "computed": false,
-                  "force_new": false
-                },
-                {
-                  "type_name": "twitter",
-                  "block": {
-                    "attributes": [
-                      {
-                        "name": "consumer_key",
-                        "type": "string",
-                        "required": true,
-                        "force_new": false
-                      },
-                      {
-                        "name": "consumer_secret",
-                        "type": "string",
-                        "required": true,
-                        "sensitive": true,
-                        "force_new": false
-                      }
-                    ]
-                  },
-                  "nesting_mode": 2,
-                  "max_items": 1,
-                  "required": false,
-                  "optional": true,
-                  "computed": false,
-                  "force_new": false
-                }
-              ]
-            },
-            "nesting_mode": 2,
-            "max_items": 1,
-            "required": false,
-            "optional": true,
-            "computed": true,
-            "force_new": false
-          },
-          {
-            "type_name": "backup",
-            "block": {
-              "attributes": [
-                {
-                  "name": "enabled",
-                  "type": "bool",
-                  "optional": true,
-                  "default": true,
-                  "force_new": false
-                },
-                {
-                  "name": "name",
-                  "type": "string",
-                  "required": true,
-                  "force_new": false
-                },
-                {
-                  "name": "storage_account_url",
-                  "type": "string",
-                  "required": true,
-                  "sensitive": true,
-                  "force_new": false
-                }
-              ],
-              "block_types": [
-                {
-                  "type_name": "schedule",
-                  "block": {
-                    "attributes": [
-                      {
-                        "name": "frequency_interval",
-                        "type": "number",
-                        "required": true,
-                        "force_new": false
-                      },
-                      {
-                        "name": "frequency_unit",
-                        "type": "string",
-                        "required": true,
-                        "force_new": false
-                      },
-                      {
-                        "name": "keep_at_least_one_backup",
-                        "type": "bool",
-                        "optional": true,
-                        "default": false,
-                        "force_new": false
-                      },
-                      {
-                        "name": "retention_period_in_days",
-                        "type": "number",
-                        "optional": true,
-                        "default": 30,
-                        "force_new": false
-                      },
-                      {
-                        "name": "start_time",
-                        "type": "string",
-                        "optional": true,
-                        "force_new": false
-                      }
-                    ]
-                  },
-                  "nesting_mode": 2,
-                  "min_items": 1,
-                  "max_items": 1,
-                  "required": true,
-                  "optional": false,
-                  "computed": false,
-                  "force_new": false
-                }
-              ]
-            },
-            "nesting_mode": 2,
-            "max_items": 1,
-            "required": false,
-            "optional": true,
-            "computed": false,
-            "force_new": false
-          },
-          {
-            "type_name": "connection_string",
-            "block": {
-              "attributes": [
-                {
-                  "name": "name",
-                  "type": "string",
-                  "required": true,
-                  "force_new": false
-                },
-                {
-                  "name": "type",
-                  "type": "string",
-                  "required": true,
-                  "force_new": false
-                },
-                {
-                  "name": "value",
-                  "type": "string",
-                  "required": true,
-                  "sensitive": true,
-                  "force_new": false
-                }
-              ]
-            },
-            "nesting_mode": 3,
-            "required": false,
-            "optional": true,
-            "computed": true,
-            "force_new": false
-          },
-          {
-            "type_name": "identity",
-            "block": {
-              "attributes": [
-                {
-                  "name": "identity_ids",
-                  "type": [
-                    "set",
-                    "string"
-                  ],
-                  "optional": true,
-                  "force_new": false
-                },
-                {
-                  "name": "principal_id",
-                  "type": "string",
-                  "computed": true,
-                  "force_new": false
-                },
-                {
-                  "name": "tenant_id",
-                  "type": "string",
-                  "computed": true,
-                  "force_new": false
-                },
-                {
-                  "name": "type",
-                  "type": "string",
-                  "required": true,
-                  "force_new": false
-                }
-              ]
-            },
-            "nesting_mode": 2,
-            "max_items": 1,
-            "required": false,
-            "optional": true,
-            "computed": false,
-            "force_new": false
-          },
-          {
-            "type_name": "logs",
-            "block": {
-              "attributes": [
-                {
-                  "name": "detailed_error_messages_enabled",
-                  "type": "bool",
-                  "optional": true,
-                  "default": false,
-                  "force_new": false
-                },
-                {
-                  "name": "failed_request_tracing_enabled",
-                  "type": "bool",
-                  "optional": true,
-                  "default": false,
-                  "force_new": false
-                }
-              ],
-              "block_types": [
-                {
-                  "type_name": "application_logs",
-                  "block": {
-                    "attributes": [
-                      {
-                        "name": "file_system_level",
-                        "type": "string",
-                        "optional": true,
-                        "default": "Off",
-                        "force_new": false
-                      }
-                    ],
-                    "block_types": [
-                      {
-                        "type_name": "azure_blob_storage",
-                        "block": {
-                          "attributes": [
-                            {
-                              "name": "level",
-                              "type": "string",
-                              "required": true,
-                              "force_new": false
-                            },
-                            {
-                              "name": "retention_in_days",
-                              "type": "number",
-                              "required": true,
-                              "force_new": false
-                            },
-                            {
-                              "name": "sas_url",
-                              "type": "string",
-                              "required": true,
-                              "sensitive": true,
-                              "force_new": false
-                            }
-                          ]
-                        },
-                        "nesting_mode": 2,
-                        "max_items": 1,
-                        "required": false,
-                        "optional": true,
-                        "computed": false,
-                        "force_new": false
-                      }
-                    ]
-                  },
-                  "nesting_mode": 2,
-                  "max_items": 1,
-                  "required": false,
-                  "optional": true,
-                  "computed": true,
-                  "force_new": false
-                },
-                {
-                  "type_name": "http_logs",
-                  "block": {
-                    "block_types": [
-                      {
-                        "type_name": "azure_blob_storage",
-                        "block": {
-                          "attributes": [
-                            {
-                              "name": "retention_in_days",
-                              "type": "number",
-                              "required": true,
-                              "force_new": false
-                            },
-                            {
-                              "name": "sas_url",
-                              "type": "string",
-                              "required": true,
-                              "sensitive": true,
-                              "force_new": false
-                            }
-                          ]
-                        },
-                        "nesting_mode": 2,
-                        "max_items": 1,
-                        "required": false,
-                        "optional": true,
-                        "computed": false,
-                        "force_new": false,
-                        "conflicts_with": [
-                          "logs.0.http_logs.0.file_system"
-                        ],
-                        "at_least_one_of": [
-                          "logs.0.http_logs.0.azure_blob_storage",
-                          "logs.0.http_logs.0.file_system"
-                        ]
-                      },
-                      {
-                        "type_name": "file_system",
-                        "block": {
-                          "attributes": [
-                            {
-                              "name": "retention_in_days",
-                              "type": "number",
-                              "required": true,
-                              "force_new": false
-                            },
-                            {
-                              "name": "retention_in_mb",
-                              "type": "number",
-                              "required": true,
-                              "force_new": false
-                            }
-                          ]
-                        },
-                        "nesting_mode": 2,
-                        "max_items": 1,
-                        "required": false,
-                        "optional": true,
-                        "computed": false,
-                        "force_new": false,
-                        "conflicts_with": [
-                          "logs.0.http_logs.0.azure_blob_storage"
-                        ],
-                        "at_least_one_of": [
-                          "logs.0.http_logs.0.azure_blob_storage",
-                          "logs.0.http_logs.0.file_system"
-                        ]
-                      }
-                    ]
-                  },
-                  "nesting_mode": 2,
-                  "max_items": 1,
-                  "required": false,
-                  "optional": true,
-                  "computed": true,
-                  "force_new": false
-                }
-              ]
-            },
-            "nesting_mode": 2,
-            "max_items": 1,
-            "required": false,
-            "optional": true,
-            "computed": true,
-            "force_new": false
-          },
-          {
-            "type_name": "site_config",
-            "block": {
-              "attributes": [
-                {
-                  "name": "acr_use_managed_identity_credentials",
-                  "type": "bool",
-                  "optional": true,
-                  "default": false,
-                  "force_new": false
-                },
-                {
-                  "name": "acr_user_managed_identity_client_id",
-                  "type": "string",
-                  "optional": true,
-                  "force_new": false
-                },
-                {
-                  "name": "always_on",
-                  "type": "bool",
-                  "optional": true,
-                  "default": false,
-                  "force_new": false
-                },
-                {
-                  "name": "app_command_line",
-                  "type": "string",
-                  "optional": true,
-                  "force_new": false
-                },
-                {
-                  "name": "auto_swap_slot_name",
-                  "type": "string",
-                  "optional": true,
-                  "force_new": false
-                },
-                {
-                  "name": "default_documents",
-                  "type": [
-                    "list",
-                    "string"
-                  ],
-                  "optional": true,
-                  "force_new": false
-                },
-                {
-                  "name": "dotnet_framework_version",
-                  "type": "string",
-                  "optional": true,
-                  "default": "v4.0",
-                  "force_new": false
-                },
-                {
-                  "name": "ftps_state",
-                  "type": "string",
-                  "optional": true,
-                  "computed": true,
-                  "force_new": false
-                },
-                {
-                  "name": "health_check_path",
-                  "type": "string",
-                  "optional": true,
-                  "force_new": false
-                },
-                {
-                  "name": "http2_enabled",
-                  "type": "bool",
-                  "optional": true,
-                  "default": false,
-                  "force_new": false
-                },
-                {
-                  "name": "ip_restriction",
-                  "type": [
-                    "list",
-                    [
-                      "object",
-                      {
-                        "action": "string",
-                        "headers": [
-                          "list",
-                          [
-                            "object",
-                            {
-                              "x_azure_fdid": [
-                                "set",
-                                "string"
-                              ],
-                              "x_fd_health_probe": [
-                                "set",
-                                "string"
-                              ],
-                              "x_forwarded_for": [
-                                "set",
-                                "string"
-                              ],
-                              "x_forwarded_host": [
-                                "set",
-                                "string"
-                              ]
-                            }
-                          ]
-                        ],
-                        "ip_address": "string",
-                        "name": "string",
-                        "priority": "number",
-                        "service_tag": "string",
-                        "virtual_network_subnet_id": "string"
-                      }
-                    ]
-                  ],
-                  "optional": true,
-                  "computed": true,
-                  "force_new": false
-                },
-                {
-                  "name": "java_container",
-                  "type": "string",
-                  "optional": true,
-                  "force_new": false
-                },
-                {
-                  "name": "java_container_version",
-                  "type": "string",
-                  "optional": true,
-                  "force_new": false
-                },
-                {
-                  "name": "java_version",
-                  "type": "string",
-                  "optional": true,
-                  "force_new": false
-                },
-                {
-                  "name": "linux_fx_version",
-                  "type": "string",
-                  "optional": true,
-                  "computed": true,
-                  "force_new": false
-                },
-                {
-                  "name": "local_mysql_enabled",
-                  "type": "bool",
-                  "optional": true,
-                  "computed": true,
-                  "force_new": false
-                },
-                {
-                  "name": "managed_pipeline_mode",
-                  "type": "string",
-                  "optional": true,
-                  "computed": true,
-                  "force_new": false
-                },
-                {
-                  "name": "min_tls_version",
-                  "type": "string",
-                  "optional": true,
-                  "computed": true,
-                  "force_new": false
-                },
-                {
-                  "name": "number_of_workers",
-                  "type": "number",
-                  "optional": true,
-                  "computed": true,
-                  "force_new": false
-                },
-                {
-                  "name": "php_version",
-                  "type": "string",
-                  "optional": true,
-                  "force_new": false
-                },
-                {
-                  "name": "python_version",
-                  "type": "string",
-                  "optional": true,
-                  "force_new": false
-                },
-                {
-                  "name": "remote_debugging_enabled",
-                  "type": "bool",
-                  "optional": true,
-                  "default": false,
-                  "force_new": false
-                },
-                {
-                  "name": "remote_debugging_version",
-                  "type": "string",
-                  "optional": true,
-                  "computed": true,
-                  "force_new": false
-                },
-                {
-                  "name": "scm_ip_restriction",
-                  "type": [
-                    "list",
-                    [
-                      "object",
-                      {
-                        "action": "string",
-                        "headers": [
-                          "list",
-                          [
-                            "object",
-                            {
-                              "x_azure_fdid": [
-                                "set",
-                                "string"
-                              ],
-                              "x_fd_health_probe": [
-                                "set",
-                                "string"
-                              ],
-                              "x_forwarded_for": [
-                                "set",
-                                "string"
-                              ],
-                              "x_forwarded_host": [
-                                "set",
-                                "string"
-                              ]
-                            }
-                          ]
-                        ],
-                        "ip_address": "string",
-                        "name": "string",
-                        "priority": "number",
-                        "service_tag": "string",
-                        "virtual_network_subnet_id": "string"
-                      }
-                    ]
-                  ],
-                  "optional": true,
-                  "computed": true,
-                  "force_new": false
-                },
-                {
-                  "name": "scm_type",
-                  "type": "string",
-                  "optional": true,
-                  "computed": true,
-                  "force_new": false
-                },
-                {
-                  "name": "scm_use_main_ip_restriction",
-                  "type": "bool",
-                  "optional": true,
-                  "default": false,
-                  "force_new": false
-                },
-                {
-                  "name": "use_32_bit_worker_process",
-                  "type": "bool",
-                  "optional": true,
-                  "force_new": false
-                },
-                {
-                  "name": "vnet_route_all_enabled",
-                  "type": "bool",
-                  "optional": true,
-                  "computed": true,
-                  "force_new": false
-                },
-                {
-                  "name": "websockets_enabled",
-                  "type": "bool",
-                  "optional": true,
-                  "computed": true,
-                  "force_new": false
-                },
-                {
-                  "name": "windows_fx_version",
-                  "type": "string",
-                  "optional": true,
-                  "computed": true,
-                  "force_new": false
-                }
-              ],
-              "block_types": [
-                {
-                  "type_name": "cors",
-                  "block": {
-                    "attributes": [
-                      {
-                        "name": "allowed_origins",
-                        "type": [
-                          "set",
-                          "string"
-                        ],
-                        "required": true,
-                        "force_new": false
-                      },
-                      {
-                        "name": "support_credentials",
-                        "type": "bool",
-                        "optional": true,
-                        "default": false,
-                        "force_new": false
-                      }
-                    ]
-                  },
-                  "nesting_mode": 2,
-                  "max_items": 1,
-                  "required": false,
-                  "optional": true,
-                  "computed": true,
-                  "force_new": false
-                }
-              ]
-            },
-            "nesting_mode": 2,
-            "max_items": 1,
-            "required": false,
-            "optional": true,
-            "computed": true,
-            "force_new": false
-          },
-          {
-            "type_name": "source_control",
-            "block": {
-              "attributes": [
-                {
-                  "name": "branch",
-                  "type": "string",
-                  "optional": true,
-                  "computed": true,
-                  "force_new": false,
-                  "at_least_one_of": [
-                    "source_control.0.repo_url",
-                    "source_control.0.branch",
-                    "source_control.0.manual_integration",
-                    "source_control.0.use_mercurial",
-                    "source_control.0.rollback_enabled"
-                  ]
-                },
-                {
-                  "name": "manual_integration",
-                  "type": "bool",
-                  "optional": true,
-                  "computed": true,
-                  "force_new": false,
-                  "at_least_one_of": [
-                    "source_control.0.repo_url",
-                    "source_control.0.branch",
-                    "source_control.0.manual_integration",
-                    "source_control.0.use_mercurial",
-                    "source_control.0.rollback_enabled"
-                  ]
-                },
-                {
-                  "name": "repo_url",
-                  "type": "string",
-                  "optional": true,
-                  "computed": true,
-                  "force_new": false,
-                  "at_least_one_of": [
-                    "source_control.0.repo_url",
-                    "source_control.0.branch",
-                    "source_control.0.manual_integration",
-                    "source_control.0.use_mercurial",
-                    "source_control.0.rollback_enabled"
-                  ]
-                },
-                {
-                  "name": "rollback_enabled",
-                  "type": "bool",
-                  "optional": true,
-                  "computed": true,
-                  "force_new": false,
-                  "at_least_one_of": [
-                    "source_control.0.repo_url",
-                    "source_control.0.branch",
-                    "source_control.0.manual_integration",
-                    "source_control.0.use_mercurial",
-                    "source_control.0.rollback_enabled"
-                  ]
-                },
-                {
-                  "name": "use_mercurial",
-                  "type": "bool",
-                  "optional": true,
-                  "computed": true,
-                  "force_new": false,
-                  "at_least_one_of": [
-                    "source_control.0.repo_url",
-                    "source_control.0.branch",
-                    "source_control.0.manual_integration",
-                    "source_control.0.use_mercurial",
-                    "source_control.0.rollback_enabled"
-                  ]
-                }
-              ]
-            },
-            "nesting_mode": 2,
-            "max_items": 1,
-            "required": false,
-            "optional": true,
-            "computed": true,
-            "force_new": false,
-            "conflicts_with": [
-              "site_config.0.scm_type"
-            ]
-          },
-          {
-            "type_name": "storage_account",
-            "block": {
-              "attributes": [
-                {
-                  "name": "access_key",
-                  "type": "string",
-                  "required": true,
-                  "sensitive": true,
-                  "force_new": false
-                },
-                {
-                  "name": "account_name",
-                  "type": "string",
-                  "required": true,
-                  "force_new": false
-                },
-                {
-                  "name": "mount_path",
-                  "type": "string",
-                  "optional": true,
-                  "force_new": false
-                },
-                {
-                  "name": "name",
-                  "type": "string",
-                  "required": true,
-                  "force_new": false
-                },
-                {
-                  "name": "share_name",
-                  "type": "string",
-                  "required": true,
-                  "force_new": false
-                },
-                {
-                  "name": "type",
-                  "type": "string",
-                  "required": true,
-                  "force_new": false
-                }
-              ]
-            },
-            "nesting_mode": 3,
-            "required": false,
-            "optional": true,
-            "computed": true,
-            "force_new": false
-          }
-        ]
-      }
-    },
-    "azurerm_app_service_active_slot": {
-      "block": {
-        "attributes": [
-          {
-            "name": "app_service_name",
-            "type": "string",
-            "required": true,
-            "force_new": true
-          },
-          {
-            "name": "app_service_slot_name",
-            "type": "string",
-            "required": true,
-            "force_new": false
-          },
-          {
-            "name": "resource_group_name",
-            "type": "string",
-            "required": true,
-            "force_new": true
-          }
-        ]
-      }
-    },
     "azurerm_app_service_certificate": {
       "block": {
         "attributes": [
@@ -10278,80 +8679,6 @@ func init() {
         ]
       }
     },
-    "azurerm_app_service_hybrid_connection": {
-      "block": {
-        "attributes": [
-          {
-            "name": "app_service_name",
-            "type": "string",
-            "required": true,
-            "force_new": true
-          },
-          {
-            "name": "hostname",
-            "type": "string",
-            "required": true,
-            "force_new": false
-          },
-          {
-            "name": "namespace_name",
-            "type": "string",
-            "computed": true,
-            "force_new": false
-          },
-          {
-            "name": "port",
-            "type": "number",
-            "required": true,
-            "force_new": false
-          },
-          {
-            "name": "relay_id",
-            "type": "string",
-            "required": true,
-            "force_new": true
-          },
-          {
-            "name": "relay_name",
-            "type": "string",
-            "computed": true,
-            "force_new": false
-          },
-          {
-            "name": "resource_group_name",
-            "type": "string",
-            "required": true,
-            "force_new": true
-          },
-          {
-            "name": "send_key_name",
-            "type": "string",
-            "optional": true,
-            "default": "RootManageSharedAccessKey",
-            "force_new": false
-          },
-          {
-            "name": "send_key_value",
-            "type": "string",
-            "computed": true,
-            "sensitive": true,
-            "force_new": false
-          },
-          {
-            "name": "service_bus_namespace",
-            "type": "string",
-            "computed": true,
-            "force_new": false
-          },
-          {
-            "name": "service_bus_suffix",
-            "type": "string",
-            "computed": true,
-            "force_new": false
-          }
-        ]
-      }
-    },
     "azurerm_app_service_managed_certificate": {
       "block": {
         "attributes": [
@@ -10424,124 +8751,6 @@ func init() {
         ]
       }
     },
-    "azurerm_app_service_plan": {
-      "block": {
-        "attributes": [
-          {
-            "name": "app_service_environment_id",
-            "type": "string",
-            "optional": true,
-            "force_new": true
-          },
-          {
-            "name": "is_xenon",
-            "type": "bool",
-            "optional": true,
-            "force_new": false
-          },
-          {
-            "name": "kind",
-            "type": "string",
-            "optional": true,
-            "default": "Windows",
-            "force_new": true
-          },
-          {
-            "name": "location",
-            "type": "string",
-            "required": true,
-            "force_new": true
-          },
-          {
-            "name": "maximum_elastic_worker_count",
-            "type": "number",
-            "optional": true,
-            "computed": true,
-            "force_new": false
-          },
-          {
-            "name": "maximum_number_of_workers",
-            "type": "number",
-            "computed": true,
-            "force_new": false
-          },
-          {
-            "name": "name",
-            "type": "string",
-            "required": true,
-            "force_new": true
-          },
-          {
-            "name": "per_site_scaling",
-            "type": "bool",
-            "optional": true,
-            "force_new": false
-          },
-          {
-            "name": "reserved",
-            "type": "bool",
-            "optional": true,
-            "force_new": false
-          },
-          {
-            "name": "resource_group_name",
-            "type": "string",
-            "required": true,
-            "force_new": true
-          },
-          {
-            "name": "tags",
-            "type": [
-              "map",
-              "string"
-            ],
-            "optional": true,
-            "force_new": false
-          },
-          {
-            "name": "zone_redundant",
-            "type": "bool",
-            "optional": true,
-            "force_new": true
-          }
-        ],
-        "block_types": [
-          {
-            "type_name": "sku",
-            "block": {
-              "attributes": [
-                {
-                  "name": "capacity",
-                  "type": "number",
-                  "optional": true,
-                  "computed": true,
-                  "force_new": false
-                },
-                {
-                  "name": "size",
-                  "type": "string",
-                  "required": true,
-                  "force_new": false
-                },
-                {
-                  "name": "tier",
-                  "type": "string",
-                  "required": true,
-                  "force_new": false
-                }
-              ]
-            },
-            "nesting_mode": 2,
-            "min_items": 1,
-            "max_items": 1,
-            "required": true,
-            "optional": false,
-            "computed": false,
-            "force_new": false
-          }
-        ]
-      }
-    },
     "azurerm_app_service_public_certificate": {
       "block": {
         "attributes": [
@@ -10578,956 +8787,6 @@ func init() {
           {
             "name": "thumbprint",
             "type": "string",
-            "computed": true,
-            "force_new": false
-          }
-        ]
-      }
-    },
-    "azurerm_app_service_slot": {
-      "block": {
-        "attributes": [
-          {
-            "name": "app_service_name",
-            "type": "string",
-            "required": true,
-            "force_new": true
-          },
-          {
-            "name": "app_service_plan_id",
-            "type": "string",
-            "required": true,
-            "force_new": true
-          },
-          {
-            "name": "app_settings",
-            "type": [
-              "map",
-              "string"
-            ],
-            "optional": true,
-            "computed": true,
-            "force_new": false
-          },
-          {
-            "name": "client_affinity_enabled",
-            "type": "bool",
-            "optional": true,
-            "computed": true,
-            "force_new": false
-          },
-          {
-            "name": "default_site_hostname",
-            "type": "string",
-            "computed": true,
-            "force_new": false
-          },
-          {
-            "name": "enabled",
-            "type": "bool",
-            "optional": true,
-            "default": true,
-            "force_new": false
-          },
-          {
-            "name": "https_only",
-            "type": "bool",
-            "optional": true,
-            "default": false,
-            "force_new": false
-          },
-          {
-            "name": "key_vault_reference_identity_id",
-            "type": "string",
-            "optional": true,
-            "computed": true,
-            "force_new": false
-          },
-          {
-            "name": "location",
-            "type": "string",
-            "required": true,
-            "force_new": true
-          },
-          {
-            "name": "name",
-            "type": "string",
-            "required": true,
-            "force_new": true
-          },
-          {
-            "name": "resource_group_name",
-            "type": "string",
-            "required": true,
-            "force_new": true
-          },
-          {
-            "name": "site_credential",
-            "type": [
-              "list",
-              [
-                "object",
-                {
-                  "password": "string",
-                  "username": "string"
-                }
-              ]
-            ],
-            "computed": true,
-            "force_new": false
-          },
-          {
-            "name": "tags",
-            "type": [
-              "map",
-              "string"
-            ],
-            "optional": true,
-            "force_new": false
-          }
-        ],
-        "block_types": [
-          {
-            "type_name": "auth_settings",
-            "block": {
-              "attributes": [
-                {
-                  "name": "additional_login_params",
-                  "type": [
-                    "map",
-                    "string"
-                  ],
-                  "optional": true,
-                  "force_new": false
-                },
-                {
-                  "name": "allowed_external_redirect_urls",
-                  "type": [
-                    "list",
-                    "string"
-                  ],
-                  "optional": true,
-                  "force_new": false
-                },
-                {
-                  "name": "default_provider",
-                  "type": "string",
-                  "optional": true,
-                  "force_new": false
-                },
-                {
-                  "name": "enabled",
-                  "type": "bool",
-                  "required": true,
-                  "force_new": false
-                },
-                {
-                  "name": "issuer",
-                  "type": "string",
-                  "optional": true,
-                  "force_new": false
-                },
-                {
-                  "name": "runtime_version",
-                  "type": "string",
-                  "optional": true,
-                  "force_new": false
-                },
-                {
-                  "name": "token_refresh_extension_hours",
-                  "type": "number",
-                  "optional": true,
-                  "default": 72,
-                  "force_new": false
-                },
-                {
-                  "name": "token_store_enabled",
-                  "type": "bool",
-                  "optional": true,
-                  "default": false,
-                  "force_new": false
-                },
-                {
-                  "name": "unauthenticated_client_action",
-                  "type": "string",
-                  "optional": true,
-                  "force_new": false
-                }
-              ],
-              "block_types": [
-                {
-                  "type_name": "active_directory",
-                  "block": {
-                    "attributes": [
-                      {
-                        "name": "allowed_audiences",
-                        "type": [
-                          "list",
-                          "string"
-                        ],
-                        "optional": true,
-                        "force_new": false
-                      },
-                      {
-                        "name": "client_id",
-                        "type": "string",
-                        "required": true,
-                        "force_new": false
-                      },
-                      {
-                        "name": "client_secret",
-                        "type": "string",
-                        "optional": true,
-                        "sensitive": true,
-                        "force_new": false
-                      }
-                    ]
-                  },
-                  "nesting_mode": 2,
-                  "max_items": 1,
-                  "required": false,
-                  "optional": true,
-                  "computed": false,
-                  "force_new": false
-                },
-                {
-                  "type_name": "facebook",
-                  "block": {
-                    "attributes": [
-                      {
-                        "name": "app_id",
-                        "type": "string",
-                        "required": true,
-                        "force_new": false
-                      },
-                      {
-                        "name": "app_secret",
-                        "type": "string",
-                        "required": true,
-                        "sensitive": true,
-                        "force_new": false
-                      },
-                      {
-                        "name": "oauth_scopes",
-                        "type": [
-                          "list",
-                          "string"
-                        ],
-                        "optional": true,
-                        "force_new": false
-                      }
-                    ]
-                  },
-                  "nesting_mode": 2,
-                  "max_items": 1,
-                  "required": false,
-                  "optional": true,
-                  "computed": false,
-                  "force_new": false
-                },
-                {
-                  "type_name": "google",
-                  "block": {
-                    "attributes": [
-                      {
-                        "name": "client_id",
-                        "type": "string",
-                        "required": true,
-                        "force_new": false
-                      },
-                      {
-                        "name": "client_secret",
-                        "type": "string",
-                        "required": true,
-                        "sensitive": true,
-                        "force_new": false
-                      },
-                      {
-                        "name": "oauth_scopes",
-                        "type": [
-                          "list",
-                          "string"
-                        ],
-                        "optional": true,
-                        "force_new": false
-                      }
-                    ]
-                  },
-                  "nesting_mode": 2,
-                  "max_items": 1,
-                  "required": false,
-                  "optional": true,
-                  "computed": false,
-                  "force_new": false
-                },
-                {
-                  "type_name": "microsoft",
-                  "block": {
-                    "attributes": [
-                      {
-                        "name": "client_id",
-                        "type": "string",
-                        "required": true,
-                        "force_new": false
-                      },
-                      {
-                        "name": "client_secret",
-                        "type": "string",
-                        "required": true,
-                        "sensitive": true,
-                        "force_new": false
-                      },
-                      {
-                        "name": "oauth_scopes",
-                        "type": [
-                          "list",
-                          "string"
-                        ],
-                        "optional": true,
-                        "force_new": false
-                      }
-                    ]
-                  },
-                  "nesting_mode": 2,
-                  "max_items": 1,
-                  "required": false,
-                  "optional": true,
-                  "computed": false,
-                  "force_new": false
-                },
-                {
-                  "type_name": "twitter",
-                  "block": {
-                    "attributes": [
-                      {
-                        "name": "consumer_key",
-                        "type": "string",
-                        "required": true,
-                        "force_new": false
-                      },
-                      {
-                        "name": "consumer_secret",
-                        "type": "string",
-                        "required": true,
-                        "sensitive": true,
-                        "force_new": false
-                      }
-                    ]
-                  },
-                  "nesting_mode": 2,
-                  "max_items": 1,
-                  "required": false,
-                  "optional": true,
-                  "computed": false,
-                  "force_new": false
-                }
-              ]
-            },
-            "nesting_mode": 2,
-            "max_items": 1,
-            "required": false,
-            "optional": true,
-            "computed": true,
-            "force_new": false
-          },
-          {
-            "type_name": "connection_string",
-            "block": {
-              "attributes": [
-                {
-                  "name": "name",
-                  "type": "string",
-                  "required": true,
-                  "force_new": false
-                },
-                {
-                  "name": "type",
-                  "type": "string",
-                  "required": true,
-                  "force_new": false
-                },
-                {
-                  "name": "value",
-                  "type": "string",
-                  "required": true,
-                  "sensitive": true,
-                  "force_new": false
-                }
-              ]
-            },
-            "nesting_mode": 3,
-            "required": false,
-            "optional": true,
-            "computed": true,
-            "force_new": false
-          },
-          {
-            "type_name": "identity",
-            "block": {
-              "attributes": [
-                {
-                  "name": "identity_ids",
-                  "type": [
-                    "set",
-                    "string"
-                  ],
-                  "optional": true,
-                  "force_new": false
-                },
-                {
-                  "name": "principal_id",
-                  "type": "string",
-                  "computed": true,
-                  "force_new": false
-                },
-                {
-                  "name": "tenant_id",
-                  "type": "string",
-                  "computed": true,
-                  "force_new": false
-                },
-                {
-                  "name": "type",
-                  "type": "string",
-                  "required": true,
-                  "force_new": false
-                }
-              ]
-            },
-            "nesting_mode": 2,
-            "max_items": 1,
-            "required": false,
-            "optional": true,
-            "computed": false,
-            "force_new": false
-          },
-          {
-            "type_name": "logs",
-            "block": {
-              "attributes": [
-                {
-                  "name": "detailed_error_messages_enabled",
-                  "type": "bool",
-                  "optional": true,
-                  "default": false,
-                  "force_new": false
-                },
-                {
-                  "name": "failed_request_tracing_enabled",
-                  "type": "bool",
-                  "optional": true,
-                  "default": false,
-                  "force_new": false
-                }
-              ],
-              "block_types": [
-                {
-                  "type_name": "application_logs",
-                  "block": {
-                    "attributes": [
-                      {
-                        "name": "file_system_level",
-                        "type": "string",
-                        "optional": true,
-                        "default": "Off",
-                        "force_new": false
-                      }
-                    ],
-                    "block_types": [
-                      {
-                        "type_name": "azure_blob_storage",
-                        "block": {
-                          "attributes": [
-                            {
-                              "name": "level",
-                              "type": "string",
-                              "required": true,
-                              "force_new": false
-                            },
-                            {
-                              "name": "retention_in_days",
-                              "type": "number",
-                              "required": true,
-                              "force_new": false
-                            },
-                            {
-                              "name": "sas_url",
-                              "type": "string",
-                              "required": true,
-                              "sensitive": true,
-                              "force_new": false
-                            }
-                          ]
-                        },
-                        "nesting_mode": 2,
-                        "max_items": 1,
-                        "required": false,
-                        "optional": true,
-                        "computed": false,
-                        "force_new": false
-                      }
-                    ]
-                  },
-                  "nesting_mode": 2,
-                  "max_items": 1,
-                  "required": false,
-                  "optional": true,
-                  "computed": true,
-                  "force_new": false
-                },
-                {
-                  "type_name": "http_logs",
-                  "block": {
-                    "block_types": [
-                      {
-                        "type_name": "azure_blob_storage",
-                        "block": {
-                          "attributes": [
-                            {
-                              "name": "retention_in_days",
-                              "type": "number",
-                              "required": true,
-                              "force_new": false
-                            },
-                            {
-                              "name": "sas_url",
-                              "type": "string",
-                              "required": true,
-                              "sensitive": true,
-                              "force_new": false
-                            }
-                          ]
-                        },
-                        "nesting_mode": 2,
-                        "max_items": 1,
-                        "required": false,
-                        "optional": true,
-                        "computed": false,
-                        "force_new": false,
-                        "conflicts_with": [
-                          "logs.0.http_logs.0.file_system"
-                        ],
-                        "at_least_one_of": [
-                          "logs.0.http_logs.0.azure_blob_storage",
-                          "logs.0.http_logs.0.file_system"
-                        ]
-                      },
-                      {
-                        "type_name": "file_system",
-                        "block": {
-                          "attributes": [
-                            {
-                              "name": "retention_in_days",
-                              "type": "number",
-                              "required": true,
-                              "force_new": false
-                            },
-                            {
-                              "name": "retention_in_mb",
-                              "type": "number",
-                              "required": true,
-                              "force_new": false
-                            }
-                          ]
-                        },
-                        "nesting_mode": 2,
-                        "max_items": 1,
-                        "required": false,
-                        "optional": true,
-                        "computed": false,
-                        "force_new": false,
-                        "conflicts_with": [
-                          "logs.0.http_logs.0.azure_blob_storage"
-                        ],
-                        "at_least_one_of": [
-                          "logs.0.http_logs.0.azure_blob_storage",
-                          "logs.0.http_logs.0.file_system"
-                        ]
-                      }
-                    ]
-                  },
-                  "nesting_mode": 2,
-                  "max_items": 1,
-                  "required": false,
-                  "optional": true,
-                  "computed": true,
-                  "force_new": false
-                }
-              ]
-            },
-            "nesting_mode": 2,
-            "max_items": 1,
-            "required": false,
-            "optional": true,
-            "computed": true,
-            "force_new": false
-          },
-          {
-            "type_name": "site_config",
-            "block": {
-              "attributes": [
-                {
-                  "name": "acr_use_managed_identity_credentials",
-                  "type": "bool",
-                  "optional": true,
-                  "default": false,
-                  "force_new": false
-                },
-                {
-                  "name": "acr_user_managed_identity_client_id",
-                  "type": "string",
-                  "optional": true,
-                  "force_new": false
-                },
-                {
-                  "name": "always_on",
-                  "type": "bool",
-                  "optional": true,
-                  "default": false,
-                  "force_new": false
-                },
-                {
-                  "name": "app_command_line",
-                  "type": "string",
-                  "optional": true,
-                  "force_new": false
-                },
-                {
-                  "name": "auto_swap_slot_name",
-                  "type": "string",
-                  "optional": true,
-                  "force_new": false
-                },
-                {
-                  "name": "default_documents",
-                  "type": [
-                    "list",
-                    "string"
-                  ],
-                  "optional": true,
-                  "force_new": false
-                },
-                {
-                  "name": "dotnet_framework_version",
-                  "type": "string",
-                  "optional": true,
-                  "default": "v4.0",
-                  "force_new": false
-                },
-                {
-                  "name": "ftps_state",
-                  "type": "string",
-                  "optional": true,
-                  "computed": true,
-                  "force_new": false
-                },
-                {
-                  "name": "health_check_path",
-                  "type": "string",
-                  "optional": true,
-                  "force_new": false
-                },
-                {
-                  "name": "http2_enabled",
-                  "type": "bool",
-                  "optional": true,
-                  "default": false,
-                  "force_new": false
-                },
-                {
-                  "name": "ip_restriction",
-                  "type": [
-                    "list",
-                    [
-                      "object",
-                      {
-                        "action": "string",
-                        "headers": [
-                          "list",
-                          [
-                            "object",
-                            {
-                              "x_azure_fdid": [
-                                "set",
-                                "string"
-                              ],
-                              "x_fd_health_probe": [
-                                "set",
-                                "string"
-                              ],
-                              "x_forwarded_for": [
-                                "set",
-                                "string"
-                              ],
-                              "x_forwarded_host": [
-                                "set",
-                                "string"
-                              ]
-                            }
-                          ]
-                        ],
-                        "ip_address": "string",
-                        "name": "string",
-                        "priority": "number",
-                        "service_tag": "string",
-                        "virtual_network_subnet_id": "string"
-                      }
-                    ]
-                  ],
-                  "optional": true,
-                  "computed": true,
-                  "force_new": false
-                },
-                {
-                  "name": "java_container",
-                  "type": "string",
-                  "optional": true,
-                  "force_new": false
-                },
-                {
-                  "name": "java_container_version",
-                  "type": "string",
-                  "optional": true,
-                  "force_new": false
-                },
-                {
-                  "name": "java_version",
-                  "type": "string",
-                  "optional": true,
-                  "force_new": false
-                },
-                {
-                  "name": "linux_fx_version",
-                  "type": "string",
-                  "optional": true,
-                  "computed": true,
-                  "force_new": false
-                },
-                {
-                  "name": "local_mysql_enabled",
-                  "type": "bool",
-                  "optional": true,
-                  "computed": true,
-                  "force_new": false
-                },
-                {
-                  "name": "managed_pipeline_mode",
-                  "type": "string",
-                  "optional": true,
-                  "computed": true,
-                  "force_new": false
-                },
-                {
-                  "name": "min_tls_version",
-                  "type": "string",
-                  "optional": true,
-                  "computed": true,
-                  "force_new": false
-                },
-                {
-                  "name": "number_of_workers",
-                  "type": "number",
-                  "optional": true,
-                  "computed": true,
-                  "force_new": false
-                },
-                {
-                  "name": "php_version",
-                  "type": "string",
-                  "optional": true,
-                  "force_new": false
-                },
-                {
-                  "name": "python_version",
-                  "type": "string",
-                  "optional": true,
-                  "force_new": false
-                },
-                {
-                  "name": "remote_debugging_enabled",
-                  "type": "bool",
-                  "optional": true,
-                  "default": false,
-                  "force_new": false
-                },
-                {
-                  "name": "remote_debugging_version",
-                  "type": "string",
-                  "optional": true,
-                  "computed": true,
-                  "force_new": false
-                },
-                {
-                  "name": "scm_ip_restriction",
-                  "type": [
-                    "list",
-                    [
-                      "object",
-                      {
-                        "action": "string",
-                        "headers": [
-                          "list",
-                          [
-                            "object",
-                            {
-                              "x_azure_fdid": [
-                                "set",
-                                "string"
-                              ],
-                              "x_fd_health_probe": [
-                                "set",
-                                "string"
-                              ],
-                              "x_forwarded_for": [
-                                "set",
-                                "string"
-                              ],
-                              "x_forwarded_host": [
-                                "set",
-                                "string"
-                              ]
-                            }
-                          ]
-                        ],
-                        "ip_address": "string",
-                        "name": "string",
-                        "priority": "number",
-                        "service_tag": "string",
-                        "virtual_network_subnet_id": "string"
-                      }
-                    ]
-                  ],
-                  "optional": true,
-                  "computed": true,
-                  "force_new": false
-                },
-                {
-                  "name": "scm_type",
-                  "type": "string",
-                  "optional": true,
-                  "computed": true,
-                  "force_new": false
-                },
-                {
-                  "name": "scm_use_main_ip_restriction",
-                  "type": "bool",
-                  "optional": true,
-                  "default": false,
-                  "force_new": false
-                },
-                {
-                  "name": "use_32_bit_worker_process",
-                  "type": "bool",
-                  "optional": true,
-                  "force_new": false
-                },
-                {
-                  "name": "vnet_route_all_enabled",
-                  "type": "bool",
-                  "optional": true,
-                  "computed": true,
-                  "force_new": false
-                },
-                {
-                  "name": "websockets_enabled",
-                  "type": "bool",
-                  "optional": true,
-                  "computed": true,
-                  "force_new": false
-                },
-                {
-                  "name": "windows_fx_version",
-                  "type": "string",
-                  "optional": true,
-                  "computed": true,
-                  "force_new": false
-                }
-              ],
-              "block_types": [
-                {
-                  "type_name": "cors",
-                  "block": {
-                    "attributes": [
-                      {
-                        "name": "allowed_origins",
-                        "type": [
-                          "set",
-                          "string"
-                        ],
-                        "required": true,
-                        "force_new": false
-                      },
-                      {
-                        "name": "support_credentials",
-                        "type": "bool",
-                        "optional": true,
-                        "default": false,
-                        "force_new": false
-                      }
-                    ]
-                  },
-                  "nesting_mode": 2,
-                  "max_items": 1,
-                  "required": false,
-                  "optional": true,
-                  "computed": true,
-                  "force_new": false
-                }
-              ]
-            },
-            "nesting_mode": 2,
-            "max_items": 1,
-            "required": false,
-            "optional": true,
-            "computed": true,
-            "force_new": false
-          },
-          {
-            "type_name": "storage_account",
-            "block": {
-              "attributes": [
-                {
-                  "name": "access_key",
-                  "type": "string",
-                  "required": true,
-                  "sensitive": true,
-                  "force_new": false
-                },
-                {
-                  "name": "account_name",
-                  "type": "string",
-                  "required": true,
-                  "force_new": false
-                },
-                {
-                  "name": "mount_path",
-                  "type": "string",
-                  "optional": true,
-                  "force_new": false
-                },
-                {
-                  "name": "name",
-                  "type": "string",
-                  "required": true,
-                  "force_new": false
-                },
-                {
-                  "name": "share_name",
-                  "type": "string",
-                  "required": true,
-                  "force_new": false
-                },
-                {
-                  "name": "type",
-                  "type": "string",
-                  "required": true,
-                  "force_new": false
-                }
-              ]
-            },
-            "nesting_mode": 3,
-            "required": false,
-            "optional": true,
             "computed": true,
             "force_new": false
           }
@@ -11944,32 +9203,6 @@ func init() {
         ]
       }
     },
-    "azurerm_app_service_source_control_token": {
-      "block": {
-        "attributes": [
-          {
-            "name": "token",
-            "type": "string",
-            "required": true,
-            "sensitive": true,
-            "force_new": false
-          },
-          {
-            "name": "token_secret",
-            "type": "string",
-            "optional": true,
-            "sensitive": true,
-            "force_new": false
-          },
-          {
-            "name": "type",
-            "type": "string",
-            "required": true,
-            "force_new": false
-          }
-        ]
-      }
-    },
     "azurerm_app_service_virtual_network_swift_connection": {
       "block": {
         "attributes": [
@@ -11992,13 +9225,6 @@ func init() {
       "block": {
         "attributes": [
           {
-            "name": "enable_http2",
-            "type": "bool",
-            "optional": true,
-            "computed": true,
-            "force_new": false
-          },
-          {
             "name": "fips_enabled",
             "type": "bool",
             "optional": true,
@@ -12020,11 +9246,8 @@ func init() {
             "name": "http2_enabled",
             "type": "bool",
             "optional": true,
-            "computed": true,
-            "force_new": false,
-            "conflicts_with": [
-              "enable_http2"
-            ]
+            "default": false,
+            "force_new": false
           },
           {
             "name": "location",
@@ -12079,37 +9302,6 @@ func init() {
           }
         ],
         "block_types": [
-          {
-            "type_name": "authentication_certificate",
-            "block": {
-              "attributes": [
-                {
-                  "name": "data",
-                  "type": "string",
-                  "required": true,
-                  "sensitive": true,
-                  "force_new": false
-                },
-                {
-                  "name": "id",
-                  "type": "string",
-                  "computed": true,
-                  "force_new": false
-                },
-                {
-                  "name": "name",
-                  "type": "string",
-                  "required": true,
-                  "force_new": false
-                }
-              ]
-            },
-            "nesting_mode": 2,
-            "required": false,
-            "optional": true,
-            "computed": false,
-            "force_new": false
-          },
           {
             "type_name": "autoscale_configuration",
             "block": {
@@ -12375,30 +9567,6 @@ func init() {
                 }
               ],
               "block_types": [
-                {
-                  "type_name": "authentication_certificate",
-                  "block": {
-                    "attributes": [
-                      {
-                        "name": "id",
-                        "type": "string",
-                        "computed": true,
-                        "force_new": false
-                      },
-                      {
-                        "name": "name",
-                        "type": "string",
-                        "required": true,
-                        "force_new": false
-                      }
-                    ]
-                  },
-                  "nesting_mode": 2,
-                  "required": false,
-                  "optional": true,
-                  "computed": false,
-                  "force_new": false
-                },
                 {
                   "type_name": "connection_draining",
                   "block": {
@@ -13632,6 +10800,13 @@ func init() {
             "block": {
               "attributes": [
                 {
+                  "name": "client_authentication_mode",
+                  "type": "string",
+                  "optional": true,
+                  "default": "Strict",
+                  "force_new": false
+                },
+                {
                   "name": "id",
                   "type": "string",
                   "computed": true,
@@ -13653,17 +10828,10 @@ func init() {
                   "force_new": false
                 },
                 {
-                  "name": "verify_client_cert_issuer_dn",
-                  "type": "bool",
-                  "optional": true,
-                  "computed": true,
-                  "force_new": false
-                },
-                {
                   "name": "verify_client_certificate_issuer_dn",
                   "type": "bool",
                   "optional": true,
-                  "computed": true,
+                  "default": false,
                   "force_new": false
                 },
                 {
@@ -14112,34 +11280,11 @@ func init() {
             "force_new": false
           },
           {
-            "name": "daily_data_cap_notifications_disabled",
-            "type": "bool",
-            "optional": true,
-            "computed": true,
-            "force_new": false,
-            "conflicts_with": [
-              "daily_data_cap_notifications_enabled"
-            ]
-          },
-          {
             "name": "daily_data_cap_notifications_enabled",
             "type": "bool",
             "optional": true,
-            "computed": true,
-            "force_new": false,
-            "conflicts_with": [
-              "daily_data_cap_notifications_disabled"
-            ]
-          },
-          {
-            "name": "disable_ip_masking",
-            "type": "bool",
-            "optional": true,
-            "computed": true,
-            "force_new": false,
-            "conflicts_with": [
-              "ip_masking_enabled"
-            ]
+            "default": true,
+            "force_new": false
           },
           {
             "name": "force_customer_storage_for_profiler",
@@ -14173,31 +11318,15 @@ func init() {
             "name": "ip_masking_enabled",
             "type": "bool",
             "optional": true,
-            "computed": true,
-            "force_new": false,
-            "conflicts_with": [
-              "disable_ip_masking"
-            ]
-          },
-          {
-            "name": "local_authentication_disabled",
-            "type": "bool",
-            "optional": true,
-            "computed": true,
-            "force_new": false,
-            "conflicts_with": [
-              "local_authentication_enabled"
-            ]
+            "default": true,
+            "force_new": false
           },
           {
             "name": "local_authentication_enabled",
             "type": "bool",
             "optional": true,
-            "computed": true,
-            "force_new": false,
-            "conflicts_with": [
-              "local_authentication_disabled"
-            ]
+            "default": true,
+            "force_new": false
           },
           {
             "name": "location",
@@ -16809,12 +13938,6 @@ func init() {
             "block": {
               "attributes": [
                 {
-                  "name": "key_source",
-                  "type": "string",
-                  "optional": true,
-                  "force_new": false
-                },
-                {
                   "name": "key_vault_key_id",
                   "type": "string",
                   "required": true,
@@ -18240,465 +15363,6 @@ func init() {
             "conflicts_with": [
               "week_days",
               "month_days"
-            ]
-          }
-        ]
-      }
-    },
-    "azurerm_automation_software_update_configuration": {
-      "block": {
-        "attributes": [
-          {
-            "name": "automation_account_id",
-            "type": "string",
-            "required": true,
-            "force_new": true
-          },
-          {
-            "name": "duration",
-            "type": "string",
-            "optional": true,
-            "default": "PT2H",
-            "force_new": false
-          },
-          {
-            "name": "error_code",
-            "type": "string",
-            "computed": true,
-            "force_new": false
-          },
-          {
-            "name": "error_message",
-            "type": "string",
-            "computed": true,
-            "force_new": false
-          },
-          {
-            "name": "name",
-            "type": "string",
-            "required": true,
-            "force_new": true
-          },
-          {
-            "name": "non_azure_computer_names",
-            "type": [
-              "list",
-              "string"
-            ],
-            "optional": true,
-            "force_new": false
-          },
-          {
-            "name": "virtual_machine_ids",
-            "type": [
-              "list",
-              "string"
-            ],
-            "optional": true,
-            "force_new": false
-          }
-        ],
-        "block_types": [
-          {
-            "type_name": "linux",
-            "block": {
-              "attributes": [
-                {
-                  "name": "classifications_included",
-                  "type": [
-                    "list",
-                    "string"
-                  ],
-                  "required": true,
-                  "force_new": false
-                },
-                {
-                  "name": "excluded_packages",
-                  "type": [
-                    "list",
-                    "string"
-                  ],
-                  "optional": true,
-                  "force_new": false
-                },
-                {
-                  "name": "included_packages",
-                  "type": [
-                    "list",
-                    "string"
-                  ],
-                  "optional": true,
-                  "force_new": false
-                },
-                {
-                  "name": "reboot",
-                  "type": "string",
-                  "optional": true,
-                  "default": "IfRequired",
-                  "force_new": false
-                }
-              ]
-            },
-            "nesting_mode": 2,
-            "max_items": 1,
-            "required": false,
-            "optional": true,
-            "computed": false,
-            "force_new": false,
-            "exactly_one_of": [
-              "windows",
-              "linux"
-            ]
-          },
-          {
-            "type_name": "post_task",
-            "block": {
-              "attributes": [
-                {
-                  "name": "parameters",
-                  "type": [
-                    "map",
-                    "string"
-                  ],
-                  "optional": true,
-                  "force_new": false
-                },
-                {
-                  "name": "source",
-                  "type": "string",
-                  "optional": true,
-                  "force_new": false
-                }
-              ]
-            },
-            "nesting_mode": 2,
-            "max_items": 1,
-            "required": false,
-            "optional": true,
-            "computed": false,
-            "force_new": false
-          },
-          {
-            "type_name": "pre_task",
-            "block": {
-              "attributes": [
-                {
-                  "name": "parameters",
-                  "type": [
-                    "map",
-                    "string"
-                  ],
-                  "optional": true,
-                  "force_new": false
-                },
-                {
-                  "name": "source",
-                  "type": "string",
-                  "optional": true,
-                  "force_new": false
-                }
-              ]
-            },
-            "nesting_mode": 2,
-            "max_items": 1,
-            "required": false,
-            "optional": true,
-            "computed": false,
-            "force_new": false
-          },
-          {
-            "type_name": "schedule",
-            "block": {
-              "attributes": [
-                {
-                  "name": "advanced_month_days",
-                  "type": [
-                    "list",
-                    "number"
-                  ],
-                  "optional": true,
-                  "force_new": false
-                },
-                {
-                  "name": "advanced_week_days",
-                  "type": [
-                    "list",
-                    "string"
-                  ],
-                  "optional": true,
-                  "force_new": false
-                },
-                {
-                  "name": "creation_time",
-                  "type": "string",
-                  "computed": true,
-                  "force_new": false
-                },
-                {
-                  "name": "description",
-                  "type": "string",
-                  "optional": true,
-                  "force_new": false
-                },
-                {
-                  "name": "expiry_time",
-                  "type": "string",
-                  "optional": true,
-                  "computed": true,
-                  "force_new": false
-                },
-                {
-                  "name": "expiry_time_offset_minutes",
-                  "type": "number",
-                  "optional": true,
-                  "force_new": false
-                },
-                {
-                  "name": "frequency",
-                  "type": "string",
-                  "required": true,
-                  "force_new": false
-                },
-                {
-                  "name": "interval",
-                  "type": "number",
-                  "optional": true,
-                  "force_new": false
-                },
-                {
-                  "name": "is_enabled",
-                  "type": "bool",
-                  "optional": true,
-                  "default": true,
-                  "force_new": false
-                },
-                {
-                  "name": "last_modified_time",
-                  "type": "string",
-                  "computed": true,
-                  "force_new": false
-                },
-                {
-                  "name": "next_run",
-                  "type": "string",
-                  "optional": true,
-                  "computed": true,
-                  "force_new": false
-                },
-                {
-                  "name": "next_run_offset_minutes",
-                  "type": "number",
-                  "optional": true,
-                  "force_new": false
-                },
-                {
-                  "name": "start_time",
-                  "type": "string",
-                  "optional": true,
-                  "computed": true,
-                  "force_new": false
-                },
-                {
-                  "name": "start_time_offset_minutes",
-                  "type": "number",
-                  "optional": true,
-                  "force_new": false
-                },
-                {
-                  "name": "time_zone",
-                  "type": "string",
-                  "optional": true,
-                  "default": "Etc/UTC",
-                  "force_new": false
-                }
-              ],
-              "block_types": [
-                {
-                  "type_name": "monthly_occurrence",
-                  "block": {
-                    "attributes": [
-                      {
-                        "name": "day",
-                        "type": "string",
-                        "required": true,
-                        "force_new": false
-                      },
-                      {
-                        "name": "occurrence",
-                        "type": "number",
-                        "required": true,
-                        "force_new": false
-                      }
-                    ]
-                  },
-                  "nesting_mode": 2,
-                  "max_items": 1,
-                  "required": false,
-                  "optional": true,
-                  "computed": false,
-                  "force_new": false
-                }
-              ]
-            },
-            "nesting_mode": 2,
-            "min_items": 1,
-            "max_items": 1,
-            "required": true,
-            "optional": false,
-            "computed": false,
-            "force_new": false
-          },
-          {
-            "type_name": "target",
-            "block": {
-              "block_types": [
-                {
-                  "type_name": "azure_query",
-                  "block": {
-                    "attributes": [
-                      {
-                        "name": "locations",
-                        "type": [
-                          "list",
-                          "string"
-                        ],
-                        "optional": true,
-                        "force_new": false
-                      },
-                      {
-                        "name": "scope",
-                        "type": [
-                          "list",
-                          "string"
-                        ],
-                        "optional": true,
-                        "force_new": false
-                      },
-                      {
-                        "name": "tag_filter",
-                        "type": "string",
-                        "optional": true,
-                        "force_new": false
-                      }
-                    ],
-                    "block_types": [
-                      {
-                        "type_name": "tags",
-                        "block": {
-                          "attributes": [
-                            {
-                              "name": "tag",
-                              "type": "string",
-                              "required": true,
-                              "force_new": false
-                            },
-                            {
-                              "name": "values",
-                              "type": [
-                                "list",
-                                "string"
-                              ],
-                              "required": true,
-                              "force_new": false
-                            }
-                          ]
-                        },
-                        "nesting_mode": 2,
-                        "required": false,
-                        "optional": true,
-                        "computed": false,
-                        "force_new": false
-                      }
-                    ]
-                  },
-                  "nesting_mode": 2,
-                  "required": false,
-                  "optional": true,
-                  "computed": false,
-                  "force_new": false
-                },
-                {
-                  "type_name": "non_azure_query",
-                  "block": {
-                    "attributes": [
-                      {
-                        "name": "function_alias",
-                        "type": "string",
-                        "optional": true,
-                        "force_new": false
-                      },
-                      {
-                        "name": "workspace_id",
-                        "type": "string",
-                        "optional": true,
-                        "force_new": false
-                      }
-                    ]
-                  },
-                  "nesting_mode": 2,
-                  "required": false,
-                  "optional": true,
-                  "computed": false,
-                  "force_new": false
-                }
-              ]
-            },
-            "nesting_mode": 2,
-            "max_items": 1,
-            "required": false,
-            "optional": true,
-            "computed": false,
-            "force_new": false
-          },
-          {
-            "type_name": "windows",
-            "block": {
-              "attributes": [
-                {
-                  "name": "classifications_included",
-                  "type": [
-                    "list",
-                    "string"
-                  ],
-                  "required": true,
-                  "force_new": false
-                },
-                {
-                  "name": "excluded_knowledge_base_numbers",
-                  "type": [
-                    "list",
-                    "string"
-                  ],
-                  "optional": true,
-                  "force_new": false
-                },
-                {
-                  "name": "included_knowledge_base_numbers",
-                  "type": [
-                    "list",
-                    "string"
-                  ],
-                  "optional": true,
-                  "force_new": false
-                },
-                {
-                  "name": "reboot",
-                  "type": "string",
-                  "optional": true,
-                  "default": "IfRequired",
-                  "force_new": false
-                }
-              ]
-            },
-            "nesting_mode": 2,
-            "max_items": 1,
-            "required": false,
-            "optional": true,
-            "computed": false,
-            "force_new": false,
-            "exactly_one_of": [
-              "windows",
-              "linux"
             ]
           }
         ]
@@ -20939,68 +17603,6 @@ func init() {
         ]
       }
     },
-    "azurerm_batch_certificate": {
-      "block": {
-        "attributes": [
-          {
-            "name": "account_name",
-            "type": "string",
-            "required": true,
-            "force_new": true
-          },
-          {
-            "name": "certificate",
-            "type": "string",
-            "required": true,
-            "sensitive": true,
-            "force_new": false
-          },
-          {
-            "name": "format",
-            "type": "string",
-            "required": true,
-            "force_new": false
-          },
-          {
-            "name": "name",
-            "type": "string",
-            "computed": true,
-            "force_new": false
-          },
-          {
-            "name": "password",
-            "type": "string",
-            "optional": true,
-            "sensitive": true,
-            "force_new": false
-          },
-          {
-            "name": "public_data",
-            "type": "string",
-            "computed": true,
-            "force_new": false
-          },
-          {
-            "name": "resource_group_name",
-            "type": "string",
-            "required": true,
-            "force_new": true
-          },
-          {
-            "name": "thumbprint",
-            "type": "string",
-            "required": true,
-            "force_new": true
-          },
-          {
-            "name": "thumbprint_algorithm",
-            "type": "string",
-            "required": true,
-            "force_new": true
-          }
-        ]
-      }
-    },
     "azurerm_batch_job": {
       "block": {
         "attributes": [
@@ -21157,45 +17759,6 @@ func init() {
             },
             "nesting_mode": 2,
             "max_items": 1,
-            "required": false,
-            "optional": true,
-            "computed": false,
-            "force_new": false
-          },
-          {
-            "type_name": "certificate",
-            "block": {
-              "attributes": [
-                {
-                  "name": "id",
-                  "type": "string",
-                  "required": true,
-                  "force_new": false
-                },
-                {
-                  "name": "store_location",
-                  "type": "string",
-                  "required": true,
-                  "force_new": false
-                },
-                {
-                  "name": "store_name",
-                  "type": "string",
-                  "optional": true,
-                  "force_new": false
-                },
-                {
-                  "name": "visibility",
-                  "type": [
-                    "set",
-                    "string"
-                  ],
-                  "optional": true,
-                  "force_new": false
-                }
-              ]
-            },
-            "nesting_mode": 2,
             "required": false,
             "optional": true,
             "computed": false,
@@ -22911,11 +19474,8 @@ func init() {
             "name": "calling_enabled",
             "type": "bool",
             "optional": true,
-            "computed": true,
-            "force_new": false,
-            "conflicts_with": [
-              "enable_calling"
-            ]
+            "default": false,
+            "force_new": false
           },
           {
             "name": "calling_web_hook",
@@ -22930,16 +19490,6 @@ func init() {
             "optional": true,
             "default": "CommercialDeployment",
             "force_new": false
-          },
-          {
-            "name": "enable_calling",
-            "type": "bool",
-            "optional": true,
-            "computed": true,
-            "force_new": false,
-            "conflicts_with": [
-              "calling_enabled"
-            ]
           },
           {
             "name": "location",
@@ -23195,8 +19745,7 @@ func init() {
           {
             "name": "microsoft_app_type",
             "type": "string",
-            "optional": true,
-            "computed": true,
+            "required": true,
             "force_new": true
           },
           {
@@ -23410,8 +19959,7 @@ func init() {
           {
             "name": "microsoft_app_type",
             "type": "string",
-            "optional": true,
-            "computed": true,
+            "required": true,
             "force_new": true
           },
           {
@@ -23530,8 +20078,7 @@ func init() {
           {
             "name": "microsoft_app_type",
             "type": "string",
-            "optional": true,
-            "computed": true,
+            "required": true,
             "force_new": true
           },
           {
@@ -24995,6 +21542,943 @@ func init() {
         ]
       }
     },
+    "azurerm_cdn_frontdoor_batch_rule_set": {
+      "block": {
+        "attributes": [
+          {
+            "name": "cdn_frontdoor_profile_id",
+            "type": "string",
+            "required": true,
+            "force_new": true
+          },
+          {
+            "name": "id",
+            "type": "string",
+            "computed": true,
+            "force_new": false
+          },
+          {
+            "name": "name",
+            "type": "string",
+            "required": true,
+            "force_new": true
+          }
+        ],
+        "block_types": [
+          {
+            "type_name": "rule",
+            "block": {
+              "attributes": [
+                {
+                  "name": "behaviour_on_match",
+                  "type": "string",
+                  "optional": true,
+                  "default": "Continue",
+                  "force_new": false
+                },
+                {
+                  "name": "name",
+                  "type": "string",
+                  "required": true,
+                  "force_new": false
+                },
+                {
+                  "name": "order",
+                  "type": "number",
+                  "required": true,
+                  "force_new": false
+                }
+              ],
+              "block_types": [
+                {
+                  "type_name": "actions",
+                  "block": {
+                    "block_types": [
+                      {
+                        "type_name": "modify_request_header",
+                        "block": {
+                          "attributes": [
+                            {
+                              "name": "header_name",
+                              "type": "string",
+                              "required": true,
+                              "force_new": false
+                            },
+                            {
+                              "name": "header_value",
+                              "type": "string",
+                              "optional": true,
+                              "force_new": false
+                            },
+                            {
+                              "name": "operator",
+                              "type": "string",
+                              "required": true,
+                              "force_new": false
+                            }
+                          ]
+                        },
+                        "nesting_mode": 2,
+                        "required": false,
+                        "optional": true,
+                        "computed": false,
+                        "force_new": false
+                      },
+                      {
+                        "type_name": "modify_response_header",
+                        "block": {
+                          "attributes": [
+                            {
+                              "name": "header_name",
+                              "type": "string",
+                              "required": true,
+                              "force_new": false
+                            },
+                            {
+                              "name": "header_value",
+                              "type": "string",
+                              "optional": true,
+                              "force_new": false
+                            },
+                            {
+                              "name": "operator",
+                              "type": "string",
+                              "required": true,
+                              "force_new": false
+                            }
+                          ]
+                        },
+                        "nesting_mode": 2,
+                        "required": false,
+                        "optional": true,
+                        "computed": false,
+                        "force_new": false
+                      },
+                      {
+                        "type_name": "route_configuration_override",
+                        "block": {
+                          "block_types": [
+                            {
+                              "type_name": "caching",
+                              "block": {
+                                "attributes": [
+                                  {
+                                    "name": "behaviour",
+                                    "type": "string",
+                                    "required": true,
+                                    "force_new": false
+                                  },
+                                  {
+                                    "name": "compression_enabled",
+                                    "type": "bool",
+                                    "optional": true,
+                                    "default": false,
+                                    "force_new": false
+                                  },
+                                  {
+                                    "name": "duration",
+                                    "type": "string",
+                                    "optional": true,
+                                    "force_new": false
+                                  },
+                                  {
+                                    "name": "query_string_behaviour",
+                                    "type": "string",
+                                    "optional": true,
+                                    "force_new": false
+                                  },
+                                  {
+                                    "name": "query_string_parameters",
+                                    "type": [
+                                      "list",
+                                      "string"
+                                    ],
+                                    "optional": true,
+                                    "force_new": false
+                                  }
+                                ]
+                              },
+                              "nesting_mode": 2,
+                              "min_items": 1,
+                              "max_items": 1,
+                              "required": true,
+                              "optional": false,
+                              "computed": false,
+                              "force_new": false
+                            },
+                            {
+                              "type_name": "origin_group",
+                              "block": {
+                                "attributes": [
+                                  {
+                                    "name": "cdn_frontdoor_origin_group_id",
+                                    "type": "string",
+                                    "required": true,
+                                    "force_new": false
+                                  },
+                                  {
+                                    "name": "forwarding_protocol",
+                                    "type": "string",
+                                    "required": true,
+                                    "force_new": false
+                                  }
+                                ]
+                              },
+                              "nesting_mode": 2,
+                              "max_items": 1,
+                              "required": false,
+                              "optional": true,
+                              "computed": false,
+                              "force_new": false
+                            }
+                          ]
+                        },
+                        "nesting_mode": 2,
+                        "max_items": 1,
+                        "required": false,
+                        "optional": true,
+                        "computed": false,
+                        "force_new": false
+                      },
+                      {
+                        "type_name": "url_redirect",
+                        "block": {
+                          "attributes": [
+                            {
+                              "name": "destination_fragment",
+                              "type": "string",
+                              "optional": true,
+                              "force_new": false
+                            },
+                            {
+                              "name": "destination_host_name",
+                              "type": "string",
+                              "optional": true,
+                              "force_new": false
+                            },
+                            {
+                              "name": "destination_path",
+                              "type": "string",
+                              "optional": true,
+                              "force_new": false
+                            },
+                            {
+                              "name": "query_string",
+                              "type": "string",
+                              "optional": true,
+                              "force_new": false
+                            },
+                            {
+                              "name": "redirect_protocol",
+                              "type": "string",
+                              "optional": true,
+                              "default": "MatchRequest",
+                              "force_new": false
+                            },
+                            {
+                              "name": "redirect_type",
+                              "type": "string",
+                              "required": true,
+                              "force_new": false
+                            }
+                          ]
+                        },
+                        "nesting_mode": 2,
+                        "max_items": 1,
+                        "required": false,
+                        "optional": true,
+                        "computed": false,
+                        "force_new": false
+                      },
+                      {
+                        "type_name": "url_rewrite",
+                        "block": {
+                          "attributes": [
+                            {
+                              "name": "destination_path",
+                              "type": "string",
+                              "required": true,
+                              "force_new": false
+                            },
+                            {
+                              "name": "preserve_unmatched_path_enabled",
+                              "type": "bool",
+                              "optional": true,
+                              "default": false,
+                              "force_new": false
+                            },
+                            {
+                              "name": "source_pattern",
+                              "type": "string",
+                              "required": true,
+                              "force_new": false
+                            }
+                          ]
+                        },
+                        "nesting_mode": 2,
+                        "max_items": 1,
+                        "required": false,
+                        "optional": true,
+                        "computed": false,
+                        "force_new": false
+                      }
+                    ]
+                  },
+                  "nesting_mode": 2,
+                  "min_items": 1,
+                  "max_items": 1,
+                  "required": true,
+                  "optional": false,
+                  "computed": false,
+                  "force_new": false
+                },
+                {
+                  "type_name": "conditions",
+                  "block": {
+                    "block_types": [
+                      {
+                        "type_name": "client_port",
+                        "block": {
+                          "attributes": [
+                            {
+                              "name": "operator",
+                              "type": "string",
+                              "required": true,
+                              "force_new": false
+                            },
+                            {
+                              "name": "values",
+                              "type": [
+                                "list",
+                                "string"
+                              ],
+                              "optional": true,
+                              "force_new": false
+                            }
+                          ]
+                        },
+                        "nesting_mode": 2,
+                        "required": false,
+                        "optional": true,
+                        "computed": false,
+                        "force_new": false
+                      },
+                      {
+                        "type_name": "device_type",
+                        "block": {
+                          "attributes": [
+                            {
+                              "name": "operator",
+                              "type": "string",
+                              "required": true,
+                              "force_new": false
+                            },
+                            {
+                              "name": "values",
+                              "type": [
+                                "list",
+                                "string"
+                              ],
+                              "required": true,
+                              "force_new": false
+                            }
+                          ]
+                        },
+                        "nesting_mode": 2,
+                        "required": false,
+                        "optional": true,
+                        "computed": false,
+                        "force_new": false
+                      },
+                      {
+                        "type_name": "host_name",
+                        "block": {
+                          "attributes": [
+                            {
+                              "name": "operator",
+                              "type": "string",
+                              "required": true,
+                              "force_new": false
+                            },
+                            {
+                              "name": "transforms",
+                              "type": [
+                                "set",
+                                "string"
+                              ],
+                              "optional": true,
+                              "force_new": false
+                            },
+                            {
+                              "name": "values",
+                              "type": [
+                                "list",
+                                "string"
+                              ],
+                              "optional": true,
+                              "force_new": false
+                            }
+                          ]
+                        },
+                        "nesting_mode": 2,
+                        "required": false,
+                        "optional": true,
+                        "computed": false,
+                        "force_new": false
+                      },
+                      {
+                        "type_name": "http_version",
+                        "block": {
+                          "attributes": [
+                            {
+                              "name": "operator",
+                              "type": "string",
+                              "required": true,
+                              "force_new": false
+                            },
+                            {
+                              "name": "values",
+                              "type": [
+                                "set",
+                                "string"
+                              ],
+                              "required": true,
+                              "force_new": false
+                            }
+                          ]
+                        },
+                        "nesting_mode": 2,
+                        "required": false,
+                        "optional": true,
+                        "computed": false,
+                        "force_new": false
+                      },
+                      {
+                        "type_name": "post_argument",
+                        "block": {
+                          "attributes": [
+                            {
+                              "name": "name",
+                              "type": "string",
+                              "required": true,
+                              "force_new": false
+                            },
+                            {
+                              "name": "operator",
+                              "type": "string",
+                              "required": true,
+                              "force_new": false
+                            },
+                            {
+                              "name": "transforms",
+                              "type": [
+                                "set",
+                                "string"
+                              ],
+                              "optional": true,
+                              "force_new": false
+                            },
+                            {
+                              "name": "values",
+                              "type": [
+                                "list",
+                                "string"
+                              ],
+                              "optional": true,
+                              "force_new": false
+                            }
+                          ]
+                        },
+                        "nesting_mode": 2,
+                        "required": false,
+                        "optional": true,
+                        "computed": false,
+                        "force_new": false
+                      },
+                      {
+                        "type_name": "query_string",
+                        "block": {
+                          "attributes": [
+                            {
+                              "name": "operator",
+                              "type": "string",
+                              "required": true,
+                              "force_new": false
+                            },
+                            {
+                              "name": "transforms",
+                              "type": [
+                                "set",
+                                "string"
+                              ],
+                              "optional": true,
+                              "force_new": false
+                            },
+                            {
+                              "name": "values",
+                              "type": [
+                                "list",
+                                "string"
+                              ],
+                              "optional": true,
+                              "force_new": false
+                            }
+                          ]
+                        },
+                        "nesting_mode": 2,
+                        "required": false,
+                        "optional": true,
+                        "computed": false,
+                        "force_new": false
+                      },
+                      {
+                        "type_name": "remote_address",
+                        "block": {
+                          "attributes": [
+                            {
+                              "name": "operator",
+                              "type": "string",
+                              "required": true,
+                              "force_new": false
+                            },
+                            {
+                              "name": "values",
+                              "type": [
+                                "list",
+                                "string"
+                              ],
+                              "required": true,
+                              "force_new": false
+                            }
+                          ]
+                        },
+                        "nesting_mode": 2,
+                        "required": false,
+                        "optional": true,
+                        "computed": false,
+                        "force_new": false
+                      },
+                      {
+                        "type_name": "request_body",
+                        "block": {
+                          "attributes": [
+                            {
+                              "name": "operator",
+                              "type": "string",
+                              "required": true,
+                              "force_new": false
+                            },
+                            {
+                              "name": "transforms",
+                              "type": [
+                                "set",
+                                "string"
+                              ],
+                              "optional": true,
+                              "force_new": false
+                            },
+                            {
+                              "name": "values",
+                              "type": [
+                                "list",
+                                "string"
+                              ],
+                              "optional": true,
+                              "force_new": false
+                            }
+                          ]
+                        },
+                        "nesting_mode": 2,
+                        "required": false,
+                        "optional": true,
+                        "computed": false,
+                        "force_new": false
+                      },
+                      {
+                        "type_name": "request_cookies",
+                        "block": {
+                          "attributes": [
+                            {
+                              "name": "name",
+                              "type": "string",
+                              "required": true,
+                              "force_new": false
+                            },
+                            {
+                              "name": "operator",
+                              "type": "string",
+                              "required": true,
+                              "force_new": false
+                            },
+                            {
+                              "name": "transforms",
+                              "type": [
+                                "set",
+                                "string"
+                              ],
+                              "optional": true,
+                              "force_new": false
+                            },
+                            {
+                              "name": "values",
+                              "type": [
+                                "list",
+                                "string"
+                              ],
+                              "optional": true,
+                              "force_new": false
+                            }
+                          ]
+                        },
+                        "nesting_mode": 2,
+                        "required": false,
+                        "optional": true,
+                        "computed": false,
+                        "force_new": false
+                      },
+                      {
+                        "type_name": "request_file_extension",
+                        "block": {
+                          "attributes": [
+                            {
+                              "name": "operator",
+                              "type": "string",
+                              "required": true,
+                              "force_new": false
+                            },
+                            {
+                              "name": "transforms",
+                              "type": [
+                                "set",
+                                "string"
+                              ],
+                              "optional": true,
+                              "force_new": false
+                            },
+                            {
+                              "name": "values",
+                              "type": [
+                                "list",
+                                "string"
+                              ],
+                              "optional": true,
+                              "force_new": false
+                            }
+                          ]
+                        },
+                        "nesting_mode": 2,
+                        "required": false,
+                        "optional": true,
+                        "computed": false,
+                        "force_new": false
+                      },
+                      {
+                        "type_name": "request_filename",
+                        "block": {
+                          "attributes": [
+                            {
+                              "name": "operator",
+                              "type": "string",
+                              "required": true,
+                              "force_new": false
+                            },
+                            {
+                              "name": "transforms",
+                              "type": [
+                                "set",
+                                "string"
+                              ],
+                              "optional": true,
+                              "force_new": false
+                            },
+                            {
+                              "name": "values",
+                              "type": [
+                                "list",
+                                "string"
+                              ],
+                              "optional": true,
+                              "force_new": false
+                            }
+                          ]
+                        },
+                        "nesting_mode": 2,
+                        "required": false,
+                        "optional": true,
+                        "computed": false,
+                        "force_new": false
+                      },
+                      {
+                        "type_name": "request_header",
+                        "block": {
+                          "attributes": [
+                            {
+                              "name": "name",
+                              "type": "string",
+                              "required": true,
+                              "force_new": false
+                            },
+                            {
+                              "name": "operator",
+                              "type": "string",
+                              "required": true,
+                              "force_new": false
+                            },
+                            {
+                              "name": "transforms",
+                              "type": [
+                                "set",
+                                "string"
+                              ],
+                              "optional": true,
+                              "force_new": false
+                            },
+                            {
+                              "name": "values",
+                              "type": [
+                                "list",
+                                "string"
+                              ],
+                              "optional": true,
+                              "force_new": false
+                            }
+                          ]
+                        },
+                        "nesting_mode": 2,
+                        "required": false,
+                        "optional": true,
+                        "computed": false,
+                        "force_new": false
+                      },
+                      {
+                        "type_name": "request_method",
+                        "block": {
+                          "attributes": [
+                            {
+                              "name": "operator",
+                              "type": "string",
+                              "required": true,
+                              "force_new": false
+                            },
+                            {
+                              "name": "values",
+                              "type": [
+                                "set",
+                                "string"
+                              ],
+                              "required": true,
+                              "force_new": false
+                            }
+                          ]
+                        },
+                        "nesting_mode": 2,
+                        "required": false,
+                        "optional": true,
+                        "computed": false,
+                        "force_new": false
+                      },
+                      {
+                        "type_name": "request_path",
+                        "block": {
+                          "attributes": [
+                            {
+                              "name": "operator",
+                              "type": "string",
+                              "required": true,
+                              "force_new": false
+                            },
+                            {
+                              "name": "transforms",
+                              "type": [
+                                "set",
+                                "string"
+                              ],
+                              "optional": true,
+                              "force_new": false
+                            },
+                            {
+                              "name": "values",
+                              "type": [
+                                "list",
+                                "string"
+                              ],
+                              "optional": true,
+                              "force_new": false
+                            }
+                          ]
+                        },
+                        "nesting_mode": 2,
+                        "required": false,
+                        "optional": true,
+                        "computed": false,
+                        "force_new": false
+                      },
+                      {
+                        "type_name": "request_scheme",
+                        "block": {
+                          "attributes": [
+                            {
+                              "name": "operator",
+                              "type": "string",
+                              "required": true,
+                              "force_new": false
+                            },
+                            {
+                              "name": "values",
+                              "type": [
+                                "list",
+                                "string"
+                              ],
+                              "required": true,
+                              "force_new": false
+                            }
+                          ]
+                        },
+                        "nesting_mode": 2,
+                        "required": false,
+                        "optional": true,
+                        "computed": false,
+                        "force_new": false
+                      },
+                      {
+                        "type_name": "request_url",
+                        "block": {
+                          "attributes": [
+                            {
+                              "name": "operator",
+                              "type": "string",
+                              "required": true,
+                              "force_new": false
+                            },
+                            {
+                              "name": "transforms",
+                              "type": [
+                                "set",
+                                "string"
+                              ],
+                              "optional": true,
+                              "force_new": false
+                            },
+                            {
+                              "name": "values",
+                              "type": [
+                                "list",
+                                "string"
+                              ],
+                              "optional": true,
+                              "force_new": false
+                            }
+                          ]
+                        },
+                        "nesting_mode": 2,
+                        "required": false,
+                        "optional": true,
+                        "computed": false,
+                        "force_new": false
+                      },
+                      {
+                        "type_name": "server_port",
+                        "block": {
+                          "attributes": [
+                            {
+                              "name": "operator",
+                              "type": "string",
+                              "required": true,
+                              "force_new": false
+                            },
+                            {
+                              "name": "values",
+                              "type": [
+                                "set",
+                                "string"
+                              ],
+                              "optional": true,
+                              "force_new": false
+                            }
+                          ]
+                        },
+                        "nesting_mode": 2,
+                        "required": false,
+                        "optional": true,
+                        "computed": false,
+                        "force_new": false
+                      },
+                      {
+                        "type_name": "socket_address",
+                        "block": {
+                          "attributes": [
+                            {
+                              "name": "operator",
+                              "type": "string",
+                              "required": true,
+                              "force_new": false
+                            },
+                            {
+                              "name": "values",
+                              "type": [
+                                "list",
+                                "string"
+                              ],
+                              "required": true,
+                              "force_new": false
+                            }
+                          ]
+                        },
+                        "nesting_mode": 2,
+                        "required": false,
+                        "optional": true,
+                        "computed": false,
+                        "force_new": false
+                      },
+                      {
+                        "type_name": "ssl_protocol",
+                        "block": {
+                          "attributes": [
+                            {
+                              "name": "operator",
+                              "type": "string",
+                              "required": true,
+                              "force_new": false
+                            },
+                            {
+                              "name": "values",
+                              "type": [
+                                "set",
+                                "string"
+                              ],
+                              "required": true,
+                              "force_new": false
+                            }
+                          ]
+                        },
+                        "nesting_mode": 2,
+                        "required": false,
+                        "optional": true,
+                        "computed": false,
+                        "force_new": false
+                      }
+                    ]
+                  },
+                  "nesting_mode": 2,
+                  "max_items": 1,
+                  "required": false,
+                  "optional": true,
+                  "computed": false,
+                  "force_new": false
+                }
+              ]
+            },
+            "nesting_mode": 2,
+            "min_items": 1,
+            "max_items": 100,
+            "required": true,
+            "optional": false,
+            "computed": false,
+            "force_new": false
+          }
+        ]
+      }
+    },
     "azurerm_cdn_frontdoor_custom_domain": {
       "block": {
         "attributes": [
@@ -25055,24 +22539,11 @@ func init() {
                   "force_new": false
                 },
                 {
-                  "name": "minimum_tls_version",
-                  "type": "string",
-                  "optional": true,
-                  "computed": true,
-                  "force_new": false,
-                  "conflicts_with": [
-                    "tls.0.minimum_version"
-                  ]
-                },
-                {
                   "name": "minimum_version",
                   "type": "string",
                   "optional": true,
-                  "computed": true,
-                  "force_new": false,
-                  "conflicts_with": [
-                    "tls.0.minimum_tls_version"
-                  ]
+                  "default": "TLS12",
+                  "force_new": false
                 }
               ],
               "block_types": [
@@ -26147,7 +23618,7 @@ func init() {
       "block": {
         "attributes": [
           {
-            "name": "behavior_on_match",
+            "name": "behaviour_on_match",
             "type": "string",
             "optional": true,
             "default": "Continue",
@@ -26184,15 +23655,9 @@ func init() {
             "block": {
               "block_types": [
                 {
-                  "type_name": "request_header_action",
+                  "type_name": "modify_request_header",
                   "block": {
                     "attributes": [
-                      {
-                        "name": "header_action",
-                        "type": "string",
-                        "required": true,
-                        "force_new": false
-                      },
                       {
                         "name": "header_name",
                         "type": "string",
@@ -26200,9 +23665,15 @@ func init() {
                         "force_new": false
                       },
                       {
-                        "name": "value",
+                        "name": "header_value",
                         "type": "string",
                         "optional": true,
+                        "force_new": false
+                      },
+                      {
+                        "name": "operator",
+                        "type": "string",
+                        "required": true,
                         "force_new": false
                       }
                     ]
@@ -26214,15 +23685,9 @@ func init() {
                   "force_new": false
                 },
                 {
-                  "type_name": "response_header_action",
+                  "type_name": "modify_response_header",
                   "block": {
                     "attributes": [
-                      {
-                        "name": "header_action",
-                        "type": "string",
-                        "required": true,
-                        "force_new": false
-                      },
                       {
                         "name": "header_name",
                         "type": "string",
@@ -26230,9 +23695,15 @@ func init() {
                         "force_new": false
                       },
                       {
-                        "name": "value",
+                        "name": "header_value",
                         "type": "string",
                         "optional": true,
+                        "force_new": false
+                      },
+                      {
+                        "name": "operator",
+                        "type": "string",
+                        "required": true,
                         "force_new": false
                       }
                     ]
@@ -26244,52 +23715,80 @@ func init() {
                   "force_new": false
                 },
                 {
-                  "type_name": "route_configuration_override_action",
+                  "type_name": "route_configuration_override",
                   "block": {
-                    "attributes": [
+                    "block_types": [
                       {
-                        "name": "cache_behavior",
-                        "type": "string",
-                        "optional": true,
+                        "type_name": "caching",
+                        "block": {
+                          "attributes": [
+                            {
+                              "name": "behaviour",
+                              "type": "string",
+                              "required": true,
+                              "force_new": false
+                            },
+                            {
+                              "name": "compression_enabled",
+                              "type": "bool",
+                              "optional": true,
+                              "default": false,
+                              "force_new": false
+                            },
+                            {
+                              "name": "duration",
+                              "type": "string",
+                              "optional": true,
+                              "force_new": false
+                            },
+                            {
+                              "name": "query_string_behaviour",
+                              "type": "string",
+                              "optional": true,
+                              "force_new": false
+                            },
+                            {
+                              "name": "query_string_parameters",
+                              "type": [
+                                "list",
+                                "string"
+                              ],
+                              "optional": true,
+                              "force_new": false
+                            }
+                          ]
+                        },
+                        "nesting_mode": 2,
+                        "min_items": 1,
+                        "max_items": 1,
+                        "required": true,
+                        "optional": false,
+                        "computed": false,
                         "force_new": false
                       },
                       {
-                        "name": "cache_duration",
-                        "type": "string",
+                        "type_name": "origin_group",
+                        "block": {
+                          "attributes": [
+                            {
+                              "name": "cdn_frontdoor_origin_group_id",
+                              "type": "string",
+                              "required": true,
+                              "force_new": false
+                            },
+                            {
+                              "name": "forwarding_protocol",
+                              "type": "string",
+                              "required": true,
+                              "force_new": false
+                            }
+                          ]
+                        },
+                        "nesting_mode": 2,
+                        "max_items": 1,
+                        "required": false,
                         "optional": true,
-                        "force_new": false
-                      },
-                      {
-                        "name": "cdn_frontdoor_origin_group_id",
-                        "type": "string",
-                        "optional": true,
-                        "force_new": false
-                      },
-                      {
-                        "name": "compression_enabled",
-                        "type": "bool",
-                        "optional": true,
-                        "force_new": false
-                      },
-                      {
-                        "name": "forwarding_protocol",
-                        "type": "string",
-                        "optional": true,
-                        "force_new": false
-                      },
-                      {
-                        "name": "query_string_caching_behavior",
-                        "type": "string",
-                        "optional": true,
-                        "force_new": false
-                      },
-                      {
-                        "name": "query_string_parameters",
-                        "type": [
-                          "list",
-                          "string"
-                        ],
-                        "optional": true,
+                        "computed": false,
                         "force_new": false
                       }
                     ]
@@ -26302,34 +23801,31 @@ func init() {
                   "force_new": false
                 },
                 {
-                  "type_name": "url_redirect_action",
+                  "type_name": "url_redirect",
                   "block": {
                     "attributes": [
                       {
                         "name": "destination_fragment",
                         "type": "string",
                         "optional": true,
-                        "default": "",
                         "force_new": false
                       },
                       {
-                        "name": "destination_hostname",
+                        "name": "destination_host_name",
                         "type": "string",
-                        "required": true,
+                        "optional": true,
                         "force_new": false
                       },
                       {
                         "name": "destination_path",
                         "type": "string",
                         "optional": true,
-                        "default": "",
                         "force_new": false
                       },
                       {
                         "name": "query_string",
                         "type": "string",
                         "optional": true,
-                        "default": "",
                         "force_new": false
                       },
                       {
@@ -26355,17 +23851,17 @@ func init() {
                   "force_new": false
                 },
                 {
-                  "type_name": "url_rewrite_action",
+                  "type_name": "url_rewrite",
                   "block": {
                     "attributes": [
                       {
-                        "name": "destination",
+                        "name": "destination_path",
                         "type": "string",
                         "required": true,
                         "force_new": false
                       },
                       {
-                        "name": "preserve_unmatched_path",
+                        "name": "preserve_unmatched_path_enabled",
                         "type": "bool",
                         "optional": true,
                         "default": false,
@@ -26401,28 +23897,48 @@ func init() {
             "block": {
               "block_types": [
                 {
-                  "type_name": "client_port_condition",
+                  "type_name": "client_port",
                   "block": {
                     "attributes": [
                       {
-                        "name": "match_values",
+                        "name": "operator",
+                        "type": "string",
+                        "required": true,
+                        "force_new": false
+                      },
+                      {
+                        "name": "values",
                         "type": [
                           "list",
                           "string"
                         ],
                         "optional": true,
                         "force_new": false
-                      },
-                      {
-                        "name": "negate_condition",
-                        "type": "bool",
-                        "optional": true,
-                        "default": false,
-                        "force_new": false
-                      },
+                      }
+                    ]
+                  },
+                  "nesting_mode": 2,
+                  "required": false,
+                  "optional": true,
+                  "computed": false,
+                  "force_new": false
+                },
+                {
+                  "type_name": "device_type",
+                  "block": {
+                    "attributes": [
                       {
                         "name": "operator",
                         "type": "string",
+                        "required": true,
+                        "force_new": false
+                      },
+                      {
+                        "name": "values",
+                        "type": [
+                          "list",
+                          "string"
+                        ],
                         "required": true,
                         "force_new": false
                       }
@@ -26435,29 +23951,76 @@ func init() {
                   "force_new": false
                 },
                 {
-                  "type_name": "cookies_condition",
+                  "type_name": "host_name",
                   "block": {
                     "attributes": [
                       {
-                        "name": "cookie_name",
+                        "name": "operator",
                         "type": "string",
                         "required": true,
                         "force_new": false
                       },
                       {
-                        "name": "match_values",
+                        "name": "transforms",
                         "type": [
-                          "list",
+                          "set",
                           "string"
                         ],
                         "optional": true,
                         "force_new": false
                       },
                       {
-                        "name": "negate_condition",
-                        "type": "bool",
+                        "name": "values",
+                        "type": [
+                          "list",
+                          "string"
+                        ],
                         "optional": true,
-                        "default": false,
+                        "force_new": false
+                      }
+                    ]
+                  },
+                  "nesting_mode": 2,
+                  "required": false,
+                  "optional": true,
+                  "computed": false,
+                  "force_new": false
+                },
+                {
+                  "type_name": "http_version",
+                  "block": {
+                    "attributes": [
+                      {
+                        "name": "operator",
+                        "type": "string",
+                        "required": true,
+                        "force_new": false
+                      },
+                      {
+                        "name": "values",
+                        "type": [
+                          "set",
+                          "string"
+                        ],
+                        "required": true,
+                        "force_new": false
+                      }
+                    ]
+                  },
+                  "nesting_mode": 2,
+                  "required": false,
+                  "optional": true,
+                  "computed": false,
+                  "force_new": false
+                },
+                {
+                  "type_name": "post_argument",
+                  "block": {
+                    "attributes": [
+                      {
+                        "name": "name",
+                        "type": "string",
+                        "required": true,
                         "force_new": false
                       },
                       {
@@ -26474,6 +24037,15 @@ func init() {
                         ],
                         "optional": true,
                         "force_new": false
+                      },
+                      {
+                        "name": "values",
+                        "type": [
+                          "list",
+                          "string"
+                        ],
+                        "optional": true,
+                        "force_new": false
                       }
                     ]
                   },
@@ -26484,23 +24056,112 @@ func init() {
                   "force_new": false
                 },
                 {
-                  "type_name": "host_name_condition",
+                  "type_name": "query_string",
                   "block": {
                     "attributes": [
                       {
-                        "name": "match_values",
+                        "name": "operator",
+                        "type": "string",
+                        "required": true,
+                        "force_new": false
+                      },
+                      {
+                        "name": "transforms",
                         "type": [
-                          "list",
+                          "set",
                           "string"
                         ],
                         "optional": true,
                         "force_new": false
                       },
                       {
-                        "name": "negate_condition",
-                        "type": "bool",
+                        "name": "values",
+                        "type": [
+                          "list",
+                          "string"
+                        ],
                         "optional": true,
-                        "default": false,
+                        "force_new": false
+                      }
+                    ]
+                  },
+                  "nesting_mode": 2,
+                  "required": false,
+                  "optional": true,
+                  "computed": false,
+                  "force_new": false
+                },
+                {
+                  "type_name": "remote_address",
+                  "block": {
+                    "attributes": [
+                      {
+                        "name": "operator",
+                        "type": "string",
+                        "required": true,
+                        "force_new": false
+                      },
+                      {
+                        "name": "values",
+                        "type": [
+                          "list",
+                          "string"
+                        ],
+                        "required": true,
+                        "force_new": false
+                      }
+                    ]
+                  },
+                  "nesting_mode": 2,
+                  "required": false,
+                  "optional": true,
+                  "computed": false,
+                  "force_new": false
+                },
+                {
+                  "type_name": "request_body",
+                  "block": {
+                    "attributes": [
+                      {
+                        "name": "operator",
+                        "type": "string",
+                        "required": true,
+                        "force_new": false
+                      },
+                      {
+                        "name": "transforms",
+                        "type": [
+                          "set",
+                          "string"
+                        ],
+                        "optional": true,
+                        "force_new": false
+                      },
+                      {
+                        "name": "values",
+                        "type": [
+                          "list",
+                          "string"
+                        ],
+                        "optional": true,
+                        "force_new": false
+                      }
+                    ]
+                  },
+                  "nesting_mode": 2,
+                  "required": false,
+                  "optional": true,
+                  "computed": false,
+                  "force_new": false
+                },
+                {
+                  "type_name": "request_cookies",
+                  "block": {
+                    "attributes": [
+                      {
+                        "name": "name",
+                        "type": "string",
+                        "required": true,
                         "force_new": false
                       },
                       {
@@ -26517,76 +24178,15 @@ func init() {
                         ],
                         "optional": true,
                         "force_new": false
-                      }
-                    ]
-                  },
-                  "nesting_mode": 2,
-                  "required": false,
-                  "optional": true,
-                  "computed": false,
-                  "force_new": false
-                },
-                {
-                  "type_name": "http_version_condition",
-                  "block": {
-                    "attributes": [
-                      {
-                        "name": "match_values",
-                        "type": [
-                          "set",
-                          "string"
-                        ],
-                        "required": true,
-                        "force_new": false
                       },
                       {
-                        "name": "negate_condition",
-                        "type": "bool",
-                        "optional": true,
-                        "default": false,
-                        "force_new": false
-                      },
-                      {
-                        "name": "operator",
-                        "type": "string",
-                        "optional": true,
-                        "default": "Equal",
-                        "force_new": false
-                      }
-                    ]
-                  },
-                  "nesting_mode": 2,
-                  "required": false,
-                  "optional": true,
-                  "computed": false,
-                  "force_new": false
-                },
-                {
-                  "type_name": "is_device_condition",
-                  "block": {
-                    "attributes": [
-                      {
-                        "name": "match_values",
+                        "name": "values",
                         "type": [
                           "list",
                           "string"
                         ],
                         "optional": true,
                         "force_new": false
-                      },
-                      {
-                        "name": "negate_condition",
-                        "type": "bool",
-                        "optional": true,
-                        "default": false,
-                        "force_new": false
-                      },
-                      {
-                        "name": "operator",
-                        "type": "string",
-                        "optional": true,
-                        "default": "Equal",
-                        "force_new": false
                       }
                     ]
                   },
@@ -26597,33 +24197,11 @@ func init() {
                   "force_new": false
                 },
                 {
-                  "type_name": "post_args_condition",
+                  "type_name": "request_file_extension",
                   "block": {
                     "attributes": [
                       {
-                        "name": "match_values",
-                        "type": [
-                          "list",
-                          "string"
-                        ],
-                        "optional": true,
-                        "force_new": false
-                      },
-                      {
-                        "name": "negate_condition",
-                        "type": "bool",
-                        "optional": true,
-                        "default": false,
-                        "force_new": false
-                      },
-                      {
                         "name": "operator",
-                        "type": "string",
-                        "required": true,
-                        "force_new": false
-                      },
-                      {
-                        "name": "post_args_name",
                         "type": "string",
                         "required": true,
                         "force_new": false
@@ -26636,6 +24214,15 @@ func init() {
                         ],
                         "optional": true,
                         "force_new": false
+                      },
+                      {
+                        "name": "values",
+                        "type": [
+                          "list",
+                          "string"
+                        ],
+                        "optional": true,
+                        "force_new": false
                       }
                     ]
                   },
@@ -26646,23 +24233,49 @@ func init() {
                   "force_new": false
                 },
                 {
-                  "type_name": "query_string_condition",
+                  "type_name": "request_filename",
                   "block": {
                     "attributes": [
                       {
-                        "name": "match_values",
+                        "name": "operator",
+                        "type": "string",
+                        "required": true,
+                        "force_new": false
+                      },
+                      {
+                        "name": "transforms",
                         "type": [
-                          "list",
+                          "set",
                           "string"
                         ],
                         "optional": true,
                         "force_new": false
                       },
                       {
-                        "name": "negate_condition",
-                        "type": "bool",
+                        "name": "values",
+                        "type": [
+                          "list",
+                          "string"
+                        ],
                         "optional": true,
-                        "default": false,
+                        "force_new": false
+                      }
+                    ]
+                  },
+                  "nesting_mode": 2,
+                  "required": false,
+                  "optional": true,
+                  "computed": false,
+                  "force_new": false
+                },
+                {
+                  "type_name": "request_header",
+                  "block": {
+                    "attributes": [
+                      {
+                        "name": "name",
+                        "type": "string",
+                        "required": true,
                         "force_new": false
                       },
                       {
@@ -26679,6 +24292,15 @@ func init() {
                         ],
                         "optional": true,
                         "force_new": false
+                      },
+                      {
+                        "name": "values",
+                        "type": [
+                          "list",
+                          "string"
+                        ],
+                        "optional": true,
+                        "force_new": false
                       }
                     ]
                   },
@@ -26689,60 +24311,36 @@ func init() {
                   "force_new": false
                 },
                 {
-                  "type_name": "remote_address_condition",
+                  "type_name": "request_method",
                   "block": {
                     "attributes": [
-                      {
-                        "name": "match_values",
-                        "type": [
-                          "list",
-                          "string"
-                        ],
-                        "optional": true,
-                        "force_new": false
-                      },
-                      {
-                        "name": "negate_condition",
-                        "type": "bool",
-                        "optional": true,
-                        "default": false,
-                        "force_new": false
-                      },
                       {
                         "name": "operator",
                         "type": "string",
-                        "optional": true,
-                        "default": "IPMatch",
-                        "force_new": false
-                      }
-                    ]
-                  },
-                  "nesting_mode": 2,
-                  "required": false,
-                  "optional": true,
-                  "computed": false,
-                  "force_new": false
-                },
-                {
-                  "type_name": "request_body_condition",
-                  "block": {
-                    "attributes": [
-                      {
-                        "name": "match_values",
-                        "type": [
-                          "list",
-                          "string"
-                        ],
                         "required": true,
                         "force_new": false
                       },
                       {
-                        "name": "negate_condition",
-                        "type": "bool",
-                        "optional": true,
-                        "default": false,
+                        "name": "values",
+                        "type": [
+                          "set",
+                          "string"
+                        ],
+                        "required": true,
                         "force_new": false
-                      },
+                      }
+                    ]
+                  },
+                  "nesting_mode": 2,
+                  "required": false,
+                  "optional": true,
+                  "computed": false,
+                  "force_new": false
+                },
+                {
+                  "type_name": "request_path",
+                  "block": {
+                    "attributes": [
                       {
                         "name": "operator",
                         "type": "string",
@@ -26757,6 +24355,15 @@ func init() {
                         ],
                         "optional": true,
                         "force_new": false
+                      },
+                      {
+                        "name": "values",
+                        "type": [
+                          "list",
+                          "string"
+                        ],
+                        "optional": true,
+                        "force_new": false
                       }
                     ]
                   },
@@ -26767,31 +24374,36 @@ func init() {
                   "force_new": false
                 },
                 {
-                  "type_name": "request_header_condition",
+                  "type_name": "request_scheme",
                   "block": {
                     "attributes": [
                       {
-                        "name": "header_name",
+                        "name": "operator",
                         "type": "string",
                         "required": true,
                         "force_new": false
                       },
                       {
-                        "name": "match_values",
+                        "name": "values",
                         "type": [
                           "list",
                           "string"
                         ],
-                        "optional": true,
+                        "required": true,
                         "force_new": false
-                      },
-                      {
-                        "name": "negate_condition",
-                        "type": "bool",
-                        "optional": true,
-                        "default": false,
-                        "force_new": false
-                      },
+                      }
+                    ]
+                  },
+                  "nesting_mode": 2,
+                  "required": false,
+                  "optional": true,
+                  "computed": false,
+                  "force_new": false
+                },
+                {
+                  "type_name": "request_url",
+                  "block": {
+                    "attributes": [
                       {
                         "name": "operator",
                         "type": "string",
@@ -26806,76 +24418,15 @@ func init() {
                         ],
                         "optional": true,
                         "force_new": false
-                      }
-                    ]
-                  },
-                  "nesting_mode": 2,
-                  "required": false,
-                  "optional": true,
-                  "computed": false,
-                  "force_new": false
-                },
-                {
-                  "type_name": "request_method_condition",
-                  "block": {
-                    "attributes": [
-                      {
-                        "name": "match_values",
-                        "type": [
-                          "set",
-                          "string"
-                        ],
-                        "required": true,
-                        "force_new": false
                       },
                       {
-                        "name": "negate_condition",
-                        "type": "bool",
-                        "optional": true,
-                        "default": false,
-                        "force_new": false
-                      },
-                      {
-                        "name": "operator",
-                        "type": "string",
-                        "optional": true,
-                        "default": "Equal",
-                        "force_new": false
-                      }
-                    ]
-                  },
-                  "nesting_mode": 2,
-                  "required": false,
-                  "optional": true,
-                  "computed": false,
-                  "force_new": false
-                },
-                {
-                  "type_name": "request_scheme_condition",
-                  "block": {
-                    "attributes": [
-                      {
-                        "name": "match_values",
+                        "name": "values",
                         "type": [
                           "list",
                           "string"
                         ],
                         "optional": true,
                         "force_new": false
-                      },
-                      {
-                        "name": "negate_condition",
-                        "type": "bool",
-                        "optional": true,
-                        "default": false,
-                        "force_new": false
-                      },
-                      {
-                        "name": "operator",
-                        "type": "string",
-                        "optional": true,
-                        "default": "Equal",
-                        "force_new": false
                       }
                     ]
                   },
@@ -26886,25 +24437,9 @@ func init() {
                   "force_new": false
                 },
                 {
-                  "type_name": "request_uri_condition",
+                  "type_name": "server_port",
                   "block": {
                     "attributes": [
-                      {
-                        "name": "match_values",
-                        "type": [
-                          "list",
-                          "string"
-                        ],
-                        "optional": true,
-                        "force_new": false
-                      },
-                      {
-                        "name": "negate_condition",
-                        "type": "bool",
-                        "optional": true,
-                        "default": false,
-                        "force_new": false
-                      },
                       {
                         "name": "operator",
                         "type": "string",
@@ -26912,7 +24447,7 @@ func init() {
                         "force_new": false
                       },
                       {
-                        "name": "transforms",
+                        "name": "values",
                         "type": [
                           "set",
                           "string"
@@ -26929,143 +24464,23 @@ func init() {
                   "force_new": false
                 },
                 {
-                  "type_name": "server_port_condition",
+                  "type_name": "socket_address",
                   "block": {
                     "attributes": [
-                      {
-                        "name": "match_values",
-                        "type": [
-                          "set",
-                          "string"
-                        ],
-                        "required": true,
-                        "force_new": false
-                      },
-                      {
-                        "name": "negate_condition",
-                        "type": "bool",
-                        "optional": true,
-                        "default": false,
-                        "force_new": false
-                      },
                       {
                         "name": "operator",
                         "type": "string",
                         "required": true,
                         "force_new": false
-                      }
-                    ]
-                  },
-                  "nesting_mode": 2,
-                  "required": false,
-                  "optional": true,
-                  "computed": false,
-                  "force_new": false
-                },
-                {
-                  "type_name": "socket_address_condition",
-                  "block": {
-                    "attributes": [
-                      {
-                        "name": "match_values",
-                        "type": [
-                          "list",
-                          "string"
-                        ],
-                        "optional": true,
-                        "force_new": false
                       },
                       {
-                        "name": "negate_condition",
-                        "type": "bool",
-                        "optional": true,
-                        "default": false,
-                        "force_new": false
-                      },
-                      {
-                        "name": "operator",
-                        "type": "string",
-                        "optional": true,
-                        "default": "IPMatch",
-                        "force_new": false
-                      }
-                    ]
-                  },
-                  "nesting_mode": 2,
-                  "required": false,
-                  "optional": true,
-                  "computed": false,
-                  "force_new": false
-                },
-                {
-                  "type_name": "ssl_protocol_condition",
-                  "block": {
-                    "attributes": [
-                      {
-                        "name": "match_values",
-                        "type": [
-                          "set",
-                          "string"
-                        ],
-                        "required": true,
-                        "force_new": false
-                      },
-                      {
-                        "name": "negate_condition",
-                        "type": "bool",
-                        "optional": true,
-                        "default": false,
-                        "force_new": false
-                      },
-                      {
-                        "name": "operator",
-                        "type": "string",
-                        "optional": true,
-                        "default": "Equal",
-                        "force_new": false
-                      }
-                    ]
-                  },
-                  "nesting_mode": 2,
-                  "required": false,
-                  "optional": true,
-                  "computed": false,
-                  "force_new": false
-                },
-                {
-                  "type_name": "url_file_extension_condition",
-                  "block": {
-                    "attributes": [
-                      {
-                        "name": "match_values",
+                        "name": "values",
                         "type": [
                           "list",
                           "string"
                         ],
                         "required": true,
                         "force_new": false
-                      },
-                      {
-                        "name": "negate_condition",
-                        "type": "bool",
-                        "optional": true,
-                        "default": false,
-                        "force_new": false
-                      },
-                      {
-                        "name": "operator",
-                        "type": "string",
-                        "required": true,
-                        "force_new": false
-                      },
-                      {
-                        "name": "transforms",
-                        "type": [
-                          "set",
-                          "string"
-                        ],
-                        "optional": true,
-                        "force_new": false
                       }
                     ]
                   },
@@ -27076,25 +24491,9 @@ func init() {
                   "force_new": false
                 },
                 {
-                  "type_name": "url_filename_condition",
+                  "type_name": "ssl_protocol",
                   "block": {
                     "attributes": [
-                      {
-                        "name": "match_values",
-                        "type": [
-                          "list",
-                          "string"
-                        ],
-                        "optional": true,
-                        "force_new": false
-                      },
-                      {
-                        "name": "negate_condition",
-                        "type": "bool",
-                        "optional": true,
-                        "default": false,
-                        "force_new": false
-                      },
                       {
                         "name": "operator",
                         "type": "string",
@@ -27102,55 +24501,12 @@ func init() {
                         "force_new": false
                       },
                       {
-                        "name": "transforms",
+                        "name": "values",
                         "type": [
                           "set",
                           "string"
                         ],
-                        "optional": true,
-                        "force_new": false
-                      }
-                    ]
-                  },
-                  "nesting_mode": 2,
-                  "required": false,
-                  "optional": true,
-                  "computed": false,
-                  "force_new": false
-                },
-                {
-                  "type_name": "url_path_condition",
-                  "block": {
-                    "attributes": [
-                      {
-                        "name": "match_values",
-                        "type": [
-                          "list",
-                          "string"
-                        ],
-                        "optional": true,
-                        "force_new": false
-                      },
-                      {
-                        "name": "negate_condition",
-                        "type": "bool",
-                        "optional": true,
-                        "default": false,
-                        "force_new": false
-                      },
-                      {
-                        "name": "operator",
-                        "type": "string",
                         "required": true,
-                        "force_new": false
-                      },
-                      {
-                        "name": "transforms",
-                        "type": [
-                          "set",
-                          "string"
-                        ],
-                        "optional": true,
                         "force_new": false
                       }
                     ]
@@ -27222,6 +24578,12 @@ func init() {
                   "type_name": "customer_certificate",
                   "block": {
                     "attributes": [
+                      {
+                        "name": "expiration_date",
+                        "type": "string",
+                        "computed": true,
+                        "force_new": false
+                      },
                       {
                         "name": "key_vault_certificate_id",
                         "type": "string",
@@ -27972,6 +25334,225 @@ func init() {
         ]
       }
     },
+    "azurerm_cognitive_account_connection_account_key": {
+      "block": {
+        "attributes": [
+          {
+            "name": "account_key",
+            "type": "string",
+            "required": true,
+            "sensitive": true,
+            "force_new": false
+          },
+          {
+            "name": "category",
+            "type": "string",
+            "required": true,
+            "force_new": true
+          },
+          {
+            "name": "cognitive_account_id",
+            "type": "string",
+            "required": true,
+            "force_new": true
+          },
+          {
+            "name": "metadata",
+            "type": [
+              "map",
+              "string"
+            ],
+            "required": true,
+            "force_new": false
+          },
+          {
+            "name": "name",
+            "type": "string",
+            "required": true,
+            "force_new": true
+          },
+          {
+            "name": "target",
+            "type": "string",
+            "required": true,
+            "force_new": false
+          }
+        ]
+      }
+    },
+    "azurerm_cognitive_account_connection_account_managed_identity": {
+      "block": {
+        "attributes": [
+          {
+            "name": "category",
+            "type": "string",
+            "required": true,
+            "force_new": true
+          },
+          {
+            "name": "cognitive_account_id",
+            "type": "string",
+            "required": true,
+            "force_new": true
+          },
+          {
+            "name": "metadata",
+            "type": [
+              "map",
+              "string"
+            ],
+            "required": true,
+            "force_new": false
+          },
+          {
+            "name": "name",
+            "type": "string",
+            "required": true,
+            "force_new": true
+          },
+          {
+            "name": "target",
+            "type": "string",
+            "required": true,
+            "force_new": false
+          }
+        ]
+      }
+    },
+    "azurerm_cognitive_account_connection_api_key": {
+      "block": {
+        "attributes": [
+          {
+            "name": "api_key",
+            "type": "string",
+            "required": true,
+            "sensitive": true,
+            "force_new": false
+          },
+          {
+            "name": "category",
+            "type": "string",
+            "required": true,
+            "force_new": true
+          },
+          {
+            "name": "cognitive_account_id",
+            "type": "string",
+            "required": true,
+            "force_new": true
+          },
+          {
+            "name": "metadata",
+            "type": [
+              "map",
+              "string"
+            ],
+            "optional": true,
+            "force_new": false
+          },
+          {
+            "name": "name",
+            "type": "string",
+            "required": true,
+            "force_new": true
+          },
+          {
+            "name": "target",
+            "type": "string",
+            "optional": true,
+            "force_new": false
+          }
+        ]
+      }
+    },
+    "azurerm_cognitive_account_connection_custom_keys": {
+      "block": {
+        "attributes": [
+          {
+            "name": "category",
+            "type": "string",
+            "required": true,
+            "force_new": true
+          },
+          {
+            "name": "cognitive_account_id",
+            "type": "string",
+            "required": true,
+            "force_new": true
+          },
+          {
+            "name": "custom_keys",
+            "type": [
+              "map",
+              "string"
+            ],
+            "required": true,
+            "sensitive": true,
+            "force_new": false
+          },
+          {
+            "name": "metadata",
+            "type": [
+              "map",
+              "string"
+            ],
+            "optional": true,
+            "force_new": false
+          },
+          {
+            "name": "name",
+            "type": "string",
+            "required": true,
+            "force_new": true
+          },
+          {
+            "name": "target",
+            "type": "string",
+            "required": true,
+            "force_new": false
+          }
+        ]
+      }
+    },
+    "azurerm_cognitive_account_connection_entra_id": {
+      "block": {
+        "attributes": [
+          {
+            "name": "category",
+            "type": "string",
+            "required": true,
+            "force_new": true
+          },
+          {
+            "name": "cognitive_account_id",
+            "type": "string",
+            "required": true,
+            "force_new": true
+          },
+          {
+            "name": "metadata",
+            "type": [
+              "map",
+              "string"
+            ],
+            "optional": true,
+            "force_new": false
+          },
+          {
+            "name": "name",
+            "type": "string",
+            "required": true,
+            "force_new": true
+          },
+          {
+            "name": "target",
+            "type": "string",
+            "required": true,
+            "force_new": false
+          }
+        ]
+      }
+    },
     "azurerm_cognitive_account_customer_managed_key": {
       "block": {
         "attributes": [
@@ -28195,7 +25776,7 @@ func init() {
                 {
                   "name": "severity_threshold",
                   "type": "string",
-                  "required": true,
+                  "optional": true,
                   "force_new": false
                 },
                 {
@@ -28242,6 +25823,12 @@ func init() {
             "type": "string",
             "optional": true,
             "computed": true,
+            "force_new": false
+          },
+          {
+            "name": "spillover_deployment_name",
+            "type": "string",
+            "optional": true,
             "force_new": false
           },
           {
@@ -28339,8 +25926,7 @@ func init() {
           {
             "name": "data_location",
             "type": "string",
-            "optional": true,
-            "default": "United States",
+            "required": true,
             "force_new": true
           },
           {
@@ -29850,12 +27436,6 @@ func init() {
                               "force_new": false
                             },
                             {
-                              "name": "termination_grace_period_seconds",
-                              "type": "number",
-                              "computed": true,
-                              "force_new": false
-                            },
-                            {
                               "name": "timeout",
                               "type": "number",
                               "optional": true,
@@ -30042,12 +27622,6 @@ func init() {
                               "name": "port",
                               "type": "number",
                               "required": true,
-                              "force_new": false
-                            },
-                            {
-                              "name": "termination_grace_period_seconds",
-                              "type": "number",
-                              "computed": true,
                               "force_new": false
                             },
                             {
@@ -30581,7 +28155,7 @@ func init() {
             "name": "logs_destination",
             "type": "string",
             "optional": true,
-            "computed": true,
+            "default": "",
             "force_new": false
           },
           {
@@ -31621,12 +29195,6 @@ func init() {
                               "force_new": false
                             },
                             {
-                              "name": "termination_grace_period_seconds",
-                              "type": "number",
-                              "computed": true,
-                              "force_new": false
-                            },
-                            {
                               "name": "timeout",
                               "type": "number",
                               "optional": true,
@@ -31813,12 +29381,6 @@ func init() {
                               "name": "port",
                               "type": "number",
                               "required": true,
-                              "force_new": false
-                            },
-                            {
-                              "name": "termination_grace_period_seconds",
-                              "type": "number",
-                              "computed": true,
                               "force_new": false
                             },
                             {
@@ -33130,6 +30692,13 @@ func init() {
             "force_new": false
           },
           {
+            "name": "azuread_authentication_as_arm_policy_enabled",
+            "type": "bool",
+            "optional": true,
+            "default": true,
+            "force_new": false
+          },
+          {
             "name": "data_endpoint_enabled",
             "type": "bool",
             "optional": true,
@@ -33157,7 +30726,6 @@ func init() {
               ]
             ],
             "optional": true,
-            "computed": true,
             "force_new": false
           },
           {
@@ -33184,6 +30752,13 @@ func init() {
             "type": "string",
             "required": true,
             "force_new": true
+          },
+          {
+            "name": "network_rule_bypass_for_tasks_enabled",
+            "type": "bool",
+            "optional": true,
+            "default": false,
+            "force_new": false
           },
           {
             "name": "network_rule_bypass_option",
@@ -33243,6 +30818,13 @@ func init() {
             "force_new": false
           },
           {
+            "name": "role_assignment_mode",
+            "type": "string",
+            "optional": true,
+            "default": "LegacyRegistryPermissions",
+            "force_new": false
+          },
+          {
             "name": "sku",
             "type": "string",
             "required": true,
@@ -33255,13 +30837,6 @@ func init() {
               "string"
             ],
             "optional": true,
-            "force_new": false
-          },
-          {
-            "name": "trust_policy_enabled",
-            "type": "bool",
-            "optional": true,
-            "default": false,
             "force_new": false
           },
           {
@@ -33278,15 +30853,15 @@ func init() {
             "block": {
               "attributes": [
                 {
-                  "name": "location",
-                  "type": "string",
+                  "name": "global_endpoint_routing_enabled",
+                  "type": "bool",
                   "required": true,
                   "force_new": false
                 },
                 {
-                  "name": "regional_endpoint_enabled",
-                  "type": "bool",
-                  "optional": true,
+                  "name": "location",
+                  "type": "string",
+                  "required": true,
                   "force_new": false
                 },
                 {
@@ -34461,10 +32036,7 @@ func init() {
             "name": "key_vault_key_id",
             "type": "string",
             "optional": true,
-            "force_new": true,
-            "conflicts_with": [
-              "managed_hsm_key_id"
-            ]
+            "force_new": true
           },
           {
             "name": "kind",
@@ -34474,39 +32046,17 @@ func init() {
             "force_new": true
           },
           {
-            "name": "local_authentication_disabled",
-            "type": "bool",
-            "optional": true,
-            "computed": true,
-            "force_new": false,
-            "conflicts_with": [
-              "local_authentication_enabled"
-            ]
-          },
-          {
             "name": "local_authentication_enabled",
             "type": "bool",
             "optional": true,
-            "computed": true,
-            "force_new": false,
-            "conflicts_with": [
-              "local_authentication_disabled"
-            ]
+            "default": true,
+            "force_new": false
           },
           {
             "name": "location",
             "type": "string",
             "required": true,
             "force_new": true
-          },
-          {
-            "name": "managed_hsm_key_id",
-            "type": "string",
-            "optional": true,
-            "force_new": true,
-            "conflicts_with": [
-              "key_vault_key_id"
-            ]
           },
           {
             "name": "minimal_tls_version",
@@ -42030,34 +39580,6 @@ func init() {
         ],
         "block_types": [
           {
-            "type_name": "key_vault_sas_token",
-            "block": {
-              "attributes": [
-                {
-                  "name": "linked_service_name",
-                  "type": "string",
-                  "required": true,
-                  "force_new": false
-                },
-                {
-                  "name": "secret_name",
-                  "type": "string",
-                  "required": true,
-                  "force_new": false
-                }
-              ]
-            },
-            "nesting_mode": 2,
-            "max_items": 1,
-            "required": false,
-            "optional": true,
-            "computed": true,
-            "force_new": false,
-            "conflicts_with": [
-              "sas_token_linked_key_vault_key"
-            ]
-          },
-          {
             "type_name": "sas_token_linked_key_vault_key",
             "block": {
               "attributes": [
@@ -42079,11 +39601,8 @@ func init() {
             "max_items": 1,
             "required": false,
             "optional": true,
-            "computed": true,
-            "force_new": false,
-            "conflicts_with": [
-              "key_vault_sas_token"
-            ]
+            "computed": false,
+            "force_new": false
           },
           {
             "type_name": "service_principal_linked_key_vault_key",
@@ -42124,9 +39643,8 @@ func init() {
             "force_new": false,
             "exactly_one_of": [
               "access_token",
-              "msi_work_space_resource_id",
-              "key_vault_password",
-              "msi_workspace_id"
+              "msi_workspace_id",
+              "key_vault_password"
             ]
           },
           {
@@ -42183,29 +39701,14 @@ func init() {
             "force_new": false
           },
           {
-            "name": "msi_work_space_resource_id",
-            "type": "string",
-            "optional": true,
-            "computed": true,
-            "force_new": false,
-            "exactly_one_of": [
-              "access_token",
-              "msi_work_space_resource_id",
-              "key_vault_password",
-              "msi_workspace_id"
-            ]
-          },
-          {
             "name": "msi_workspace_id",
             "type": "string",
             "optional": true,
-            "computed": true,
             "force_new": false,
             "exactly_one_of": [
               "access_token",
-              "msi_work_space_resource_id",
-              "key_vault_password",
-              "msi_workspace_id"
+              "msi_workspace_id",
+              "key_vault_password"
             ]
           },
           {
@@ -42294,9 +39797,8 @@ func init() {
             "force_new": false,
             "exactly_one_of": [
               "access_token",
-              "msi_work_space_resource_id",
-              "key_vault_password",
-              "msi_workspace_id"
+              "msi_workspace_id",
+              "key_vault_password"
             ]
           },
           {
@@ -43474,7 +40976,7 @@ func init() {
             "name": "driver_version",
             "type": "string",
             "optional": true,
-            "default": "V1",
+            "default": "V2",
             "force_new": false
           },
           {
@@ -44586,7 +42088,7 @@ func init() {
             "force_new": false
           },
           {
-            "name": "moniter_metrics_after_duration",
+            "name": "monitor_metrics_after_duration",
             "type": "string",
             "optional": true,
             "force_new": false
@@ -45545,54 +43047,6 @@ func init() {
         ]
       }
     },
-    "azurerm_data_protection_backup_instance_postgresql": {
-      "block": {
-        "attributes": [
-          {
-            "name": "backup_policy_id",
-            "type": "string",
-            "required": true,
-            "force_new": false
-          },
-          {
-            "name": "database_credential_key_vault_secret_id",
-            "type": "string",
-            "optional": true,
-            "force_new": false
-          },
-          {
-            "name": "database_id",
-            "type": "string",
-            "required": true,
-            "force_new": true
-          },
-          {
-            "name": "location",
-            "type": "string",
-            "required": true,
-            "force_new": true
-          },
-          {
-            "name": "name",
-            "type": "string",
-            "required": true,
-            "force_new": true
-          },
-          {
-            "name": "protection_state",
-            "type": "string",
-            "computed": true,
-            "force_new": false
-          },
-          {
-            "name": "vault_id",
-            "type": "string",
-            "required": true,
-            "force_new": true
-          }
-        ]
-      }
-    },
     "azurerm_data_protection_backup_instance_postgresql_flexible_server": {
       "block": {
         "attributes": [
@@ -45809,6 +43263,188 @@ func init() {
             "required_with": [
               "vault_default_retention_duration"
             ]
+          }
+        ]
+      }
+    },
+    "azurerm_data_protection_backup_policy_cosmosdb_account": {
+      "block": {
+        "attributes": [
+          {
+            "name": "backup_frequency",
+            "type": "string",
+            "optional": true,
+            "default": "Daily",
+            "force_new": true
+          },
+          {
+            "name": "backup_schedule",
+            "type": "string",
+            "required": true,
+            "force_new": true
+          },
+          {
+            "name": "data_protection_backup_vault_id",
+            "type": "string",
+            "required": true,
+            "force_new": true
+          },
+          {
+            "name": "default_retention_duration",
+            "type": "string",
+            "required": true,
+            "force_new": true
+          },
+          {
+            "name": "incremental_backup_schedules",
+            "type": [
+              "list",
+              "string"
+            ],
+            "computed": true,
+            "force_new": false
+          },
+          {
+            "name": "name",
+            "type": "string",
+            "required": true,
+            "force_new": true
+          }
+        ],
+        "block_types": [
+          {
+            "type_name": "monthly_retention_rule",
+            "block": {
+              "attributes": [
+                {
+                  "name": "days_of_week",
+                  "type": [
+                    "set",
+                    "string"
+                  ],
+                  "optional": true,
+                  "force_new": true,
+                  "required_with": [
+                    "monthly_retention_rule.0.days_of_week",
+                    "monthly_retention_rule.0.weeks_of_month"
+                  ]
+                },
+                {
+                  "name": "duration",
+                  "type": "string",
+                  "required": true,
+                  "force_new": true
+                },
+                {
+                  "name": "weeks_of_month",
+                  "type": [
+                    "set",
+                    "string"
+                  ],
+                  "optional": true,
+                  "force_new": true,
+                  "required_with": [
+                    "monthly_retention_rule.0.days_of_week",
+                    "monthly_retention_rule.0.weeks_of_month"
+                  ]
+                }
+              ]
+            },
+            "nesting_mode": 2,
+            "max_items": 1,
+            "required": false,
+            "optional": true,
+            "computed": false,
+            "force_new": true
+          },
+          {
+            "type_name": "weekly_retention_rule",
+            "block": {
+              "attributes": [
+                {
+                  "name": "days_of_week",
+                  "type": [
+                    "set",
+                    "string"
+                  ],
+                  "optional": true,
+                  "force_new": true
+                },
+                {
+                  "name": "duration",
+                  "type": "string",
+                  "required": true,
+                  "force_new": true
+                }
+              ]
+            },
+            "nesting_mode": 2,
+            "max_items": 1,
+            "required": false,
+            "optional": true,
+            "computed": false,
+            "force_new": true
+          },
+          {
+            "type_name": "yearly_retention_rule",
+            "block": {
+              "attributes": [
+                {
+                  "name": "days_of_week",
+                  "type": [
+                    "set",
+                    "string"
+                  ],
+                  "optional": true,
+                  "force_new": true,
+                  "required_with": [
+                    "yearly_retention_rule.0.days_of_week",
+                    "yearly_retention_rule.0.weeks_of_month",
+                    "yearly_retention_rule.0.months_of_year"
+                  ]
+                },
+                {
+                  "name": "duration",
+                  "type": "string",
+                  "required": true,
+                  "force_new": true
+                },
+                {
+                  "name": "months_of_year",
+                  "type": [
+                    "set",
+                    "string"
+                  ],
+                  "optional": true,
+                  "force_new": true,
+                  "required_with": [
+                    "yearly_retention_rule.0.days_of_week",
+                    "yearly_retention_rule.0.weeks_of_month",
+                    "yearly_retention_rule.0.months_of_year"
+                  ]
+                },
+                {
+                  "name": "weeks_of_month",
+                  "type": [
+                    "set",
+                    "string"
+                  ],
+                  "optional": true,
+                  "force_new": true,
+                  "required_with": [
+                    "yearly_retention_rule.0.days_of_week",
+                    "yearly_retention_rule.0.weeks_of_month",
+                    "yearly_retention_rule.0.months_of_year"
+                  ]
+                }
+              ]
+            },
+            "nesting_mode": 2,
+            "max_items": 1,
+            "required": false,
+            "optional": true,
+            "computed": false,
+            "force_new": true
           }
         ]
       }
@@ -46365,141 +44001,6 @@ func init() {
                   },
                   "nesting_mode": 2,
                   "min_items": 1,
-                  "required": true,
-                  "optional": false,
-                  "computed": false,
-                  "force_new": true
-                }
-              ]
-            },
-            "nesting_mode": 2,
-            "required": false,
-            "optional": true,
-            "computed": false,
-            "force_new": true
-          }
-        ]
-      }
-    },
-    "azurerm_data_protection_backup_policy_postgresql": {
-      "block": {
-        "attributes": [
-          {
-            "name": "backup_repeating_time_intervals",
-            "type": [
-              "list",
-              "string"
-            ],
-            "required": true,
-            "force_new": true
-          },
-          {
-            "name": "default_retention_duration",
-            "type": "string",
-            "required": true,
-            "force_new": true
-          },
-          {
-            "name": "name",
-            "type": "string",
-            "required": true,
-            "force_new": true
-          },
-          {
-            "name": "resource_group_name",
-            "type": "string",
-            "required": true,
-            "force_new": true
-          },
-          {
-            "name": "time_zone",
-            "type": "string",
-            "optional": true,
-            "force_new": true
-          },
-          {
-            "name": "vault_name",
-            "type": "string",
-            "required": true,
-            "force_new": true
-          }
-        ],
-        "block_types": [
-          {
-            "type_name": "retention_rule",
-            "block": {
-              "attributes": [
-                {
-                  "name": "duration",
-                  "type": "string",
-                  "required": true,
-                  "force_new": true
-                },
-                {
-                  "name": "name",
-                  "type": "string",
-                  "required": true,
-                  "force_new": true
-                },
-                {
-                  "name": "priority",
-                  "type": "number",
-                  "required": true,
-                  "force_new": true
-                }
-              ],
-              "block_types": [
-                {
-                  "type_name": "criteria",
-                  "block": {
-                    "attributes": [
-                      {
-                        "name": "absolute_criteria",
-                        "type": "string",
-                        "optional": true,
-                        "force_new": true
-                      },
-                      {
-                        "name": "days_of_week",
-                        "type": [
-                          "set",
-                          "string"
-                        ],
-                        "optional": true,
-                        "force_new": true
-                      },
-                      {
-                        "name": "months_of_year",
-                        "type": [
-                          "set",
-                          "string"
-                        ],
-                        "optional": true,
-                        "force_new": true
-                      },
-                      {
-                        "name": "scheduled_backup_times",
-                        "type": [
-                          "set",
-                          "string"
-                        ],
-                        "optional": true,
-                        "force_new": true
-                      },
-                      {
-                        "name": "weeks_of_month",
-                        "type": [
-                          "set",
-                          "string"
-                        ],
-                        "optional": true,
-                        "force_new": true
-                      }
-                    ]
-                  },
-                  "nesting_mode": 2,
-                  "min_items": 1,
-                  "max_items": 1,
                   "required": true,
                   "optional": false,
                   "computed": false,
@@ -48024,24 +45525,6 @@ func init() {
         ]
       }
     },
-    "azurerm_databricks_workspace_customer_managed_key": {
-      "block": {
-        "attributes": [
-          {
-            "name": "key_vault_key_id",
-            "type": "string",
-            "required": true,
-            "force_new": false
-          },
-          {
-            "name": "workspace_id",
-            "type": "string",
-            "required": true,
-            "force_new": false
-          }
-        ]
-      }
-    },
     "azurerm_databricks_workspace_root_dbfs_customer_managed_key": {
       "block": {
         "attributes": [
@@ -48280,20 +45763,8 @@ func init() {
           {
             "name": "single_sign_on",
             "type": "string",
-            "optional": true,
-            "computed": true,
+            "required": true,
             "force_new": false
-          },
-          {
-            "name": "single_sign_on_enabled",
-            "type": "string",
-            "optional": true,
-            "computed": true,
-            "force_new": false,
-            "exactly_one_of": [
-              "single_sign_on",
-              "single_sign_on_enabled"
-            ]
           }
         ]
       }
@@ -48556,7 +46027,6 @@ func init() {
             "name": "license_type",
             "type": "string",
             "optional": true,
-            "default": "None",
             "force_new": false
           },
           {
@@ -50507,13 +47977,8 @@ func init() {
           {
             "name": "key_vault_key_id",
             "type": "string",
-            "optional": true,
-            "computed": true,
-            "force_new": false,
-            "exactly_one_of": [
-              "managed_hsm_key_id",
-              "key_vault_key_id"
-            ]
+            "required": true,
+            "force_new": false
           },
           {
             "name": "key_vault_key_url",
@@ -50526,17 +47991,6 @@ func init() {
             "type": "string",
             "required": true,
             "force_new": true
-          },
-          {
-            "name": "managed_hsm_key_id",
-            "type": "string",
-            "optional": true,
-            "computed": true,
-            "force_new": false,
-            "exactly_one_of": [
-              "managed_hsm_key_id",
-              "key_vault_key_id"
-            ]
           },
           {
             "name": "name",
@@ -52359,6 +49813,13 @@ func init() {
             "force_new": false
           },
           {
+            "name": "data_residency_boundary",
+            "type": "string",
+            "optional": true,
+            "computed": true,
+            "force_new": false
+          },
+          {
             "name": "endpoint",
             "type": "string",
             "computed": true,
@@ -52398,6 +49859,13 @@ func init() {
             "type": "string",
             "required": true,
             "force_new": true
+          },
+          {
+            "name": "minimum_tls_version",
+            "type": "string",
+            "optional": true,
+            "computed": true,
+            "force_new": false
           },
           {
             "name": "name",
@@ -52608,16 +50076,16 @@ func init() {
             "force_new": true
           },
           {
-            "name": "eventhub_endpoint_id",
+            "name": "eventhub_id",
             "type": "string",
             "optional": true,
             "computed": true,
             "force_new": false,
             "conflicts_with": [
               "azure_function_endpoint",
-              "hybrid_connection_endpoint_id",
-              "service_bus_queue_endpoint_id",
-              "service_bus_topic_endpoint_id",
+              "hybrid_connection_id",
+              "service_bus_queue_id",
+              "service_bus_topic_id",
               "storage_queue_endpoint",
               "webhook_endpoint"
             ]
@@ -52629,16 +50097,16 @@ func init() {
             "force_new": false
           },
           {
-            "name": "hybrid_connection_endpoint_id",
+            "name": "hybrid_connection_id",
             "type": "string",
             "optional": true,
             "computed": true,
             "force_new": false,
             "conflicts_with": [
               "azure_function_endpoint",
-              "eventhub_endpoint_id",
-              "service_bus_queue_endpoint_id",
-              "service_bus_topic_endpoint_id",
+              "eventhub_id",
+              "service_bus_queue_id",
+              "service_bus_topic_id",
               "storage_queue_endpoint",
               "webhook_endpoint"
             ]
@@ -52675,29 +50143,29 @@ func init() {
             "force_new": true
           },
           {
-            "name": "service_bus_queue_endpoint_id",
+            "name": "service_bus_queue_id",
             "type": "string",
             "optional": true,
             "force_new": false,
             "conflicts_with": [
               "azure_function_endpoint",
-              "eventhub_endpoint_id",
-              "hybrid_connection_endpoint_id",
-              "service_bus_topic_endpoint_id",
+              "eventhub_id",
+              "hybrid_connection_id",
+              "service_bus_topic_id",
               "storage_queue_endpoint",
               "webhook_endpoint"
             ]
           },
           {
-            "name": "service_bus_topic_endpoint_id",
+            "name": "service_bus_topic_id",
             "type": "string",
             "optional": true,
             "force_new": false,
             "conflicts_with": [
               "azure_function_endpoint",
-              "eventhub_endpoint_id",
-              "hybrid_connection_endpoint_id",
-              "service_bus_queue_endpoint_id",
+              "eventhub_id",
+              "hybrid_connection_id",
+              "service_bus_queue_id",
               "storage_queue_endpoint",
               "webhook_endpoint"
             ]
@@ -53633,10 +51101,10 @@ func init() {
             "computed": false,
             "force_new": false,
             "conflicts_with": [
-              "eventhub_endpoint_id",
-              "hybrid_connection_endpoint_id",
-              "service_bus_queue_endpoint_id",
-              "service_bus_topic_endpoint_id",
+              "eventhub_id",
+              "hybrid_connection_id",
+              "service_bus_queue_id",
+              "service_bus_topic_id",
               "storage_queue_endpoint",
               "webhook_endpoint"
             ]
@@ -53816,10 +51284,10 @@ func init() {
             "force_new": false,
             "conflicts_with": [
               "azure_function_endpoint",
-              "eventhub_endpoint_id",
-              "hybrid_connection_endpoint_id",
-              "service_bus_queue_endpoint_id",
-              "service_bus_topic_endpoint_id",
+              "eventhub_id",
+              "hybrid_connection_id",
+              "service_bus_queue_id",
+              "service_bus_topic_id",
               "webhook_endpoint"
             ]
           },
@@ -53919,10 +51387,10 @@ func init() {
             "force_new": false,
             "conflicts_with": [
               "azure_function_endpoint",
-              "eventhub_endpoint_id",
-              "hybrid_connection_endpoint_id",
-              "service_bus_queue_endpoint_id",
-              "service_bus_topic_endpoint_id",
+              "eventhub_id",
+              "hybrid_connection_id",
+              "service_bus_queue_id",
+              "service_bus_topic_id",
               "storage_queue_endpoint"
             ]
           }
@@ -54364,12 +51832,6 @@ func init() {
             "force_new": true
           },
           {
-            "name": "metric_arm_resource_id",
-            "type": "string",
-            "computed": true,
-            "force_new": false
-          },
-          {
             "name": "metric_resource_id",
             "type": "string",
             "computed": true,
@@ -54388,24 +51850,10 @@ func init() {
             "force_new": true
           },
           {
-            "name": "source_arm_resource_id",
-            "type": "string",
-            "optional": true,
-            "computed": true,
-            "force_new": true,
-            "conflicts_with": [
-              "source_resource_id"
-            ]
-          },
-          {
             "name": "source_resource_id",
             "type": "string",
-            "optional": true,
-            "computed": true,
-            "force_new": true,
-            "conflicts_with": [
-              "source_arm_resource_id"
-            ]
+            "required": true,
+            "force_new": true
           },
           {
             "name": "tags",
@@ -54485,16 +51933,16 @@ func init() {
             "force_new": true
           },
           {
-            "name": "eventhub_endpoint_id",
+            "name": "eventhub_id",
             "type": "string",
             "optional": true,
             "computed": true,
             "force_new": false,
             "conflicts_with": [
               "azure_function_endpoint",
-              "hybrid_connection_endpoint_id",
-              "service_bus_queue_endpoint_id",
-              "service_bus_topic_endpoint_id",
+              "hybrid_connection_id",
+              "service_bus_queue_id",
+              "service_bus_topic_id",
               "storage_queue_endpoint",
               "webhook_endpoint"
             ]
@@ -54506,16 +51954,16 @@ func init() {
             "force_new": false
           },
           {
-            "name": "hybrid_connection_endpoint_id",
+            "name": "hybrid_connection_id",
             "type": "string",
             "optional": true,
             "computed": true,
             "force_new": false,
             "conflicts_with": [
               "azure_function_endpoint",
-              "eventhub_endpoint_id",
-              "service_bus_queue_endpoint_id",
-              "service_bus_topic_endpoint_id",
+              "eventhub_id",
+              "service_bus_queue_id",
+              "service_bus_topic_id",
               "storage_queue_endpoint",
               "webhook_endpoint"
             ]
@@ -54552,29 +52000,29 @@ func init() {
             "force_new": true
           },
           {
-            "name": "service_bus_queue_endpoint_id",
+            "name": "service_bus_queue_id",
             "type": "string",
             "optional": true,
             "force_new": false,
             "conflicts_with": [
               "azure_function_endpoint",
-              "eventhub_endpoint_id",
-              "hybrid_connection_endpoint_id",
-              "service_bus_topic_endpoint_id",
+              "eventhub_id",
+              "hybrid_connection_id",
+              "service_bus_topic_id",
               "storage_queue_endpoint",
               "webhook_endpoint"
             ]
           },
           {
-            "name": "service_bus_topic_endpoint_id",
+            "name": "service_bus_topic_id",
             "type": "string",
             "optional": true,
             "force_new": false,
             "conflicts_with": [
               "azure_function_endpoint",
-              "eventhub_endpoint_id",
-              "hybrid_connection_endpoint_id",
-              "service_bus_queue_endpoint_id",
+              "eventhub_id",
+              "hybrid_connection_id",
+              "service_bus_queue_id",
               "storage_queue_endpoint",
               "webhook_endpoint"
             ]
@@ -55516,10 +52964,10 @@ func init() {
             "computed": false,
             "force_new": false,
             "conflicts_with": [
-              "eventhub_endpoint_id",
-              "hybrid_connection_endpoint_id",
-              "service_bus_queue_endpoint_id",
-              "service_bus_topic_endpoint_id",
+              "eventhub_id",
+              "hybrid_connection_id",
+              "service_bus_queue_id",
+              "service_bus_topic_id",
               "storage_queue_endpoint",
               "webhook_endpoint"
             ]
@@ -55699,10 +53147,10 @@ func init() {
             "force_new": false,
             "conflicts_with": [
               "azure_function_endpoint",
-              "eventhub_endpoint_id",
-              "hybrid_connection_endpoint_id",
-              "service_bus_queue_endpoint_id",
-              "service_bus_topic_endpoint_id",
+              "eventhub_id",
+              "hybrid_connection_id",
+              "service_bus_queue_id",
+              "service_bus_topic_id",
               "webhook_endpoint"
             ]
           },
@@ -55802,10 +53250,10 @@ func init() {
             "force_new": false,
             "conflicts_with": [
               "azure_function_endpoint",
-              "eventhub_endpoint_id",
-              "hybrid_connection_endpoint_id",
-              "service_bus_queue_endpoint_id",
-              "service_bus_topic_endpoint_id",
+              "eventhub_id",
+              "hybrid_connection_id",
+              "service_bus_queue_id",
+              "service_bus_topic_id",
               "storage_queue_endpoint"
             ]
           }
@@ -55815,6 +53263,13 @@ func init() {
     "azurerm_eventgrid_topic": {
       "block": {
         "attributes": [
+          {
+            "name": "data_residency_boundary",
+            "type": "string",
+            "optional": true,
+            "computed": true,
+            "force_new": false
+          },
           {
             "name": "endpoint",
             "type": "string",
@@ -55855,6 +53310,13 @@ func init() {
             "type": "string",
             "required": true,
             "force_new": true
+          },
+          {
+            "name": "minimum_tls_version",
+            "type": "string",
+            "optional": true,
+            "computed": true,
+            "force_new": false
           },
           {
             "name": "name",
@@ -56046,24 +53508,8 @@ func init() {
           {
             "name": "namespace_id",
             "type": "string",
-            "optional": true,
-            "computed": true,
-            "force_new": false,
-            "exactly_one_of": [
-              "namespace_id",
-              "namespace_name"
-            ]
-          },
-          {
-            "name": "namespace_name",
-            "type": "string",
-            "optional": true,
-            "computed": true,
-            "force_new": false,
-            "exactly_one_of": [
-              "namespace_id",
-              "namespace_name"
-            ]
+            "required": true,
+            "force_new": true
           },
           {
             "name": "partition_count",
@@ -56079,17 +53525,6 @@ func init() {
             ],
             "computed": true,
             "force_new": false
-          },
-          {
-            "name": "resource_group_name",
-            "type": "string",
-            "optional": true,
-            "computed": true,
-            "force_new": false,
-            "exactly_one_of": [
-              "namespace_id",
-              "resource_group_name"
-            ]
           },
           {
             "name": "status",
@@ -57283,16 +54718,6 @@ func init() {
             "force_new": false
           },
           {
-            "name": "enable_internet_security",
-            "type": "bool",
-            "optional": true,
-            "computed": true,
-            "force_new": false,
-            "conflicts_with": [
-              "internet_security_enabled"
-            ]
-          },
-          {
             "name": "express_route_circuit_peering_id",
             "type": "string",
             "required": true,
@@ -57315,23 +54740,14 @@ func init() {
             "name": "internet_security_enabled",
             "type": "bool",
             "optional": true,
-            "computed": true,
-            "force_new": false,
-            "conflicts_with": [
-              "enable_internet_security"
-            ]
+            "default": false,
+            "force_new": false
           },
           {
             "name": "name",
             "type": "string",
             "required": true,
             "force_new": true
-          },
-          {
-            "name": "private_link_fast_path_enabled",
-            "type": "bool",
-            "optional": true,
-            "force_new": false
           },
           {
             "name": "routing_weight",
@@ -57799,90 +55215,6 @@ func init() {
         ]
       }
     },
-    "azurerm_extended_custom_location": {
-      "block": {
-        "attributes": [
-          {
-            "name": "cluster_extension_ids",
-            "type": [
-              "list",
-              "string"
-            ],
-            "required": true,
-            "force_new": false
-          },
-          {
-            "name": "display_name",
-            "type": "string",
-            "optional": true,
-            "force_new": false
-          },
-          {
-            "name": "host_resource_id",
-            "type": "string",
-            "required": true,
-            "force_new": true
-          },
-          {
-            "name": "host_type",
-            "type": "string",
-            "optional": true,
-            "force_new": true
-          },
-          {
-            "name": "location",
-            "type": "string",
-            "required": true,
-            "force_new": true
-          },
-          {
-            "name": "name",
-            "type": "string",
-            "required": true,
-            "force_new": true
-          },
-          {
-            "name": "namespace",
-            "type": "string",
-            "required": true,
-            "force_new": true
-          },
-          {
-            "name": "resource_group_name",
-            "type": "string",
-            "required": true,
-            "force_new": true
-          }
-        ],
-        "block_types": [
-          {
-            "type_name": "authentication",
-            "block": {
-              "attributes": [
-                {
-                  "name": "type",
-                  "type": "string",
-                  "optional": true,
-                  "force_new": false
-                },
-                {
-                  "name": "value",
-                  "type": "string",
-                  "required": true,
-                  "force_new": false
-                }
-              ]
-            },
-            "nesting_mode": 2,
-            "max_items": 1,
-            "required": false,
-            "optional": true,
-            "computed": false,
-            "force_new": false
-          }
-        ]
-      }
-    },
     "azurerm_extended_location_custom_location": {
       "block": {
         "attributes": [
@@ -58062,24 +55394,6 @@ func init() {
             "force_new": true
           },
           {
-            "name": "parent_id",
-            "type": "string",
-            "optional": true,
-            "computed": true,
-            "force_new": true,
-            "exactly_one_of": [
-              "user_assigned_identity_id",
-              "parent_id"
-            ]
-          },
-          {
-            "name": "resource_group_name",
-            "type": "string",
-            "optional": true,
-            "computed": true,
-            "force_new": false
-          },
-          {
             "name": "subject",
             "type": "string",
             "required": true,
@@ -58088,13 +55402,8 @@ func init() {
           {
             "name": "user_assigned_identity_id",
             "type": "string",
-            "optional": true,
-            "computed": true,
-            "force_new": true,
-            "exactly_one_of": [
-              "user_assigned_identity_id",
-              "parent_id"
-            ]
+            "required": true,
+            "force_new": true
           }
         ]
       }
@@ -60977,824 +58286,6 @@ func init() {
         ]
       }
     },
-    "azurerm_function_app": {
-      "block": {
-        "attributes": [
-          {
-            "name": "app_service_plan_id",
-            "type": "string",
-            "required": true,
-            "force_new": false
-          },
-          {
-            "name": "app_settings",
-            "type": [
-              "map",
-              "string"
-            ],
-            "optional": true,
-            "computed": true,
-            "force_new": false
-          },
-          {
-            "name": "client_cert_mode",
-            "type": "string",
-            "optional": true,
-            "force_new": false
-          },
-          {
-            "name": "custom_domain_verification_id",
-            "type": "string",
-            "computed": true,
-            "force_new": false
-          },
-          {
-            "name": "daily_memory_time_quota",
-            "type": "number",
-            "optional": true,
-            "force_new": false
-          },
-          {
-            "name": "default_hostname",
-            "type": "string",
-            "computed": true,
-            "force_new": false
-          },
-          {
-            "name": "enable_builtin_logging",
-            "type": "bool",
-            "optional": true,
-            "default": true,
-            "force_new": false
-          },
-          {
-            "name": "enabled",
-            "type": "bool",
-            "optional": true,
-            "default": true,
-            "force_new": false
-          },
-          {
-            "name": "https_only",
-            "type": "bool",
-            "optional": true,
-            "default": false,
-            "force_new": false
-          },
-          {
-            "name": "key_vault_reference_identity_id",
-            "type": "string",
-            "optional": true,
-            "computed": true,
-            "force_new": false
-          },
-          {
-            "name": "kind",
-            "type": "string",
-            "computed": true,
-            "force_new": false
-          },
-          {
-            "name": "location",
-            "type": "string",
-            "required": true,
-            "force_new": true
-          },
-          {
-            "name": "name",
-            "type": "string",
-            "required": true,
-            "force_new": true
-          },
-          {
-            "name": "os_type",
-            "type": "string",
-            "optional": true,
-            "default": "",
-            "force_new": true
-          },
-          {
-            "name": "outbound_ip_addresses",
-            "type": "string",
-            "computed": true,
-            "force_new": false
-          },
-          {
-            "name": "possible_outbound_ip_addresses",
-            "type": "string",
-            "computed": true,
-            "force_new": false
-          },
-          {
-            "name": "resource_group_name",
-            "type": "string",
-            "required": true,
-            "force_new": true
-          },
-          {
-            "name": "site_credential",
-            "type": [
-              "list",
-              [
-                "object",
-                {
-                  "password": "string",
-                  "username": "string"
-                }
-              ]
-            ],
-            "computed": true,
-            "force_new": false
-          },
-          {
-            "name": "storage_account_access_key",
-            "type": "string",
-            "required": true,
-            "sensitive": true,
-            "force_new": false
-          },
-          {
-            "name": "storage_account_name",
-            "type": "string",
-            "required": true,
-            "force_new": true
-          },
-          {
-            "name": "tags",
-            "type": [
-              "map",
-              "string"
-            ],
-            "optional": true,
-            "force_new": false
-          },
-          {
-            "name": "version",
-            "type": "string",
-            "optional": true,
-            "default": "~1",
-            "force_new": false
-          }
-        ],
-        "block_types": [
-          {
-            "type_name": "auth_settings",
-            "block": {
-              "attributes": [
-                {
-                  "name": "additional_login_params",
-                  "type": [
-                    "map",
-                    "string"
-                  ],
-                  "optional": true,
-                  "force_new": false
-                },
-                {
-                  "name": "allowed_external_redirect_urls",
-                  "type": [
-                    "list",
-                    "string"
-                  ],
-                  "optional": true,
-                  "force_new": false
-                },
-                {
-                  "name": "default_provider",
-                  "type": "string",
-                  "optional": true,
-                  "force_new": false
-                },
-                {
-                  "name": "enabled",
-                  "type": "bool",
-                  "required": true,
-                  "force_new": false
-                },
-                {
-                  "name": "issuer",
-                  "type": "string",
-                  "optional": true,
-                  "force_new": false
-                },
-                {
-                  "name": "runtime_version",
-                  "type": "string",
-                  "optional": true,
-                  "force_new": false
-                },
-                {
-                  "name": "token_refresh_extension_hours",
-                  "type": "number",
-                  "optional": true,
-                  "default": 72,
-                  "force_new": false
-                },
-                {
-                  "name": "token_store_enabled",
-                  "type": "bool",
-                  "optional": true,
-                  "default": false,
-                  "force_new": false
-                },
-                {
-                  "name": "unauthenticated_client_action",
-                  "type": "string",
-                  "optional": true,
-                  "force_new": false
-                }
-              ],
-              "block_types": [
-                {
-                  "type_name": "active_directory",
-                  "block": {
-                    "attributes": [
-                      {
-                        "name": "allowed_audiences",
-                        "type": [
-                          "list",
-                          "string"
-                        ],
-                        "optional": true,
-                        "force_new": false
-                      },
-                      {
-                        "name": "client_id",
-                        "type": "string",
-                        "required": true,
-                        "force_new": false
-                      },
-                      {
-                        "name": "client_secret",
-                        "type": "string",
-                        "optional": true,
-                        "sensitive": true,
-                        "force_new": false
-                      }
-                    ]
-                  },
-                  "nesting_mode": 2,
-                  "max_items": 1,
-                  "required": false,
-                  "optional": true,
-                  "computed": false,
-                  "force_new": false
-                },
-                {
-                  "type_name": "facebook",
-                  "block": {
-                    "attributes": [
-                      {
-                        "name": "app_id",
-                        "type": "string",
-                        "required": true,
-                        "force_new": false
-                      },
-                      {
-                        "name": "app_secret",
-                        "type": "string",
-                        "required": true,
-                        "sensitive": true,
-                        "force_new": false
-                      },
-                      {
-                        "name": "oauth_scopes",
-                        "type": [
-                          "list",
-                          "string"
-                        ],
-                        "optional": true,
-                        "force_new": false
-                      }
-                    ]
-                  },
-                  "nesting_mode": 2,
-                  "max_items": 1,
-                  "required": false,
-                  "optional": true,
-                  "computed": false,
-                  "force_new": false
-                },
-                {
-                  "type_name": "google",
-                  "block": {
-                    "attributes": [
-                      {
-                        "name": "client_id",
-                        "type": "string",
-                        "required": true,
-                        "force_new": false
-                      },
-                      {
-                        "name": "client_secret",
-                        "type": "string",
-                        "required": true,
-                        "sensitive": true,
-                        "force_new": false
-                      },
-                      {
-                        "name": "oauth_scopes",
-                        "type": [
-                          "list",
-                          "string"
-                        ],
-                        "optional": true,
-                        "force_new": false
-                      }
-                    ]
-                  },
-                  "nesting_mode": 2,
-                  "max_items": 1,
-                  "required": false,
-                  "optional": true,
-                  "computed": false,
-                  "force_new": false
-                },
-                {
-                  "type_name": "microsoft",
-                  "block": {
-                    "attributes": [
-                      {
-                        "name": "client_id",
-                        "type": "string",
-                        "required": true,
-                        "force_new": false
-                      },
-                      {
-                        "name": "client_secret",
-                        "type": "string",
-                        "required": true,
-                        "sensitive": true,
-                        "force_new": false
-                      },
-                      {
-                        "name": "oauth_scopes",
-                        "type": [
-                          "list",
-                          "string"
-                        ],
-                        "optional": true,
-                        "force_new": false
-                      }
-                    ]
-                  },
-                  "nesting_mode": 2,
-                  "max_items": 1,
-                  "required": false,
-                  "optional": true,
-                  "computed": false,
-                  "force_new": false
-                },
-                {
-                  "type_name": "twitter",
-                  "block": {
-                    "attributes": [
-                      {
-                        "name": "consumer_key",
-                        "type": "string",
-                        "required": true,
-                        "force_new": false
-                      },
-                      {
-                        "name": "consumer_secret",
-                        "type": "string",
-                        "required": true,
-                        "sensitive": true,
-                        "force_new": false
-                      }
-                    ]
-                  },
-                  "nesting_mode": 2,
-                  "max_items": 1,
-                  "required": false,
-                  "optional": true,
-                  "computed": false,
-                  "force_new": false
-                }
-              ]
-            },
-            "nesting_mode": 2,
-            "max_items": 1,
-            "required": false,
-            "optional": true,
-            "computed": true,
-            "force_new": false
-          },
-          {
-            "type_name": "connection_string",
-            "block": {
-              "attributes": [
-                {
-                  "name": "name",
-                  "type": "string",
-                  "required": true,
-                  "force_new": false
-                },
-                {
-                  "name": "type",
-                  "type": "string",
-                  "required": true,
-                  "force_new": false
-                },
-                {
-                  "name": "value",
-                  "type": "string",
-                  "required": true,
-                  "sensitive": true,
-                  "force_new": false
-                }
-              ]
-            },
-            "nesting_mode": 3,
-            "required": false,
-            "optional": true,
-            "computed": true,
-            "force_new": false
-          },
-          {
-            "type_name": "identity",
-            "block": {
-              "attributes": [
-                {
-                  "name": "identity_ids",
-                  "type": [
-                    "set",
-                    "string"
-                  ],
-                  "optional": true,
-                  "force_new": false
-                },
-                {
-                  "name": "principal_id",
-                  "type": "string",
-                  "computed": true,
-                  "force_new": false
-                },
-                {
-                  "name": "tenant_id",
-                  "type": "string",
-                  "computed": true,
-                  "force_new": false
-                },
-                {
-                  "name": "type",
-                  "type": "string",
-                  "required": true,
-                  "force_new": false
-                }
-              ]
-            },
-            "nesting_mode": 2,
-            "max_items": 1,
-            "required": false,
-            "optional": true,
-            "computed": false,
-            "force_new": false
-          },
-          {
-            "type_name": "site_config",
-            "block": {
-              "attributes": [
-                {
-                  "name": "always_on",
-                  "type": "bool",
-                  "optional": true,
-                  "default": false,
-                  "force_new": false
-                },
-                {
-                  "name": "app_scale_limit",
-                  "type": "number",
-                  "optional": true,
-                  "computed": true,
-                  "force_new": false
-                },
-                {
-                  "name": "auto_swap_slot_name",
-                  "type": "string",
-                  "optional": true,
-                  "force_new": false
-                },
-                {
-                  "name": "dotnet_framework_version",
-                  "type": "string",
-                  "optional": true,
-                  "default": "v4.0",
-                  "force_new": false
-                },
-                {
-                  "name": "elastic_instance_minimum",
-                  "type": "number",
-                  "optional": true,
-                  "computed": true,
-                  "force_new": false
-                },
-                {
-                  "name": "ftps_state",
-                  "type": "string",
-                  "optional": true,
-                  "computed": true,
-                  "force_new": false
-                },
-                {
-                  "name": "health_check_path",
-                  "type": "string",
-                  "optional": true,
-                  "force_new": false
-                },
-                {
-                  "name": "http2_enabled",
-                  "type": "bool",
-                  "optional": true,
-                  "default": false,
-                  "force_new": false
-                },
-                {
-                  "name": "ip_restriction",
-                  "type": [
-                    "list",
-                    [
-                      "object",
-                      {
-                        "action": "string",
-                        "headers": [
-                          "list",
-                          [
-                            "object",
-                            {
-                              "x_azure_fdid": [
-                                "set",
-                                "string"
-                              ],
-                              "x_fd_health_probe": [
-                                "set",
-                                "string"
-                              ],
-                              "x_forwarded_for": [
-                                "set",
-                                "string"
-                              ],
-                              "x_forwarded_host": [
-                                "set",
-                                "string"
-                              ]
-                            }
-                          ]
-                        ],
-                        "ip_address": "string",
-                        "name": "string",
-                        "priority": "number",
-                        "service_tag": "string",
-                        "virtual_network_subnet_id": "string"
-                      }
-                    ]
-                  ],
-                  "optional": true,
-                  "computed": true,
-                  "force_new": false
-                },
-                {
-                  "name": "java_version",
-                  "type": "string",
-                  "optional": true,
-                  "force_new": false
-                },
-                {
-                  "name": "linux_fx_version",
-                  "type": "string",
-                  "optional": true,
-                  "computed": true,
-                  "force_new": false
-                },
-                {
-                  "name": "min_tls_version",
-                  "type": "string",
-                  "optional": true,
-                  "computed": true,
-                  "force_new": false
-                },
-                {
-                  "name": "pre_warmed_instance_count",
-                  "type": "number",
-                  "optional": true,
-                  "computed": true,
-                  "force_new": false
-                },
-                {
-                  "name": "runtime_scale_monitoring_enabled",
-                  "type": "bool",
-                  "optional": true,
-                  "default": false,
-                  "force_new": false
-                },
-                {
-                  "name": "scm_ip_restriction",
-                  "type": [
-                    "list",
-                    [
-                      "object",
-                      {
-                        "action": "string",
-                        "headers": [
-                          "list",
-                          [
-                            "object",
-                            {
-                              "x_azure_fdid": [
-                                "set",
-                                "string"
-                              ],
-                              "x_fd_health_probe": [
-                                "set",
-                                "string"
-                              ],
-                              "x_forwarded_for": [
-                                "set",
-                                "string"
-                              ],
-                              "x_forwarded_host": [
-                                "set",
-                                "string"
-                              ]
-                            }
-                          ]
-                        ],
-                        "ip_address": "string",
-                        "name": "string",
-                        "priority": "number",
-                        "service_tag": "string",
-                        "virtual_network_subnet_id": "string"
-                      }
-                    ]
-                  ],
-                  "optional": true,
-                  "computed": true,
-                  "force_new": false
-                },
-                {
-                  "name": "scm_type",
-                  "type": "string",
-                  "optional": true,
-                  "computed": true,
-                  "force_new": false
-                },
-                {
-                  "name": "scm_use_main_ip_restriction",
-                  "type": "bool",
-                  "optional": true,
-                  "default": false,
-                  "force_new": false
-                },
-                {
-                  "name": "use_32_bit_worker_process",
-                  "type": "bool",
-                  "optional": true,
-                  "default": true,
-                  "force_new": false
-                },
-                {
-                  "name": "vnet_route_all_enabled",
-                  "type": "bool",
-                  "optional": true,
-                  "computed": true,
-                  "force_new": false
-                },
-                {
-                  "name": "websockets_enabled",
-                  "type": "bool",
-                  "optional": true,
-                  "default": false,
-                  "force_new": false
-                }
-              ],
-              "block_types": [
-                {
-                  "type_name": "cors",
-                  "block": {
-                    "attributes": [
-                      {
-                        "name": "allowed_origins",
-                        "type": [
-                          "set",
-                          "string"
-                        ],
-                        "required": true,
-                        "force_new": false
-                      },
-                      {
-                        "name": "support_credentials",
-                        "type": "bool",
-                        "optional": true,
-                        "default": false,
-                        "force_new": false
-                      }
-                    ]
-                  },
-                  "nesting_mode": 2,
-                  "max_items": 1,
-                  "required": false,
-                  "optional": true,
-                  "computed": true,
-                  "force_new": false
-                }
-              ]
-            },
-            "nesting_mode": 2,
-            "max_items": 1,
-            "required": false,
-            "optional": true,
-            "computed": true,
-            "force_new": false
-          },
-          {
-            "type_name": "source_control",
-            "block": {
-              "attributes": [
-                {
-                  "name": "branch",
-                  "type": "string",
-                  "optional": true,
-                  "computed": true,
-                  "force_new": false,
-                  "at_least_one_of": [
-                    "source_control.0.repo_url",
-                    "source_control.0.branch",
-                    "source_control.0.manual_integration",
-                    "source_control.0.use_mercurial",
-                    "source_control.0.rollback_enabled"
-                  ]
-                },
-                {
-                  "name": "manual_integration",
-                  "type": "bool",
-                  "optional": true,
-                  "computed": true,
-                  "force_new": false,
-                  "at_least_one_of": [
-                    "source_control.0.repo_url",
-                    "source_control.0.branch",
-                    "source_control.0.manual_integration",
-                    "source_control.0.use_mercurial",
-                    "source_control.0.rollback_enabled"
-                  ]
-                },
-                {
-                  "name": "repo_url",
-                  "type": "string",
-                  "optional": true,
-                  "computed": true,
-                  "force_new": false,
-                  "at_least_one_of": [
-                    "source_control.0.repo_url",
-                    "source_control.0.branch",
-                    "source_control.0.manual_integration",
-                    "source_control.0.use_mercurial",
-                    "source_control.0.rollback_enabled"
-                  ]
-                },
-                {
-                  "name": "rollback_enabled",
-                  "type": "bool",
-                  "optional": true,
-                  "computed": true,
-                  "force_new": false,
-                  "at_least_one_of": [
-                    "source_control.0.repo_url",
-                    "source_control.0.branch",
-                    "source_control.0.manual_integration",
-                    "source_control.0.use_mercurial",
-                    "source_control.0.rollback_enabled"
-                  ]
-                },
-                {
-                  "name": "use_mercurial",
-                  "type": "bool",
-                  "optional": true,
-                  "computed": true,
-                  "force_new": false,
-                  "at_least_one_of": [
-                    "source_control.0.repo_url",
-                    "source_control.0.branch",
-                    "source_control.0.manual_integration",
-                    "source_control.0.use_mercurial",
-                    "source_control.0.rollback_enabled"
-                  ]
-                }
-              ]
-            },
-            "nesting_mode": 2,
-            "max_items": 1,
-            "required": false,
-            "optional": true,
-            "computed": true,
-            "force_new": false,
-            "conflicts_with": [
-              "site_config.0.scm_type"
-            ]
-          }
-        ]
-      }
-    },
     "azurerm_function_app_active_slot": {
       "block": {
         "attributes": [
@@ -64014,724 +60505,6 @@ func init() {
         ]
       }
     },
-    "azurerm_function_app_slot": {
-      "block": {
-        "attributes": [
-          {
-            "name": "app_service_plan_id",
-            "type": "string",
-            "required": true,
-            "force_new": true
-          },
-          {
-            "name": "app_settings",
-            "type": [
-              "map",
-              "string"
-            ],
-            "optional": true,
-            "computed": true,
-            "force_new": false
-          },
-          {
-            "name": "daily_memory_time_quota",
-            "type": "number",
-            "optional": true,
-            "force_new": false
-          },
-          {
-            "name": "default_hostname",
-            "type": "string",
-            "computed": true,
-            "force_new": false
-          },
-          {
-            "name": "enable_builtin_logging",
-            "type": "bool",
-            "optional": true,
-            "default": true,
-            "force_new": false
-          },
-          {
-            "name": "enabled",
-            "type": "bool",
-            "optional": true,
-            "default": true,
-            "force_new": false
-          },
-          {
-            "name": "function_app_name",
-            "type": "string",
-            "required": true,
-            "force_new": true
-          },
-          {
-            "name": "https_only",
-            "type": "bool",
-            "optional": true,
-            "default": false,
-            "force_new": false
-          },
-          {
-            "name": "kind",
-            "type": "string",
-            "computed": true,
-            "force_new": false
-          },
-          {
-            "name": "location",
-            "type": "string",
-            "required": true,
-            "force_new": true
-          },
-          {
-            "name": "name",
-            "type": "string",
-            "required": true,
-            "force_new": true
-          },
-          {
-            "name": "os_type",
-            "type": "string",
-            "optional": true,
-            "force_new": true
-          },
-          {
-            "name": "outbound_ip_addresses",
-            "type": "string",
-            "computed": true,
-            "force_new": false
-          },
-          {
-            "name": "possible_outbound_ip_addresses",
-            "type": "string",
-            "computed": true,
-            "force_new": false
-          },
-          {
-            "name": "resource_group_name",
-            "type": "string",
-            "required": true,
-            "force_new": true
-          },
-          {
-            "name": "site_credential",
-            "type": [
-              "list",
-              [
-                "object",
-                {
-                  "password": "string",
-                  "username": "string"
-                }
-              ]
-            ],
-            "computed": true,
-            "force_new": false
-          },
-          {
-            "name": "storage_account_access_key",
-            "type": "string",
-            "required": true,
-            "sensitive": true,
-            "force_new": false
-          },
-          {
-            "name": "storage_account_name",
-            "type": "string",
-            "required": true,
-            "force_new": true
-          },
-          {
-            "name": "tags",
-            "type": [
-              "map",
-              "string"
-            ],
-            "optional": true,
-            "force_new": false
-          },
-          {
-            "name": "version",
-            "type": "string",
-            "optional": true,
-            "default": "~1",
-            "force_new": false
-          }
-        ],
-        "block_types": [
-          {
-            "type_name": "auth_settings",
-            "block": {
-              "attributes": [
-                {
-                  "name": "additional_login_params",
-                  "type": [
-                    "map",
-                    "string"
-                  ],
-                  "optional": true,
-                  "force_new": false
-                },
-                {
-                  "name": "allowed_external_redirect_urls",
-                  "type": [
-                    "list",
-                    "string"
-                  ],
-                  "optional": true,
-                  "force_new": false
-                },
-                {
-                  "name": "default_provider",
-                  "type": "string",
-                  "optional": true,
-                  "force_new": false
-                },
-                {
-                  "name": "enabled",
-                  "type": "bool",
-                  "required": true,
-                  "force_new": false
-                },
-                {
-                  "name": "issuer",
-                  "type": "string",
-                  "optional": true,
-                  "force_new": false
-                },
-                {
-                  "name": "runtime_version",
-                  "type": "string",
-                  "optional": true,
-                  "force_new": false
-                },
-                {
-                  "name": "token_refresh_extension_hours",
-                  "type": "number",
-                  "optional": true,
-                  "default": 72,
-                  "force_new": false
-                },
-                {
-                  "name": "token_store_enabled",
-                  "type": "bool",
-                  "optional": true,
-                  "default": false,
-                  "force_new": false
-                },
-                {
-                  "name": "unauthenticated_client_action",
-                  "type": "string",
-                  "optional": true,
-                  "force_new": false
-                }
-              ],
-              "block_types": [
-                {
-                  "type_name": "active_directory",
-                  "block": {
-                    "attributes": [
-                      {
-                        "name": "allowed_audiences",
-                        "type": [
-                          "list",
-                          "string"
-                        ],
-                        "optional": true,
-                        "force_new": false
-                      },
-                      {
-                        "name": "client_id",
-                        "type": "string",
-                        "required": true,
-                        "force_new": false
-                      },
-                      {
-                        "name": "client_secret",
-                        "type": "string",
-                        "optional": true,
-                        "sensitive": true,
-                        "force_new": false
-                      }
-                    ]
-                  },
-                  "nesting_mode": 2,
-                  "max_items": 1,
-                  "required": false,
-                  "optional": true,
-                  "computed": false,
-                  "force_new": false
-                },
-                {
-                  "type_name": "facebook",
-                  "block": {
-                    "attributes": [
-                      {
-                        "name": "app_id",
-                        "type": "string",
-                        "required": true,
-                        "force_new": false
-                      },
-                      {
-                        "name": "app_secret",
-                        "type": "string",
-                        "required": true,
-                        "sensitive": true,
-                        "force_new": false
-                      },
-                      {
-                        "name": "oauth_scopes",
-                        "type": [
-                          "list",
-                          "string"
-                        ],
-                        "optional": true,
-                        "force_new": false
-                      }
-                    ]
-                  },
-                  "nesting_mode": 2,
-                  "max_items": 1,
-                  "required": false,
-                  "optional": true,
-                  "computed": false,
-                  "force_new": false
-                },
-                {
-                  "type_name": "google",
-                  "block": {
-                    "attributes": [
-                      {
-                        "name": "client_id",
-                        "type": "string",
-                        "required": true,
-                        "force_new": false
-                      },
-                      {
-                        "name": "client_secret",
-                        "type": "string",
-                        "required": true,
-                        "sensitive": true,
-                        "force_new": false
-                      },
-                      {
-                        "name": "oauth_scopes",
-                        "type": [
-                          "list",
-                          "string"
-                        ],
-                        "optional": true,
-                        "force_new": false
-                      }
-                    ]
-                  },
-                  "nesting_mode": 2,
-                  "max_items": 1,
-                  "required": false,
-                  "optional": true,
-                  "computed": false,
-                  "force_new": false
-                },
-                {
-                  "type_name": "microsoft",
-                  "block": {
-                    "attributes": [
-                      {
-                        "name": "client_id",
-                        "type": "string",
-                        "required": true,
-                        "force_new": false
-                      },
-                      {
-                        "name": "client_secret",
-                        "type": "string",
-                        "required": true,
-                        "sensitive": true,
-                        "force_new": false
-                      },
-                      {
-                        "name": "oauth_scopes",
-                        "type": [
-                          "list",
-                          "string"
-                        ],
-                        "optional": true,
-                        "force_new": false
-                      }
-                    ]
-                  },
-                  "nesting_mode": 2,
-                  "max_items": 1,
-                  "required": false,
-                  "optional": true,
-                  "computed": false,
-                  "force_new": false
-                },
-                {
-                  "type_name": "twitter",
-                  "block": {
-                    "attributes": [
-                      {
-                        "name": "consumer_key",
-                        "type": "string",
-                        "required": true,
-                        "force_new": false
-                      },
-                      {
-                        "name": "consumer_secret",
-                        "type": "string",
-                        "required": true,
-                        "sensitive": true,
-                        "force_new": false
-                      }
-                    ]
-                  },
-                  "nesting_mode": 2,
-                  "max_items": 1,
-                  "required": false,
-                  "optional": true,
-                  "computed": false,
-                  "force_new": false
-                }
-              ]
-            },
-            "nesting_mode": 2,
-            "max_items": 1,
-            "required": false,
-            "optional": true,
-            "computed": true,
-            "force_new": false
-          },
-          {
-            "type_name": "connection_string",
-            "block": {
-              "attributes": [
-                {
-                  "name": "name",
-                  "type": "string",
-                  "required": true,
-                  "force_new": false
-                },
-                {
-                  "name": "type",
-                  "type": "string",
-                  "required": true,
-                  "force_new": false
-                },
-                {
-                  "name": "value",
-                  "type": "string",
-                  "required": true,
-                  "sensitive": true,
-                  "force_new": false
-                }
-              ]
-            },
-            "nesting_mode": 3,
-            "required": false,
-            "optional": true,
-            "computed": true,
-            "force_new": false
-          },
-          {
-            "type_name": "identity",
-            "block": {
-              "attributes": [
-                {
-                  "name": "identity_ids",
-                  "type": [
-                    "set",
-                    "string"
-                  ],
-                  "optional": true,
-                  "force_new": false
-                },
-                {
-                  "name": "principal_id",
-                  "type": "string",
-                  "computed": true,
-                  "force_new": false
-                },
-                {
-                  "name": "tenant_id",
-                  "type": "string",
-                  "computed": true,
-                  "force_new": false
-                },
-                {
-                  "name": "type",
-                  "type": "string",
-                  "required": true,
-                  "force_new": false
-                }
-              ]
-            },
-            "nesting_mode": 2,
-            "max_items": 1,
-            "required": false,
-            "optional": true,
-            "computed": false,
-            "force_new": false
-          },
-          {
-            "type_name": "site_config",
-            "block": {
-              "attributes": [
-                {
-                  "name": "always_on",
-                  "type": "bool",
-                  "optional": true,
-                  "default": false,
-                  "force_new": false
-                },
-                {
-                  "name": "app_scale_limit",
-                  "type": "number",
-                  "optional": true,
-                  "computed": true,
-                  "force_new": false
-                },
-                {
-                  "name": "auto_swap_slot_name",
-                  "type": "string",
-                  "optional": true,
-                  "force_new": false
-                },
-                {
-                  "name": "dotnet_framework_version",
-                  "type": "string",
-                  "optional": true,
-                  "default": "v4.0",
-                  "force_new": false
-                },
-                {
-                  "name": "elastic_instance_minimum",
-                  "type": "number",
-                  "optional": true,
-                  "computed": true,
-                  "force_new": false
-                },
-                {
-                  "name": "ftps_state",
-                  "type": "string",
-                  "optional": true,
-                  "computed": true,
-                  "force_new": false
-                },
-                {
-                  "name": "health_check_path",
-                  "type": "string",
-                  "optional": true,
-                  "force_new": false
-                },
-                {
-                  "name": "http2_enabled",
-                  "type": "bool",
-                  "optional": true,
-                  "default": false,
-                  "force_new": false
-                },
-                {
-                  "name": "ip_restriction",
-                  "type": [
-                    "list",
-                    [
-                      "object",
-                      {
-                        "action": "string",
-                        "headers": [
-                          "list",
-                          [
-                            "object",
-                            {
-                              "x_azure_fdid": [
-                                "set",
-                                "string"
-                              ],
-                              "x_fd_health_probe": [
-                                "set",
-                                "string"
-                              ],
-                              "x_forwarded_for": [
-                                "set",
-                                "string"
-                              ],
-                              "x_forwarded_host": [
-                                "set",
-                                "string"
-                              ]
-                            }
-                          ]
-                        ],
-                        "ip_address": "string",
-                        "name": "string",
-                        "priority": "number",
-                        "service_tag": "string",
-                        "virtual_network_subnet_id": "string"
-                      }
-                    ]
-                  ],
-                  "optional": true,
-                  "computed": true,
-                  "force_new": false
-                },
-                {
-                  "name": "java_version",
-                  "type": "string",
-                  "optional": true,
-                  "force_new": false
-                },
-                {
-                  "name": "linux_fx_version",
-                  "type": "string",
-                  "optional": true,
-                  "computed": true,
-                  "force_new": false
-                },
-                {
-                  "name": "min_tls_version",
-                  "type": "string",
-                  "optional": true,
-                  "computed": true,
-                  "force_new": false
-                },
-                {
-                  "name": "pre_warmed_instance_count",
-                  "type": "number",
-                  "optional": true,
-                  "computed": true,
-                  "force_new": false
-                },
-                {
-                  "name": "runtime_scale_monitoring_enabled",
-                  "type": "bool",
-                  "optional": true,
-                  "default": false,
-                  "force_new": false
-                },
-                {
-                  "name": "scm_ip_restriction",
-                  "type": [
-                    "list",
-                    [
-                      "object",
-                      {
-                        "action": "string",
-                        "headers": [
-                          "list",
-                          [
-                            "object",
-                            {
-                              "x_azure_fdid": [
-                                "set",
-                                "string"
-                              ],
-                              "x_fd_health_probe": [
-                                "set",
-                                "string"
-                              ],
-                              "x_forwarded_for": [
-                                "set",
-                                "string"
-                              ],
-                              "x_forwarded_host": [
-                                "set",
-                                "string"
-                              ]
-                            }
-                          ]
-                        ],
-                        "ip_address": "string",
-                        "name": "string",
-                        "priority": "number",
-                        "service_tag": "string",
-                        "virtual_network_subnet_id": "string"
-                      }
-                    ]
-                  ],
-                  "optional": true,
-                  "computed": true,
-                  "force_new": false
-                },
-                {
-                  "name": "scm_type",
-                  "type": "string",
-                  "optional": true,
-                  "computed": true,
-                  "force_new": false
-                },
-                {
-                  "name": "scm_use_main_ip_restriction",
-                  "type": "bool",
-                  "optional": true,
-                  "default": false,
-                  "force_new": false
-                },
-                {
-                  "name": "use_32_bit_worker_process",
-                  "type": "bool",
-                  "optional": true,
-                  "default": true,
-                  "force_new": false
-                },
-                {
-                  "name": "vnet_route_all_enabled",
-                  "type": "bool",
-                  "optional": true,
-                  "computed": true,
-                  "force_new": false
-                },
-                {
-                  "name": "websockets_enabled",
-                  "type": "bool",
-                  "optional": true,
-                  "default": false,
-                  "force_new": false
-                }
-              ],
-              "block_types": [
-                {
-                  "type_name": "cors",
-                  "block": {
-                    "attributes": [
-                      {
-                        "name": "allowed_origins",
-                        "type": [
-                          "set",
-                          "string"
-                        ],
-                        "required": true,
-                        "force_new": false
-                      },
-                      {
-                        "name": "support_credentials",
-                        "type": "bool",
-                        "optional": true,
-                        "default": false,
-                        "force_new": false
-                      }
-                    ]
-                  },
-                  "nesting_mode": 2,
-                  "max_items": 1,
-                  "required": false,
-                  "optional": true,
-                  "computed": true,
-                  "force_new": false
-                }
-              ]
-            },
-            "nesting_mode": 2,
-            "max_items": 1,
-            "required": false,
-            "optional": true,
-            "computed": true,
-            "force_new": false
-          }
-        ]
-      }
-    },
     "azurerm_gallery_application": {
       "block": {
         "attributes": [
@@ -65061,7 +60834,7 @@ func init() {
           {
             "name": "tls_min_version",
             "type": "string",
-            "optional": true,
+            "required": true,
             "force_new": true
           }
         ],
@@ -66044,6 +61817,12 @@ func init() {
                   "force_new": true
                 },
                 {
+                  "name": "storage_account_id",
+                  "type": "string",
+                  "optional": true,
+                  "force_new": true
+                },
+                {
                   "name": "storage_account_key",
                   "type": "string",
                   "required": true,
@@ -66051,15 +61830,9 @@ func init() {
                   "force_new": true
                 },
                 {
-                  "name": "storage_container_id",
+                  "name": "storage_container_url",
                   "type": "string",
                   "required": true,
-                  "force_new": true
-                },
-                {
-                  "name": "storage_resource_id",
-                  "type": "string",
-                  "optional": true,
                   "force_new": true
                 }
               ]
@@ -66087,13 +61860,13 @@ func init() {
                   "force_new": true
                 },
                 {
-                  "name": "managed_identity_resource_id",
+                  "name": "storage_account_id",
                   "type": "string",
                   "required": true,
                   "force_new": true
                 },
                 {
-                  "name": "storage_resource_id",
+                  "name": "user_assigned_identity_id",
                   "type": "string",
                   "required": true,
                   "force_new": true
@@ -66167,7 +61940,7 @@ func init() {
           {
             "name": "tls_min_version",
             "type": "string",
-            "optional": true,
+            "required": true,
             "force_new": true
           }
         ],
@@ -66986,6 +62759,12 @@ func init() {
                   "force_new": true
                 },
                 {
+                  "name": "storage_account_id",
+                  "type": "string",
+                  "optional": true,
+                  "force_new": true
+                },
+                {
                   "name": "storage_account_key",
                   "type": "string",
                   "required": true,
@@ -66993,15 +62772,9 @@ func init() {
                   "force_new": true
                 },
                 {
-                  "name": "storage_container_id",
+                  "name": "storage_container_url",
                   "type": "string",
                   "required": true,
-                  "force_new": true
-                },
-                {
-                  "name": "storage_resource_id",
-                  "type": "string",
-                  "optional": true,
                   "force_new": true
                 }
               ]
@@ -67029,13 +62802,13 @@ func init() {
                   "force_new": true
                 },
                 {
-                  "name": "managed_identity_resource_id",
+                  "name": "storage_account_id",
                   "type": "string",
                   "required": true,
                   "force_new": true
                 },
                 {
-                  "name": "storage_resource_id",
+                  "name": "user_assigned_identity_id",
                   "type": "string",
                   "required": true,
                   "force_new": true
@@ -67115,7 +62888,7 @@ func init() {
           {
             "name": "tls_min_version",
             "type": "string",
-            "optional": true,
+            "required": true,
             "force_new": true
           }
         ],
@@ -67934,6 +63707,12 @@ func init() {
                   "force_new": true
                 },
                 {
+                  "name": "storage_account_id",
+                  "type": "string",
+                  "optional": true,
+                  "force_new": true
+                },
+                {
                   "name": "storage_account_key",
                   "type": "string",
                   "required": true,
@@ -67941,15 +63720,9 @@ func init() {
                   "force_new": true
                 },
                 {
-                  "name": "storage_container_id",
+                  "name": "storage_container_url",
                   "type": "string",
                   "required": true,
-                  "force_new": true
-                },
-                {
-                  "name": "storage_resource_id",
-                  "type": "string",
-                  "optional": true,
                   "force_new": true
                 }
               ]
@@ -67977,13 +63750,13 @@ func init() {
                   "force_new": true
                 },
                 {
-                  "name": "managed_identity_resource_id",
+                  "name": "storage_account_id",
                   "type": "string",
                   "required": true,
                   "force_new": true
                 },
                 {
-                  "name": "storage_resource_id",
+                  "name": "user_assigned_identity_id",
                   "type": "string",
                   "required": true,
                   "force_new": true
@@ -68069,7 +63842,7 @@ func init() {
           {
             "name": "tls_min_version",
             "type": "string",
-            "optional": true,
+            "required": true,
             "force_new": true
           }
         ],
@@ -68942,6 +64715,12 @@ func init() {
                   "force_new": true
                 },
                 {
+                  "name": "storage_account_id",
+                  "type": "string",
+                  "optional": true,
+                  "force_new": true
+                },
+                {
                   "name": "storage_account_key",
                   "type": "string",
                   "required": true,
@@ -68949,15 +64728,9 @@ func init() {
                   "force_new": true
                 },
                 {
-                  "name": "storage_container_id",
+                  "name": "storage_container_url",
                   "type": "string",
                   "required": true,
-                  "force_new": true
-                },
-                {
-                  "name": "storage_resource_id",
-                  "type": "string",
-                  "optional": true,
                   "force_new": true
                 }
               ]
@@ -68985,13 +64758,13 @@ func init() {
                   "force_new": true
                 },
                 {
-                  "name": "managed_identity_resource_id",
+                  "name": "storage_account_id",
                   "type": "string",
                   "required": true,
                   "force_new": true
                 },
                 {
-                  "name": "storage_resource_id",
+                  "name": "user_assigned_identity_id",
                   "type": "string",
                   "required": true,
                   "force_new": true
@@ -69071,7 +64844,7 @@ func init() {
           {
             "name": "tls_min_version",
             "type": "string",
-            "optional": true,
+            "required": true,
             "force_new": true
           },
           {
@@ -69930,6 +65703,12 @@ func init() {
                   "force_new": true
                 },
                 {
+                  "name": "storage_account_id",
+                  "type": "string",
+                  "optional": true,
+                  "force_new": true
+                },
+                {
                   "name": "storage_account_key",
                   "type": "string",
                   "required": true,
@@ -69937,15 +65716,9 @@ func init() {
                   "force_new": true
                 },
                 {
-                  "name": "storage_container_id",
+                  "name": "storage_container_url",
                   "type": "string",
                   "required": true,
-                  "force_new": true
-                },
-                {
-                  "name": "storage_resource_id",
-                  "type": "string",
-                  "optional": true,
                   "force_new": true
                 }
               ]
@@ -69973,13 +65746,13 @@ func init() {
                   "force_new": true
                 },
                 {
-                  "name": "managed_identity_resource_id",
+                  "name": "storage_account_id",
                   "type": "string",
                   "required": true,
                   "force_new": true
                 },
                 {
-                  "name": "storage_resource_id",
+                  "name": "user_assigned_identity_id",
                   "type": "string",
                   "required": true,
                   "force_new": true
@@ -70916,686 +66689,6 @@ func init() {
         ]
       }
     },
-    "azurerm_hpc_cache": {
-      "block": {
-        "attributes": [
-          {
-            "name": "automatically_rotate_key_to_latest_enabled",
-            "type": "bool",
-            "optional": true,
-            "force_new": false,
-            "required_with": [
-              "key_vault_key_id"
-            ]
-          },
-          {
-            "name": "cache_size_in_gb",
-            "type": "number",
-            "required": true,
-            "force_new": true
-          },
-          {
-            "name": "key_vault_key_id",
-            "type": "string",
-            "optional": true,
-            "force_new": false,
-            "required_with": [
-              "identity"
-            ]
-          },
-          {
-            "name": "location",
-            "type": "string",
-            "required": true,
-            "force_new": true
-          },
-          {
-            "name": "mount_addresses",
-            "type": [
-              "list",
-              "string"
-            ],
-            "computed": true,
-            "force_new": false
-          },
-          {
-            "name": "mtu",
-            "type": "number",
-            "optional": true,
-            "default": 1500,
-            "force_new": false
-          },
-          {
-            "name": "name",
-            "type": "string",
-            "required": true,
-            "force_new": true
-          },
-          {
-            "name": "ntp_server",
-            "type": "string",
-            "optional": true,
-            "default": "time.windows.com",
-            "force_new": false
-          },
-          {
-            "name": "resource_group_name",
-            "type": "string",
-            "required": true,
-            "force_new": true
-          },
-          {
-            "name": "sku_name",
-            "type": "string",
-            "required": true,
-            "force_new": true
-          },
-          {
-            "name": "subnet_id",
-            "type": "string",
-            "required": true,
-            "force_new": true
-          },
-          {
-            "name": "tags",
-            "type": [
-              "map",
-              "string"
-            ],
-            "optional": true,
-            "force_new": false
-          }
-        ],
-        "block_types": [
-          {
-            "type_name": "default_access_policy",
-            "block": {
-              "block_types": [
-                {
-                  "type_name": "access_rule",
-                  "block": {
-                    "attributes": [
-                      {
-                        "name": "access",
-                        "type": "string",
-                        "required": true,
-                        "force_new": false
-                      },
-                      {
-                        "name": "anonymous_gid",
-                        "type": "number",
-                        "optional": true,
-                        "force_new": false
-                      },
-                      {
-                        "name": "anonymous_uid",
-                        "type": "number",
-                        "optional": true,
-                        "force_new": false
-                      },
-                      {
-                        "name": "filter",
-                        "type": "string",
-                        "optional": true,
-                        "force_new": false
-                      },
-                      {
-                        "name": "root_squash_enabled",
-                        "type": "bool",
-                        "optional": true,
-                        "force_new": false
-                      },
-                      {
-                        "name": "scope",
-                        "type": "string",
-                        "required": true,
-                        "force_new": false
-                      },
-                      {
-                        "name": "submount_access_enabled",
-                        "type": "bool",
-                        "optional": true,
-                        "force_new": false
-                      },
-                      {
-                        "name": "suid_enabled",
-                        "type": "bool",
-                        "optional": true,
-                        "force_new": false
-                      }
-                    ]
-                  },
-                  "nesting_mode": 3,
-                  "min_items": 1,
-                  "max_items": 3,
-                  "required": true,
-                  "optional": false,
-                  "computed": false,
-                  "force_new": false
-                }
-              ]
-            },
-            "nesting_mode": 2,
-            "max_items": 1,
-            "required": false,
-            "optional": true,
-            "computed": true,
-            "force_new": false
-          },
-          {
-            "type_name": "directory_active_directory",
-            "block": {
-              "attributes": [
-                {
-                  "name": "cache_netbios_name",
-                  "type": "string",
-                  "required": true,
-                  "force_new": false
-                },
-                {
-                  "name": "dns_primary_ip",
-                  "type": "string",
-                  "required": true,
-                  "force_new": false
-                },
-                {
-                  "name": "dns_secondary_ip",
-                  "type": "string",
-                  "optional": true,
-                  "force_new": false
-                },
-                {
-                  "name": "domain_name",
-                  "type": "string",
-                  "required": true,
-                  "force_new": false
-                },
-                {
-                  "name": "domain_netbios_name",
-                  "type": "string",
-                  "required": true,
-                  "force_new": false
-                },
-                {
-                  "name": "password",
-                  "type": "string",
-                  "required": true,
-                  "sensitive": true,
-                  "force_new": false
-                },
-                {
-                  "name": "username",
-                  "type": "string",
-                  "required": true,
-                  "force_new": false
-                }
-              ]
-            },
-            "nesting_mode": 2,
-            "max_items": 1,
-            "required": false,
-            "optional": true,
-            "computed": false,
-            "force_new": false,
-            "conflicts_with": [
-              "directory_flat_file",
-              "directory_ldap"
-            ]
-          },
-          {
-            "type_name": "directory_flat_file",
-            "block": {
-              "attributes": [
-                {
-                  "name": "group_file_uri",
-                  "type": "string",
-                  "required": true,
-                  "force_new": false
-                },
-                {
-                  "name": "password_file_uri",
-                  "type": "string",
-                  "required": true,
-                  "force_new": false
-                }
-              ]
-            },
-            "nesting_mode": 2,
-            "max_items": 1,
-            "required": false,
-            "optional": true,
-            "computed": false,
-            "force_new": false,
-            "conflicts_with": [
-              "directory_active_directory",
-              "directory_ldap"
-            ]
-          },
-          {
-            "type_name": "directory_ldap",
-            "block": {
-              "attributes": [
-                {
-                  "name": "base_dn",
-                  "type": "string",
-                  "required": true,
-                  "force_new": false
-                },
-                {
-                  "name": "certificate_validation_uri",
-                  "type": "string",
-                  "optional": true,
-                  "force_new": false
-                },
-                {
-                  "name": "download_certificate_automatically",
-                  "type": "bool",
-                  "optional": true,
-                  "force_new": false,
-                  "required_with": [
-                    "directory_ldap.0.certificate_validation_uri"
-                  ]
-                },
-                {
-                  "name": "encrypted",
-                  "type": "bool",
-                  "optional": true,
-                  "force_new": false
-                },
-                {
-                  "name": "server",
-                  "type": "string",
-                  "required": true,
-                  "force_new": false
-                }
-              ],
-              "block_types": [
-                {
-                  "type_name": "bind",
-                  "block": {
-                    "attributes": [
-                      {
-                        "name": "dn",
-                        "type": "string",
-                        "required": true,
-                        "force_new": false
-                      },
-                      {
-                        "name": "password",
-                        "type": "string",
-                        "required": true,
-                        "sensitive": true,
-                        "force_new": false
-                      }
-                    ]
-                  },
-                  "nesting_mode": 2,
-                  "max_items": 1,
-                  "required": false,
-                  "optional": true,
-                  "computed": true,
-                  "force_new": false
-                }
-              ]
-            },
-            "nesting_mode": 2,
-            "max_items": 1,
-            "required": false,
-            "optional": true,
-            "computed": false,
-            "force_new": false,
-            "conflicts_with": [
-              "directory_active_directory",
-              "directory_flat_file"
-            ]
-          },
-          {
-            "type_name": "dns",
-            "block": {
-              "attributes": [
-                {
-                  "name": "search_domain",
-                  "type": "string",
-                  "optional": true,
-                  "force_new": false
-                },
-                {
-                  "name": "servers",
-                  "type": [
-                    "list",
-                    "string"
-                  ],
-                  "required": true,
-                  "force_new": false
-                }
-              ]
-            },
-            "nesting_mode": 2,
-            "max_items": 1,
-            "required": false,
-            "optional": true,
-            "computed": false,
-            "force_new": false
-          },
-          {
-            "type_name": "identity",
-            "block": {
-              "attributes": [
-                {
-                  "name": "identity_ids",
-                  "type": [
-                    "set",
-                    "string"
-                  ],
-                  "optional": true,
-                  "force_new": true
-                },
-                {
-                  "name": "principal_id",
-                  "type": "string",
-                  "computed": true,
-                  "force_new": false
-                },
-                {
-                  "name": "tenant_id",
-                  "type": "string",
-                  "computed": true,
-                  "force_new": false
-                },
-                {
-                  "name": "type",
-                  "type": "string",
-                  "required": true,
-                  "force_new": true
-                }
-              ]
-            },
-            "nesting_mode": 2,
-            "max_items": 1,
-            "required": false,
-            "optional": true,
-            "computed": false,
-            "force_new": true
-          }
-        ]
-      }
-    },
-    "azurerm_hpc_cache_access_policy": {
-      "block": {
-        "attributes": [
-          {
-            "name": "hpc_cache_id",
-            "type": "string",
-            "required": true,
-            "force_new": true
-          },
-          {
-            "name": "name",
-            "type": "string",
-            "required": true,
-            "force_new": true
-          }
-        ],
-        "block_types": [
-          {
-            "type_name": "access_rule",
-            "block": {
-              "attributes": [
-                {
-                  "name": "access",
-                  "type": "string",
-                  "required": true,
-                  "force_new": false
-                },
-                {
-                  "name": "anonymous_gid",
-                  "type": "number",
-                  "optional": true,
-                  "force_new": false
-                },
-                {
-                  "name": "anonymous_uid",
-                  "type": "number",
-                  "optional": true,
-                  "force_new": false
-                },
-                {
-                  "name": "filter",
-                  "type": "string",
-                  "optional": true,
-                  "force_new": false
-                },
-                {
-                  "name": "root_squash_enabled",
-                  "type": "bool",
-                  "optional": true,
-                  "force_new": false
-                },
-                {
-                  "name": "scope",
-                  "type": "string",
-                  "required": true,
-                  "force_new": false
-                },
-                {
-                  "name": "submount_access_enabled",
-                  "type": "bool",
-                  "optional": true,
-                  "force_new": false
-                },
-                {
-                  "name": "suid_enabled",
-                  "type": "bool",
-                  "optional": true,
-                  "force_new": false
-                }
-              ]
-            },
-            "nesting_mode": 3,
-            "min_items": 1,
-            "max_items": 3,
-            "required": true,
-            "optional": false,
-            "computed": false,
-            "force_new": false
-          }
-        ]
-      }
-    },
-    "azurerm_hpc_cache_blob_nfs_target": {
-      "block": {
-        "attributes": [
-          {
-            "name": "access_policy_name",
-            "type": "string",
-            "optional": true,
-            "default": "default",
-            "force_new": false
-          },
-          {
-            "name": "cache_name",
-            "type": "string",
-            "required": true,
-            "force_new": true
-          },
-          {
-            "name": "name",
-            "type": "string",
-            "required": true,
-            "force_new": true
-          },
-          {
-            "name": "namespace_path",
-            "type": "string",
-            "required": true,
-            "force_new": false
-          },
-          {
-            "name": "resource_group_name",
-            "type": "string",
-            "required": true,
-            "force_new": true
-          },
-          {
-            "name": "storage_container_id",
-            "type": "string",
-            "required": true,
-            "force_new": true
-          },
-          {
-            "name": "usage_model",
-            "type": "string",
-            "required": true,
-            "force_new": false
-          },
-          {
-            "name": "verification_timer_in_seconds",
-            "type": "number",
-            "optional": true,
-            "force_new": false
-          },
-          {
-            "name": "write_back_timer_in_seconds",
-            "type": "number",
-            "optional": true,
-            "force_new": false
-          }
-        ]
-      }
-    },
-    "azurerm_hpc_cache_blob_target": {
-      "block": {
-        "attributes": [
-          {
-            "name": "access_policy_name",
-            "type": "string",
-            "optional": true,
-            "default": "default",
-            "force_new": false
-          },
-          {
-            "name": "cache_name",
-            "type": "string",
-            "required": true,
-            "force_new": true
-          },
-          {
-            "name": "name",
-            "type": "string",
-            "required": true,
-            "force_new": true
-          },
-          {
-            "name": "namespace_path",
-            "type": "string",
-            "required": true,
-            "force_new": false
-          },
-          {
-            "name": "resource_group_name",
-            "type": "string",
-            "required": true,
-            "force_new": true
-          },
-          {
-            "name": "storage_container_id",
-            "type": "string",
-            "required": true,
-            "force_new": true
-          }
-        ]
-      }
-    },
-    "azurerm_hpc_cache_nfs_target": {
-      "block": {
-        "attributes": [
-          {
-            "name": "cache_name",
-            "type": "string",
-            "required": true,
-            "force_new": true
-          },
-          {
-            "name": "name",
-            "type": "string",
-            "required": true,
-            "force_new": true
-          },
-          {
-            "name": "resource_group_name",
-            "type": "string",
-            "required": true,
-            "force_new": true
-          },
-          {
-            "name": "target_host_name",
-            "type": "string",
-            "required": true,
-            "force_new": true
-          },
-          {
-            "name": "usage_model",
-            "type": "string",
-            "required": true,
-            "force_new": false
-          },
-          {
-            "name": "verification_timer_in_seconds",
-            "type": "number",
-            "optional": true,
-            "force_new": false
-          },
-          {
-            "name": "write_back_timer_in_seconds",
-            "type": "number",
-            "optional": true,
-            "force_new": false
-          }
-        ],
-        "block_types": [
-          {
-            "type_name": "namespace_junction",
-            "block": {
-              "attributes": [
-                {
-                  "name": "access_policy_name",
-                  "type": "string",
-                  "optional": true,
-                  "default": "default",
-                  "force_new": false
-                },
-                {
-                  "name": "namespace_path",
-                  "type": "string",
-                  "required": true,
-                  "force_new": false
-                },
-                {
-                  "name": "nfs_export",
-                  "type": "string",
-                  "required": true,
-                  "force_new": false
-                },
-                {
-                  "name": "target_path",
-                  "type": "string",
-                  "optional": true,
-                  "default": "",
-                  "force_new": false
-                }
-              ]
-            },
-            "nesting_mode": 3,
-            "min_items": 1,
-            "max_items": 10,
-            "required": true,
-            "optional": false,
-            "computed": false,
-            "force_new": false
-          }
-        ]
-      }
-    },
     "azurerm_image": {
       "block": {
         "attributes": [
@@ -72041,7 +67134,7 @@ func init() {
             "force_new": false
           },
           {
-            "type_name": "recommendations_enabled",
+            "type_name": "recommendations",
             "block": {
               "attributes": [
                 {
@@ -73062,9 +68155,33 @@ func init() {
                 {
                   "name": "connection_string",
                   "type": "string",
-                  "required": true,
+                  "optional": true,
                   "sensitive": true,
-                  "force_new": false
+                  "force_new": false,
+                  "exactly_one_of": [
+                    "diagnostic_storage_account.0.connection_string_wo"
+                  ]
+                },
+                {
+                  "name": "connection_string_wo",
+                  "type": "string",
+                  "optional": true,
+                  "force_new": false,
+                  "exactly_one_of": [
+                    "diagnostic_storage_account.0.connection_string"
+                  ],
+                  "required_with": [
+                    "diagnostic_storage_account.0.connection_string_wo_version"
+                  ]
+                },
+                {
+                  "name": "connection_string_wo_version",
+                  "type": "number",
+                  "optional": true,
+                  "force_new": false,
+                  "required_with": [
+                    "diagnostic_storage_account.0.connection_string_wo"
+                  ]
                 },
                 {
                   "name": "id",
@@ -74260,16 +69377,6 @@ func init() {
             "force_new": false
           },
           {
-            "name": "enable_rbac_authorization",
-            "type": "bool",
-            "optional": true,
-            "computed": true,
-            "force_new": false,
-            "conflicts_with": [
-              "rbac_authorization_enabled"
-            ]
-          },
-          {
             "name": "enabled_for_deployment",
             "type": "bool",
             "optional": true,
@@ -74315,12 +69422,8 @@ func init() {
           {
             "name": "rbac_authorization_enabled",
             "type": "bool",
-            "optional": true,
-            "computed": true,
-            "force_new": false,
-            "conflicts_with": [
-              "enable_rbac_authorization"
-            ]
+            "required": true,
+            "force_new": false
           },
           {
             "name": "resource_group_name",
@@ -74364,36 +69467,6 @@ func init() {
           }
         ],
         "block_types": [
-          {
-            "type_name": "contact",
-            "block": {
-              "attributes": [
-                {
-                  "name": "email",
-                  "type": "string",
-                  "required": true,
-                  "force_new": false
-                },
-                {
-                  "name": "name",
-                  "type": "string",
-                  "optional": true,
-                  "force_new": false
-                },
-                {
-                  "name": "phone",
-                  "type": "string",
-                  "optional": true,
-                  "force_new": false
-                }
-              ]
-            },
-            "nesting_mode": 3,
-            "required": false,
-            "optional": true,
-            "computed": true,
-            "force_new": false
-          },
           {
             "type_name": "network_acls",
             "block": {
@@ -74937,8 +70010,9 @@ func init() {
               ]
             },
             "nesting_mode": 3,
-            "required": false,
-            "optional": true,
+            "min_items": 1,
+            "required": true,
+            "optional": false,
             "computed": false,
             "force_new": false
           }
@@ -75855,6 +70929,383 @@ func init() {
         ]
       }
     },
+    "azurerm_kubernetes_automatic_cluster": {
+      "block": {
+        "attributes": [
+          {
+            "name": "current_kubernetes_version",
+            "type": "string",
+            "computed": true,
+            "force_new": false
+          },
+          {
+            "name": "fully_qualified_domain_name",
+            "type": "string",
+            "computed": true,
+            "force_new": false
+          },
+          {
+            "name": "kube_config",
+            "type": [
+              "list",
+              [
+                "object",
+                {
+                  "client_certificate": "string",
+                  "client_key": "string",
+                  "cluster_ca_certificate": "string",
+                  "host": "string",
+                  "password": "string",
+                  "username": "string"
+                }
+              ]
+            ],
+            "computed": true,
+            "sensitive": true,
+            "force_new": false
+          },
+          {
+            "name": "kube_config_raw",
+            "type": "string",
+            "computed": true,
+            "sensitive": true,
+            "force_new": false
+          },
+          {
+            "name": "location",
+            "type": "string",
+            "required": true,
+            "force_new": true
+          },
+          {
+            "name": "name",
+            "type": "string",
+            "required": true,
+            "force_new": true
+          },
+          {
+            "name": "node_resource_group_id",
+            "type": "string",
+            "computed": true,
+            "force_new": false
+          },
+          {
+            "name": "oidc_issuer_url",
+            "type": "string",
+            "computed": true,
+            "force_new": false
+          },
+          {
+            "name": "portal_fully_qualified_domain_name",
+            "type": "string",
+            "computed": true,
+            "force_new": false
+          },
+          {
+            "name": "private_fully_qualified_domain_name",
+            "type": "string",
+            "computed": true,
+            "force_new": false
+          },
+          {
+            "name": "resource_group_name",
+            "type": "string",
+            "required": true,
+            "force_new": true
+          },
+          {
+            "name": "tags",
+            "type": [
+              "map",
+              "string"
+            ],
+            "optional": true,
+            "force_new": false
+          }
+        ],
+        "block_types": [
+          {
+            "type_name": "api_server_access",
+            "block": {
+              "attributes": [
+                {
+                  "name": "authorized_ip_ranges",
+                  "type": [
+                    "set",
+                    "string"
+                  ],
+                  "optional": true,
+                  "force_new": false,
+                  "conflicts_with": [
+                    "private_cluster"
+                  ],
+                  "at_least_one_of": [
+                    "api_server_access.0.authorized_ip_ranges",
+                    "api_server_access.0.subnet_id"
+                  ]
+                },
+                {
+                  "name": "subnet_id",
+                  "type": "string",
+                  "optional": true,
+                  "force_new": false,
+                  "at_least_one_of": [
+                    "api_server_access.0.authorized_ip_ranges",
+                    "api_server_access.0.subnet_id"
+                  ]
+                }
+              ]
+            },
+            "nesting_mode": 2,
+            "max_items": 1,
+            "required": false,
+            "optional": true,
+            "computed": false,
+            "force_new": false
+          },
+          {
+            "type_name": "hosted_system",
+            "block": {
+              "attributes": [
+                {
+                  "name": "node_subnet_id",
+                  "type": "string",
+                  "required": true,
+                  "force_new": true
+                },
+                {
+                  "name": "system_node_subnet_id",
+                  "type": "string",
+                  "required": true,
+                  "force_new": true
+                }
+              ]
+            },
+            "nesting_mode": 2,
+            "max_items": 1,
+            "required": false,
+            "optional": true,
+            "computed": true,
+            "force_new": false
+          },
+          {
+            "type_name": "identity",
+            "block": {
+              "attributes": [
+                {
+                  "name": "identity_ids",
+                  "type": [
+                    "set",
+                    "string"
+                  ],
+                  "optional": true,
+                  "force_new": false
+                },
+                {
+                  "name": "principal_id",
+                  "type": "string",
+                  "computed": true,
+                  "force_new": false
+                },
+                {
+                  "name": "tenant_id",
+                  "type": "string",
+                  "computed": true,
+                  "force_new": false
+                },
+                {
+                  "name": "type",
+                  "type": "string",
+                  "required": true,
+                  "force_new": false
+                }
+              ]
+            },
+            "nesting_mode": 2,
+            "min_items": 1,
+            "max_items": 1,
+            "required": true,
+            "optional": false,
+            "computed": false,
+            "force_new": false
+          },
+          {
+            "type_name": "private_cluster",
+            "block": {
+              "attributes": [
+                {
+                  "name": "private_dns_zone_id",
+                  "type": "string",
+                  "optional": true,
+                  "default": "System",
+                  "force_new": true
+                },
+                {
+                  "name": "public_fully_qualified_domain_name_enabled",
+                  "type": "bool",
+                  "optional": true,
+                  "default": false,
+                  "force_new": false
+                }
+              ]
+            },
+            "nesting_mode": 2,
+            "max_items": 1,
+            "required": false,
+            "optional": true,
+            "computed": false,
+            "force_new": false
+          },
+          {
+            "type_name": "service_mesh",
+            "block": {
+              "attributes": [
+                {
+                  "name": "external_ingress_gateway_enabled",
+                  "type": "bool",
+                  "optional": true,
+                  "default": false,
+                  "force_new": false
+                },
+                {
+                  "name": "internal_ingress_gateway_enabled",
+                  "type": "bool",
+                  "optional": true,
+                  "default": false,
+                  "force_new": false
+                },
+                {
+                  "name": "proxy_redirect_mechanism",
+                  "type": "string",
+                  "optional": true,
+                  "default": "InitContainers",
+                  "force_new": false
+                },
+                {
+                  "name": "revisions",
+                  "type": [
+                    "list",
+                    "string"
+                  ],
+                  "required": true,
+                  "force_new": false
+                }
+              ],
+              "block_types": [
+                {
+                  "type_name": "certificate_authority",
+                  "block": {
+                    "attributes": [
+                      {
+                        "name": "certificate_chain_object_name",
+                        "type": "string",
+                        "required": true,
+                        "force_new": false
+                      },
+                      {
+                        "name": "certificate_object_name",
+                        "type": "string",
+                        "required": true,
+                        "force_new": false
+                      },
+                      {
+                        "name": "key_object_name",
+                        "type": "string",
+                        "required": true,
+                        "force_new": false
+                      },
+                      {
+                        "name": "key_vault_id",
+                        "type": "string",
+                        "required": true,
+                        "force_new": false
+                      },
+                      {
+                        "name": "root_certificate_object_name",
+                        "type": "string",
+                        "required": true,
+                        "force_new": false
+                      }
+                    ]
+                  },
+                  "nesting_mode": 2,
+                  "max_items": 1,
+                  "required": false,
+                  "optional": true,
+                  "computed": false,
+                  "force_new": false
+                }
+              ]
+            },
+            "nesting_mode": 2,
+            "max_items": 1,
+            "required": false,
+            "optional": true,
+            "computed": false,
+            "force_new": false
+          },
+          {
+            "type_name": "web_app_routing_ingress",
+            "block": {
+              "attributes": [
+                {
+                  "name": "default_nginx_controller",
+                  "type": "string",
+                  "optional": true,
+                  "force_new": false,
+                  "at_least_one_of": [
+                    "web_app_routing_ingress.0.default_nginx_controller",
+                    "web_app_routing_ingress.0.istio_enabled"
+                  ]
+                },
+                {
+                  "name": "dns_zone_ids",
+                  "type": [
+                    "list",
+                    "string"
+                  ],
+                  "optional": true,
+                  "force_new": false
+                },
+                {
+                  "name": "istio_enabled",
+                  "type": "bool",
+                  "optional": true,
+                  "default": false,
+                  "force_new": false,
+                  "at_least_one_of": [
+                    "web_app_routing_ingress.0.default_nginx_controller",
+                    "web_app_routing_ingress.0.istio_enabled"
+                  ]
+                },
+                {
+                  "name": "web_app_routing_identity",
+                  "type": [
+                    "list",
+                    [
+                      "object",
+                      {
+                        "client_id": "string",
+                        "object_id": "string",
+                        "user_assigned_identity_id": "string"
+                      }
+                    ]
+                  ],
+                  "computed": true,
+                  "force_new": false
+                }
+              ]
+            },
+            "nesting_mode": 2,
+            "max_items": 1,
+            "required": false,
+            "optional": true,
+            "computed": true,
+            "force_new": false
+          }
+        ]
+      }
+    },
     "azurerm_kubernetes_cluster": {
       "block": {
         "attributes": [
@@ -76063,7 +71514,7 @@ func init() {
             "name": "oidc_issuer_enabled",
             "type": "bool",
             "optional": true,
-            "computed": true,
+            "default": true,
             "force_new": false
           },
           {
@@ -76719,21 +72170,7 @@ func init() {
                         "name": "container_log_max_files",
                         "type": "number",
                         "optional": true,
-                        "computed": true,
-                        "force_new": false,
-                        "conflicts_with": [
-                          "default_node_pool.0.kubelet_config.0.container_log_max_line"
-                        ]
-                      },
-                      {
-                        "name": "container_log_max_line",
-                        "type": "number",
-                        "optional": true,
-                        "computed": true,
-                        "force_new": false,
-                        "conflicts_with": [
-                          "default_node_pool.0.kubelet_config.0.container_log_max_files"
-                        ]
+                        "force_new": false
                       },
                       {
                         "name": "container_log_max_size_mb",
@@ -76807,27 +72244,13 @@ func init() {
                         "name": "transparent_huge_page",
                         "type": "string",
                         "optional": true,
-                        "computed": true,
-                        "force_new": false,
-                        "conflicts_with": [
-                          "default_node_pool.0.linux_os_config.0.transparent_huge_page_enabled"
-                        ]
+                        "force_new": false
                       },
                       {
                         "name": "transparent_huge_page_defrag",
                         "type": "string",
                         "optional": true,
                         "force_new": false
-                      },
-                      {
-                        "name": "transparent_huge_page_enabled",
-                        "type": "string",
-                        "optional": true,
-                        "computed": true,
-                        "force_new": false,
-                        "conflicts_with": [
-                          "default_node_pool.0.linux_os_config.0.transparent_huge_page"
-                        ]
                       }
                     ],
                     "block_types": [
@@ -78079,10 +73502,11 @@ func init() {
               ]
             },
             "nesting_mode": 2,
+            "min_items": 1,
             "max_items": 1,
-            "required": false,
-            "optional": true,
-            "computed": true,
+            "required": true,
+            "optional": false,
+            "computed": false,
             "force_new": false
           },
           {
@@ -78115,6 +73539,13 @@ func init() {
                     ]
                   ],
                   "computed": true,
+                  "force_new": false
+                },
+                {
+                  "name": "retina_flow_logs_enabled",
+                  "type": "bool",
+                  "optional": true,
+                  "default": false,
                   "force_new": false
                 }
               ]
@@ -78909,21 +74340,7 @@ func init() {
                   "name": "container_log_max_files",
                   "type": "number",
                   "optional": true,
-                  "computed": true,
-                  "force_new": false,
-                  "conflicts_with": [
-                    "kubelet_config.0.container_log_max_line"
-                  ]
-                },
-                {
-                  "name": "container_log_max_line",
-                  "type": "number",
-                  "optional": true,
-                  "computed": true,
-                  "force_new": false,
-                  "conflicts_with": [
-                    "kubelet_config.0.container_log_max_files"
-                  ]
+                  "force_new": false
                 },
                 {
                   "name": "container_log_max_size_mb",
@@ -78997,27 +74414,13 @@ func init() {
                   "name": "transparent_huge_page",
                   "type": "string",
                   "optional": true,
-                  "computed": true,
-                  "force_new": false,
-                  "conflicts_with": [
-                    "linux_os_config.0.transparent_huge_page_enabled"
-                  ]
+                  "force_new": false
                 },
                 {
                   "name": "transparent_huge_page_defrag",
                   "type": "string",
                   "optional": true,
                   "force_new": false
-                },
-                {
-                  "name": "transparent_huge_page_enabled",
-                  "type": "string",
-                  "optional": true,
-                  "computed": true,
-                  "force_new": false,
-                  "conflicts_with": [
-                    "linux_os_config.0.transparent_huge_page"
-                  ]
                 }
               ],
               "block_types": [
@@ -80255,30 +75658,14 @@ func init() {
           {
             "name": "cluster_id",
             "type": "string",
-            "optional": true,
-            "computed": true,
-            "force_new": false,
-            "exactly_one_of": [
-              "cluster_id",
-              "cluster_resource_id"
-            ]
+            "required": true,
+            "force_new": true
           },
           {
             "name": "cluster_name",
             "type": "string",
             "required": true,
             "force_new": true
-          },
-          {
-            "name": "cluster_resource_id",
-            "type": "string",
-            "optional": true,
-            "computed": true,
-            "force_new": false,
-            "exactly_one_of": [
-              "cluster_id",
-              "cluster_resource_id"
-            ]
           },
           {
             "name": "database_name",
@@ -80616,38 +76003,8 @@ func init() {
             "nesting_mode": 2,
             "required": false,
             "optional": true,
-            "computed": true,
-            "force_new": false,
-            "conflicts_with": [
-              "language_extensions"
-            ]
-          },
-          {
-            "type_name": "language_extensions",
-            "block": {
-              "attributes": [
-                {
-                  "name": "image",
-                  "type": "string",
-                  "required": true,
-                  "force_new": false
-                },
-                {
-                  "name": "name",
-                  "type": "string",
-                  "required": true,
-                  "force_new": false
-                }
-              ]
-            },
-            "nesting_mode": 2,
-            "required": false,
-            "optional": true,
-            "computed": true,
-            "force_new": false,
-            "conflicts_with": [
-              "language_extension"
-            ]
+            "computed": false,
+            "force_new": false
           },
           {
             "type_name": "optimized_auto_scale",
@@ -80698,37 +76055,6 @@ func init() {
             "max_items": 1,
             "required": true,
             "optional": false,
-            "computed": false,
-            "force_new": false
-          },
-          {
-            "type_name": "virtual_network_configuration",
-            "block": {
-              "attributes": [
-                {
-                  "name": "data_management_public_ip_id",
-                  "type": "string",
-                  "required": true,
-                  "force_new": true
-                },
-                {
-                  "name": "engine_public_ip_id",
-                  "type": "string",
-                  "required": true,
-                  "force_new": true
-                },
-                {
-                  "name": "subnet_id",
-                  "type": "string",
-                  "required": true,
-                  "force_new": true
-                }
-              ]
-            },
-            "nesting_mode": 2,
-            "max_items": 1,
-            "required": false,
-            "optional": true,
             "computed": false,
             "force_new": false
           }
@@ -81103,21 +76429,7 @@ func init() {
             "name": "eventgrid_event_subscription_id",
             "type": "string",
             "optional": true,
-            "computed": true,
-            "force_new": false,
-            "conflicts_with": [
-              "eventgrid_resource_id"
-            ]
-          },
-          {
-            "name": "eventgrid_resource_id",
-            "type": "string",
-            "optional": true,
-            "computed": true,
-            "force_new": false,
-            "conflicts_with": [
-              "eventgrid_event_subscription_id"
-            ]
+            "force_new": false
           },
           {
             "name": "eventhub_consumer_group_name",
@@ -81141,21 +76453,7 @@ func init() {
             "name": "managed_identity_id",
             "type": "string",
             "optional": true,
-            "computed": true,
-            "force_new": false,
-            "conflicts_with": [
-              "managed_identity_resource_id"
-            ]
-          },
-          {
-            "name": "managed_identity_resource_id",
-            "type": "string",
-            "optional": true,
-            "computed": true,
-            "force_new": false,
-            "conflicts_with": [
-              "managed_identity_id"
-            ]
+            "force_new": false
           },
           {
             "name": "mapping_rule_name",
@@ -81512,13 +76810,6 @@ func init() {
             "force_new": false
           },
           {
-            "name": "public_ip_address_id",
-            "type": "string",
-            "optional": true,
-            "computed": true,
-            "force_new": false
-          },
-          {
             "name": "resource_group_name",
             "type": "string",
             "required": true,
@@ -81537,13 +76828,6 @@ func init() {
             "optional": true,
             "default": "Regional",
             "force_new": true
-          },
-          {
-            "name": "subnet_id",
-            "type": "string",
-            "optional": true,
-            "computed": true,
-            "force_new": false
           },
           {
             "name": "tags",
@@ -81939,26 +77223,6 @@ func init() {
             "force_new": false
           },
           {
-            "name": "enable_floating_ip",
-            "type": "bool",
-            "optional": true,
-            "computed": true,
-            "force_new": false,
-            "conflicts_with": [
-              "floating_ip_enabled"
-            ]
-          },
-          {
-            "name": "enable_tcp_reset",
-            "type": "bool",
-            "optional": true,
-            "computed": true,
-            "force_new": false,
-            "conflicts_with": [
-              "tcp_reset_enabled"
-            ]
-          },
-          {
             "name": "floating_ip_enabled",
             "type": "bool",
             "optional": true,
@@ -82049,7 +77313,6 @@ func init() {
             "name": "tcp_reset_enabled",
             "type": "bool",
             "optional": true,
-            "computed": true,
             "force_new": false
           }
         ]
@@ -82070,16 +77333,6 @@ func init() {
             "type": "string",
             "required": true,
             "force_new": false
-          },
-          {
-            "name": "enable_tcp_reset",
-            "type": "bool",
-            "optional": true,
-            "computed": true,
-            "force_new": false,
-            "conflicts_with": [
-              "tcp_reset_enabled"
-            ]
           },
           {
             "name": "idle_timeout_in_minutes",
@@ -82110,11 +77363,8 @@ func init() {
             "name": "tcp_reset_enabled",
             "type": "bool",
             "optional": true,
-            "computed": true,
-            "force_new": false,
-            "conflicts_with": [
-              "enable_tcp_reset"
-            ]
+            "default": false,
+            "force_new": false
           }
         ],
         "block_types": [
@@ -82175,6 +77425,13 @@ func init() {
             "type": "string",
             "required": true,
             "force_new": true
+          },
+          {
+            "name": "no_healthy_backends_behavior",
+            "type": "string",
+            "optional": true,
+            "default": "AllProbedDown",
+            "force_new": false
           },
           {
             "name": "number_of_probes",
@@ -82238,30 +77495,10 @@ func init() {
             "force_new": false
           },
           {
-            "name": "enable_floating_ip",
-            "type": "bool",
-            "optional": true,
-            "computed": true,
-            "force_new": false,
-            "conflicts_with": [
-              "floating_ip_enabled"
-            ]
-          },
-          {
-            "name": "enable_tcp_reset",
-            "type": "bool",
-            "optional": true,
-            "computed": true,
-            "force_new": false,
-            "conflicts_with": [
-              "tcp_reset_enabled"
-            ]
-          },
-          {
             "name": "floating_ip_enabled",
             "type": "bool",
             "optional": true,
-            "computed": true,
+            "default": false,
             "force_new": false
           },
           {
@@ -82324,7 +77561,7 @@ func init() {
             "name": "tcp_reset_enabled",
             "type": "bool",
             "optional": true,
-            "computed": true,
+            "default": false,
             "force_new": false
           }
         ]
@@ -82626,6 +77863,13 @@ func init() {
             "type": "bool",
             "optional": true,
             "default": true,
+            "force_new": false
+          },
+          {
+            "name": "end_to_end_tls_encryption_enabled",
+            "type": "bool",
+            "optional": true,
+            "default": false,
             "force_new": false
           },
           {
@@ -84887,6 +80131,13 @@ func init() {
             "type": "bool",
             "optional": true,
             "default": true,
+            "force_new": false
+          },
+          {
+            "name": "end_to_end_tls_encryption_enabled",
+            "type": "bool",
+            "optional": true,
+            "default": false,
             "force_new": false
           },
           {
@@ -87367,7 +82618,6 @@ func init() {
           {
             "name": "vm_agent_platform_updates_enabled",
             "type": "bool",
-            "optional": true,
             "computed": true,
             "force_new": false
           },
@@ -88173,13 +83423,13 @@ func init() {
             "block": {
               "attributes": [
                 {
-                  "name": "disable_automatic_rollback",
+                  "name": "automatic_os_upgrade_enabled",
                   "type": "bool",
                   "required": true,
                   "force_new": false
                 },
                 {
-                  "name": "enable_automatic_os_upgrade",
+                  "name": "automatic_rollback_enabled",
                   "type": "bool",
                   "required": true,
                   "force_new": false
@@ -88236,6 +83486,20 @@ func init() {
                   "force_new": true
                 },
                 {
+                  "name": "disk_iops_read_write",
+                  "type": "number",
+                  "optional": true,
+                  "computed": true,
+                  "force_new": false
+                },
+                {
+                  "name": "disk_mbps_read_write",
+                  "type": "number",
+                  "optional": true,
+                  "computed": true,
+                  "force_new": false
+                },
+                {
                   "name": "disk_size_gb",
                   "type": "number",
                   "required": true,
@@ -88257,20 +83521,6 @@ func init() {
                   "name": "storage_account_type",
                   "type": "string",
                   "required": true,
-                  "force_new": false
-                },
-                {
-                  "name": "ultra_ssd_disk_iops_read_write",
-                  "type": "number",
-                  "optional": true,
-                  "computed": true,
-                  "force_new": false
-                },
-                {
-                  "name": "ultra_ssd_disk_mbps_read_write",
-                  "type": "number",
-                  "optional": true,
-                  "computed": true,
                   "force_new": false
                 },
                 {
@@ -88476,6 +83726,13 @@ func init() {
             "block": {
               "attributes": [
                 {
+                  "name": "accelerated_networking_enabled",
+                  "type": "bool",
+                  "optional": true,
+                  "default": false,
+                  "force_new": false
+                },
+                {
                   "name": "auxiliary_mode",
                   "type": "string",
                   "optional": true,
@@ -88497,14 +83754,7 @@ func init() {
                   "force_new": false
                 },
                 {
-                  "name": "enable_accelerated_networking",
-                  "type": "bool",
-                  "optional": true,
-                  "default": false,
-                  "force_new": false
-                },
-                {
-                  "name": "enable_ip_forwarding",
+                  "name": "ip_forwarding_enabled",
                   "type": "bool",
                   "optional": true,
                   "default": false,
@@ -89085,6 +84335,13 @@ func init() {
             "type": "bool",
             "optional": true,
             "default": true,
+            "force_new": false
+          },
+          {
+            "name": "end_to_end_tls_encryption_enabled",
+            "type": "bool",
+            "optional": true,
+            "default": false,
             "force_new": false
           },
           {
@@ -90859,8 +86116,7 @@ func init() {
                           "site_config.0.application_stack.0.node_version",
                           "site_config.0.application_stack.0.php_version",
                           "site_config.0.application_stack.0.python_version",
-                          "site_config.0.application_stack.0.go_version",
-                          "site_config.0.application_stack.0.ruby_version"
+                          "site_config.0.application_stack.0.go_version"
                         ]
                       },
                       {
@@ -90897,8 +86153,7 @@ func init() {
                           "site_config.0.application_stack.0.node_version",
                           "site_config.0.application_stack.0.php_version",
                           "site_config.0.application_stack.0.python_version",
-                          "site_config.0.application_stack.0.go_version",
-                          "site_config.0.application_stack.0.ruby_version"
+                          "site_config.0.application_stack.0.go_version"
                         ]
                       },
                       {
@@ -90913,8 +86168,7 @@ func init() {
                           "site_config.0.application_stack.0.node_version",
                           "site_config.0.application_stack.0.php_version",
                           "site_config.0.application_stack.0.python_version",
-                          "site_config.0.application_stack.0.go_version",
-                          "site_config.0.application_stack.0.ruby_version"
+                          "site_config.0.application_stack.0.go_version"
                         ]
                       },
                       {
@@ -90949,8 +86203,7 @@ func init() {
                           "site_config.0.application_stack.0.node_version",
                           "site_config.0.application_stack.0.php_version",
                           "site_config.0.application_stack.0.python_version",
-                          "site_config.0.application_stack.0.go_version",
-                          "site_config.0.application_stack.0.ruby_version"
+                          "site_config.0.application_stack.0.go_version"
                         ],
                         "required_with": [
                           "site_config.0.application_stack.0.java_server_version",
@@ -90969,8 +86222,7 @@ func init() {
                           "site_config.0.application_stack.0.node_version",
                           "site_config.0.application_stack.0.php_version",
                           "site_config.0.application_stack.0.python_version",
-                          "site_config.0.application_stack.0.go_version",
-                          "site_config.0.application_stack.0.ruby_version"
+                          "site_config.0.application_stack.0.go_version"
                         ]
                       },
                       {
@@ -90985,8 +86237,7 @@ func init() {
                           "site_config.0.application_stack.0.node_version",
                           "site_config.0.application_stack.0.php_version",
                           "site_config.0.application_stack.0.python_version",
-                          "site_config.0.application_stack.0.go_version",
-                          "site_config.0.application_stack.0.ruby_version"
+                          "site_config.0.application_stack.0.go_version"
                         ]
                       },
                       {
@@ -91001,24 +86252,7 @@ func init() {
                           "site_config.0.application_stack.0.node_version",
                           "site_config.0.application_stack.0.php_version",
                           "site_config.0.application_stack.0.python_version",
-                          "site_config.0.application_stack.0.go_version",
-                          "site_config.0.application_stack.0.ruby_version"
-                        ]
-                      },
-                      {
-                        "name": "ruby_version",
-                        "type": "string",
-                        "optional": true,
-                        "force_new": false,
-                        "exactly_one_of": [
-                          "site_config.0.application_stack.0.docker_image_name",
-                          "site_config.0.application_stack.0.dotnet_version",
-                          "site_config.0.application_stack.0.java_version",
-                          "site_config.0.application_stack.0.node_version",
-                          "site_config.0.application_stack.0.php_version",
-                          "site_config.0.application_stack.0.python_version",
-                          "site_config.0.application_stack.0.go_version",
-                          "site_config.0.application_stack.0.ruby_version"
+                          "site_config.0.application_stack.0.go_version"
                         ]
                       }
                     ]
@@ -91596,6 +86830,13 @@ func init() {
             "type": "bool",
             "optional": true,
             "default": true,
+            "force_new": false
+          },
+          {
+            "name": "end_to_end_tls_encryption_enabled",
+            "type": "bool",
+            "optional": true,
+            "default": false,
             "force_new": false
           },
           {
@@ -93364,9 +88605,7 @@ func init() {
                           "site_config.0.application_stack.0.node_version",
                           "site_config.0.application_stack.0.php_version",
                           "site_config.0.application_stack.0.python_version",
-                          "site_config.0.application_stack.0.go_version",
-                          "site_config.0.application_stack.0.ruby_version",
-                          "site_config.0.application_stack.0.ruby_version"
+                          "site_config.0.application_stack.0.go_version"
                         ]
                       },
                       {
@@ -93403,9 +88642,7 @@ func init() {
                           "site_config.0.application_stack.0.node_version",
                           "site_config.0.application_stack.0.php_version",
                           "site_config.0.application_stack.0.python_version",
-                          "site_config.0.application_stack.0.go_version",
-                          "site_config.0.application_stack.0.ruby_version",
-                          "site_config.0.application_stack.0.ruby_version"
+                          "site_config.0.application_stack.0.go_version"
                         ]
                       },
                       {
@@ -93420,9 +88657,7 @@ func init() {
                           "site_config.0.application_stack.0.node_version",
                           "site_config.0.application_stack.0.php_version",
                           "site_config.0.application_stack.0.python_version",
-                          "site_config.0.application_stack.0.go_version",
-                          "site_config.0.application_stack.0.ruby_version",
-                          "site_config.0.application_stack.0.ruby_version"
+                          "site_config.0.application_stack.0.go_version"
                         ]
                       },
                       {
@@ -93457,9 +88692,7 @@ func init() {
                           "site_config.0.application_stack.0.node_version",
                           "site_config.0.application_stack.0.php_version",
                           "site_config.0.application_stack.0.python_version",
-                          "site_config.0.application_stack.0.go_version",
-                          "site_config.0.application_stack.0.ruby_version",
-                          "site_config.0.application_stack.0.ruby_version"
+                          "site_config.0.application_stack.0.go_version"
                         ],
                         "required_with": [
                           "site_config.0.application_stack.0.java_server_version",
@@ -93478,9 +88711,7 @@ func init() {
                           "site_config.0.application_stack.0.node_version",
                           "site_config.0.application_stack.0.php_version",
                           "site_config.0.application_stack.0.python_version",
-                          "site_config.0.application_stack.0.go_version",
-                          "site_config.0.application_stack.0.ruby_version",
-                          "site_config.0.application_stack.0.ruby_version"
+                          "site_config.0.application_stack.0.go_version"
                         ]
                       },
                       {
@@ -93495,9 +88726,7 @@ func init() {
                           "site_config.0.application_stack.0.node_version",
                           "site_config.0.application_stack.0.php_version",
                           "site_config.0.application_stack.0.python_version",
-                          "site_config.0.application_stack.0.go_version",
-                          "site_config.0.application_stack.0.ruby_version",
-                          "site_config.0.application_stack.0.ruby_version"
+                          "site_config.0.application_stack.0.go_version"
                         ]
                       },
                       {
@@ -93512,26 +88741,7 @@ func init() {
                           "site_config.0.application_stack.0.node_version",
                           "site_config.0.application_stack.0.php_version",
                           "site_config.0.application_stack.0.python_version",
-                          "site_config.0.application_stack.0.go_version",
-                          "site_config.0.application_stack.0.ruby_version",
-                          "site_config.0.application_stack.0.ruby_version"
-                        ]
-                      },
-                      {
-                        "name": "ruby_version",
-                        "type": "string",
-                        "optional": true,
-                        "force_new": false,
-                        "exactly_one_of": [
-                          "site_config.0.application_stack.0.docker_image_name",
-                          "site_config.0.application_stack.0.dotnet_version",
-                          "site_config.0.application_stack.0.java_version",
-                          "site_config.0.application_stack.0.node_version",
-                          "site_config.0.application_stack.0.php_version",
-                          "site_config.0.application_stack.0.python_version",
-                          "site_config.0.application_stack.0.go_version",
-                          "site_config.0.application_stack.0.ruby_version",
-                          "site_config.0.application_stack.0.ruby_version"
+                          "site_config.0.application_stack.0.go_version"
                         ]
                       }
                     ]
@@ -94138,7 +89348,7 @@ func init() {
           {
             "name": "address_space",
             "type": [
-              "list",
+              "set",
               "string"
             ],
             "optional": true,
@@ -94545,24 +89755,8 @@ func init() {
           {
             "name": "workspace_id",
             "type": "string",
-            "optional": true,
-            "computed": true,
-            "force_new": true,
-            "exactly_one_of": [
-              "workspace_id",
-              "workspace_resource_id"
-            ]
-          },
-          {
-            "name": "workspace_resource_id",
-            "type": "string",
-            "optional": true,
-            "computed": true,
-            "force_new": true,
-            "exactly_one_of": [
-              "workspace_id",
-              "workspace_resource_id"
-            ]
+            "required": true,
+            "force_new": true
           }
         ]
       }
@@ -94852,7 +90046,7 @@ func init() {
             "name": "storage_account_id",
             "type": "string",
             "required": true,
-            "force_new": false
+            "force_new": true
           },
           {
             "name": "storage_account_key",
@@ -94915,38 +90109,25 @@ func init() {
             "force_new": false
           },
           {
-            "name": "internet_ingestion_enabled",
-            "type": "bool",
+            "name": "internet_ingestion_access_type",
+            "type": "string",
             "optional": true,
-            "default": true,
+            "default": "Enabled",
             "force_new": false
           },
           {
-            "name": "internet_query_enabled",
-            "type": "bool",
+            "name": "internet_query_access_type",
+            "type": "string",
             "optional": true,
-            "default": true,
+            "default": "Enabled",
             "force_new": false
-          },
-          {
-            "name": "local_authentication_disabled",
-            "type": "bool",
-            "optional": true,
-            "computed": true,
-            "force_new": false,
-            "conflicts_with": [
-              "local_authentication_enabled"
-            ]
           },
           {
             "name": "local_authentication_enabled",
             "type": "bool",
             "optional": true,
-            "computed": true,
-            "force_new": false,
-            "conflicts_with": [
-              "local_authentication_disabled"
-            ]
+            "default": true,
+            "force_new": false
           },
           {
             "name": "location",
@@ -95205,6 +90386,138 @@ func init() {
             "min_items": 1,
             "required": true,
             "optional": false,
+            "computed": false,
+            "force_new": false
+          }
+        ]
+      }
+    },
+    "azurerm_log_analytics_workspace_table_microsoft": {
+      "block": {
+        "attributes": [
+          {
+            "name": "description",
+            "type": "string",
+            "optional": true,
+            "force_new": false
+          },
+          {
+            "name": "display_name",
+            "type": "string",
+            "optional": true,
+            "force_new": false
+          },
+          {
+            "name": "labels",
+            "type": [
+              "set",
+              "string"
+            ],
+            "optional": true,
+            "force_new": false
+          },
+          {
+            "name": "name",
+            "type": "string",
+            "required": true,
+            "force_new": true
+          },
+          {
+            "name": "retention_in_days",
+            "type": "number",
+            "optional": true,
+            "force_new": false
+          },
+          {
+            "name": "solutions",
+            "type": [
+              "set",
+              "string"
+            ],
+            "computed": true,
+            "force_new": false
+          },
+          {
+            "name": "standard_column",
+            "type": [
+              "list",
+              [
+                "object",
+                {
+                  "description": "string",
+                  "display_by_default": "bool",
+                  "display_name": "string",
+                  "hidden": "bool",
+                  "name": "string",
+                  "type": "string",
+                  "type_hint": "string"
+                }
+              ]
+            ],
+            "computed": true,
+            "force_new": false
+          },
+          {
+            "name": "total_retention_in_days",
+            "type": "number",
+            "optional": true,
+            "force_new": false
+          },
+          {
+            "name": "workspace_id",
+            "type": "string",
+            "required": true,
+            "force_new": true
+          }
+        ],
+        "block_types": [
+          {
+            "type_name": "column",
+            "block": {
+              "attributes": [
+                {
+                  "name": "description",
+                  "type": "string",
+                  "optional": true,
+                  "force_new": false
+                },
+                {
+                  "name": "display_by_default",
+                  "type": "bool",
+                  "optional": true,
+                  "default": true,
+                  "force_new": false
+                },
+                {
+                  "name": "display_name",
+                  "type": "string",
+                  "optional": true,
+                  "force_new": false
+                },
+                {
+                  "name": "hidden",
+                  "type": "bool",
+                  "optional": true,
+                  "default": false,
+                  "force_new": false
+                },
+                {
+                  "name": "name",
+                  "type": "string",
+                  "required": true,
+                  "force_new": false
+                },
+                {
+                  "name": "type",
+                  "type": "string",
+                  "required": true,
+                  "force_new": false
+                }
+              ]
+            },
+            "nesting_mode": 2,
+            "required": false,
+            "optional": true,
             "computed": false,
             "force_new": false
           }
@@ -96037,6 +91350,7 @@ func init() {
             "name": "client_certificate_mode",
             "type": "string",
             "optional": true,
+            "default": "Required",
             "force_new": false
           },
           {
@@ -96112,7 +91426,7 @@ func init() {
             "name": "public_network_access",
             "type": "string",
             "optional": true,
-            "computed": true,
+            "default": "Enabled",
             "force_new": false
           },
           {
@@ -96146,15 +91460,28 @@ func init() {
           {
             "name": "storage_account_access_key",
             "type": "string",
-            "required": true,
+            "optional": true,
             "sensitive": true,
-            "force_new": false
+            "force_new": false,
+            "conflicts_with": [
+              "storage_key_vault_secret_id"
+            ],
+            "required_with": [
+              "storage_account_name"
+            ]
           },
           {
             "name": "storage_account_name",
             "type": "string",
-            "required": true,
-            "force_new": true
+            "optional": true,
+            "force_new": false,
+            "exactly_one_of": [
+              "storage_account_name",
+              "storage_key_vault_secret_id"
+            ],
+            "required_with": [
+              "storage_account_access_key"
+            ]
           },
           {
             "name": "storage_account_share_name",
@@ -96162,6 +91489,16 @@ func init() {
             "optional": true,
             "computed": true,
             "force_new": false
+          },
+          {
+            "name": "storage_key_vault_secret_id",
+            "type": "string",
+            "optional": true,
+            "force_new": false,
+            "exactly_one_of": [
+              "storage_account_name",
+              "storage_key_vault_secret_id"
+            ]
           },
           {
             "name": "tags",
@@ -96352,13 +91689,6 @@ func init() {
                 {
                   "name": "pre_warmed_instance_count",
                   "type": "number",
-                  "optional": true,
-                  "computed": true,
-                  "force_new": false
-                },
-                {
-                  "name": "public_network_access_enabled",
-                  "type": "bool",
                   "optional": true,
                   "computed": true,
                   "force_new": false
@@ -98850,6 +94180,46 @@ func init() {
           }
         ],
         "block_types": [
+          {
+            "type_name": "identity",
+            "block": {
+              "attributes": [
+                {
+                  "name": "identity_ids",
+                  "type": [
+                    "set",
+                    "string"
+                  ],
+                  "optional": true,
+                  "force_new": false
+                },
+                {
+                  "name": "principal_id",
+                  "type": "string",
+                  "computed": true,
+                  "force_new": false
+                },
+                {
+                  "name": "tenant_id",
+                  "type": "string",
+                  "computed": true,
+                  "force_new": false
+                },
+                {
+                  "name": "type",
+                  "type": "string",
+                  "required": true,
+                  "force_new": false
+                }
+              ]
+            },
+            "nesting_mode": 2,
+            "max_items": 1,
+            "required": false,
+            "optional": true,
+            "computed": false,
+            "force_new": false
+          },
           {
             "type_name": "plan",
             "block": {
@@ -101764,45 +97134,6 @@ func init() {
         ]
       }
     },
-    "azurerm_maps_creator": {
-      "block": {
-        "attributes": [
-          {
-            "name": "location",
-            "type": "string",
-            "required": true,
-            "force_new": true
-          },
-          {
-            "name": "maps_account_id",
-            "type": "string",
-            "required": true,
-            "force_new": true
-          },
-          {
-            "name": "name",
-            "type": "string",
-            "required": true,
-            "force_new": true
-          },
-          {
-            "name": "storage_units",
-            "type": "number",
-            "required": true,
-            "force_new": false
-          },
-          {
-            "name": "tags",
-            "type": [
-              "map",
-              "string"
-            ],
-            "optional": true,
-            "force_new": false
-          }
-        ]
-      }
-    },
     "azurerm_marketplace_agreement": {
       "block": {
         "attributes": [
@@ -101971,6 +97302,13 @@ func init() {
             ],
             "computed": true,
             "sensitive": true,
+            "force_new": false
+          },
+          {
+            "name": "cosmos_db_network_bypass_enabled",
+            "type": "bool",
+            "optional": true,
+            "default": false,
             "force_new": false
           },
           {
@@ -102307,35 +97645,6 @@ func init() {
                   "name": "category",
                   "type": "string",
                   "required": true,
-                  "force_new": false
-                }
-              ],
-              "block_types": [
-                {
-                  "type_name": "retention_policy",
-                  "block": {
-                    "attributes": [
-                      {
-                        "name": "days",
-                        "type": "number",
-                        "optional": true,
-                        "default": 0,
-                        "force_new": false
-                      },
-                      {
-                        "name": "enabled",
-                        "type": "bool",
-                        "optional": true,
-                        "default": false,
-                        "force_new": false
-                      }
-                    ]
-                  },
-                  "nesting_mode": 2,
-                  "max_items": 1,
-                  "required": false,
-                  "optional": true,
-                  "computed": false,
                   "force_new": false
                 }
               ]
@@ -105276,6 +100585,18 @@ func init() {
             "force_new": true
           },
           {
+            "name": "logs_ingestion_endpoint",
+            "type": "string",
+            "computed": true,
+            "force_new": false
+          },
+          {
+            "name": "metrics_ingestion_endpoint",
+            "type": "string",
+            "computed": true,
+            "force_new": false
+          },
+          {
             "name": "name",
             "type": "string",
             "required": true,
@@ -106326,33 +101647,6 @@ func init() {
                   "optional": true,
                   "force_new": false
                 }
-              ],
-              "block_types": [
-                {
-                  "type_name": "retention_policy",
-                  "block": {
-                    "attributes": [
-                      {
-                        "name": "days",
-                        "type": "number",
-                        "optional": true,
-                        "force_new": false
-                      },
-                      {
-                        "name": "enabled",
-                        "type": "bool",
-                        "required": true,
-                        "force_new": false
-                      }
-                    ]
-                  },
-                  "nesting_mode": 2,
-                  "max_items": 1,
-                  "required": false,
-                  "optional": true,
-                  "computed": false,
-                  "force_new": false
-                }
               ]
             },
             "nesting_mode": 3,
@@ -106362,8 +101656,7 @@ func init() {
             "force_new": false,
             "at_least_one_of": [
               "enabled_log",
-              "enabled_metric",
-              "metric"
+              "enabled_metric"
             ]
           },
           {
@@ -106381,75 +101674,11 @@ func init() {
             "nesting_mode": 3,
             "required": false,
             "optional": true,
-            "computed": true,
+            "computed": false,
             "force_new": false,
-            "conflicts_with": [
-              "metric"
-            ],
             "at_least_one_of": [
               "enabled_log",
-              "enabled_metric",
-              "metric"
-            ]
-          },
-          {
-            "type_name": "metric",
-            "block": {
-              "attributes": [
-                {
-                  "name": "category",
-                  "type": "string",
-                  "required": true,
-                  "force_new": false
-                },
-                {
-                  "name": "enabled",
-                  "type": "bool",
-                  "optional": true,
-                  "default": true,
-                  "force_new": false
-                }
-              ],
-              "block_types": [
-                {
-                  "type_name": "retention_policy",
-                  "block": {
-                    "attributes": [
-                      {
-                        "name": "days",
-                        "type": "number",
-                        "optional": true,
-                        "force_new": false
-                      },
-                      {
-                        "name": "enabled",
-                        "type": "bool",
-                        "required": true,
-                        "force_new": false
-                      }
-                    ]
-                  },
-                  "nesting_mode": 2,
-                  "max_items": 1,
-                  "required": false,
-                  "optional": true,
-                  "computed": false,
-                  "force_new": false
-                }
-              ]
-            },
-            "nesting_mode": 3,
-            "required": false,
-            "optional": true,
-            "computed": true,
-            "force_new": false,
-            "conflicts_with": [
               "enabled_metric"
-            ],
-            "at_least_one_of": [
-              "enabled_log",
-              "enabled_metric",
-              "metric"
             ]
           }
         ]
@@ -107751,7 +102980,6 @@ func init() {
             "name": "enclave_type",
             "type": "string",
             "optional": true,
-            "computed": true,
             "force_new": false
           },
           {
@@ -108018,17 +103246,10 @@ func init() {
             "block": {
               "attributes": [
                 {
-                  "name": "immutable_backups_enabled",
-                  "type": "bool",
-                  "optional": true,
-                  "default": false,
-                  "force_new": false
-                },
-                {
                   "name": "monthly_retention",
                   "type": "string",
                   "optional": true,
-                  "computed": true,
+                  "default": "PT0S",
                   "force_new": false,
                   "at_least_one_of": [
                     "long_term_retention_policy.0.weekly_retention",
@@ -108054,7 +103275,7 @@ func init() {
                   "name": "weekly_retention",
                   "type": "string",
                   "optional": true,
-                  "computed": true,
+                  "default": "PT0S",
                   "force_new": false,
                   "at_least_one_of": [
                     "long_term_retention_policy.0.weekly_retention",
@@ -108067,7 +103288,7 @@ func init() {
                   "name": "yearly_retention",
                   "type": "string",
                   "optional": true,
-                  "computed": true,
+                  "default": "PT0S",
                   "force_new": false,
                   "at_least_one_of": [
                     "long_term_retention_policy.0.weekly_retention",
@@ -108125,10 +103346,10 @@ func init() {
                   "force_new": false
                 },
                 {
-                  "name": "email_account_admins",
-                  "type": "string",
+                  "name": "email_account_admins_enabled",
+                  "type": "bool",
                   "optional": true,
-                  "default": "Disabled",
+                  "default": false,
                   "force_new": false
                 },
                 {
@@ -108182,6 +103403,12 @@ func init() {
       "block": {
         "attributes": [
           {
+            "name": "blob_storage_endpoint",
+            "type": "string",
+            "optional": true,
+            "force_new": false
+          },
+          {
             "name": "database_id",
             "type": "string",
             "required": true,
@@ -108220,12 +103447,6 @@ func init() {
             "type": "bool",
             "optional": true,
             "default": false,
-            "force_new": false
-          },
-          {
-            "name": "storage_endpoint",
-            "type": "string",
-            "optional": true,
             "force_new": false
           }
         ]
@@ -108293,7 +103514,6 @@ func init() {
             "name": "enclave_type",
             "type": "string",
             "optional": true,
-            "computed": true,
             "force_new": false
           },
           {
@@ -109003,17 +104223,10 @@ func init() {
             "block": {
               "attributes": [
                 {
-                  "name": "immutable_backups_enabled",
-                  "type": "bool",
-                  "optional": true,
-                  "default": false,
-                  "force_new": false
-                },
-                {
                   "name": "monthly_retention",
                   "type": "string",
                   "optional": true,
-                  "computed": true,
+                  "default": "PT0S",
                   "force_new": false,
                   "at_least_one_of": [
                     "long_term_retention_policy.0.weekly_retention",
@@ -109039,7 +104252,7 @@ func init() {
                   "name": "weekly_retention",
                   "type": "string",
                   "optional": true,
-                  "computed": true,
+                  "default": "PT0S",
                   "force_new": false,
                   "at_least_one_of": [
                     "long_term_retention_policy.0.weekly_retention",
@@ -109052,7 +104265,7 @@ func init() {
                   "name": "yearly_retention",
                   "type": "string",
                   "optional": true,
-                  "computed": true,
+                  "default": "PT0S",
                   "force_new": false,
                   "at_least_one_of": [
                     "long_term_retention_policy.0.weekly_retention",
@@ -109213,7 +104426,7 @@ func init() {
             "name": "proxy_override",
             "type": "string",
             "optional": true,
-            "computed": true,
+            "default": "Redirect",
             "force_new": false
           },
           {
@@ -109673,19 +104886,7 @@ func init() {
             "name": "key_vault_key_id",
             "type": "string",
             "optional": true,
-            "force_new": false,
-            "conflicts_with": [
-              "managed_hsm_key_id"
-            ]
-          },
-          {
-            "name": "managed_hsm_key_id",
-            "type": "string",
-            "optional": true,
-            "force_new": false,
-            "conflicts_with": [
-              "key_vault_key_id"
-            ]
+            "force_new": false
           },
           {
             "name": "managed_instance_id",
@@ -110061,6 +105262,12 @@ func init() {
             "force_new": false
           },
           {
+            "name": "blob_storage_endpoint",
+            "type": "string",
+            "optional": true,
+            "force_new": false
+          },
+          {
             "name": "enabled",
             "type": "bool",
             "optional": true,
@@ -110112,12 +105319,6 @@ func init() {
             "type": "string",
             "optional": true,
             "sensitive": true,
-            "force_new": false
-          },
-          {
-            "name": "storage_endpoint",
-            "type": "string",
-            "optional": true,
             "force_new": false
           }
         ]
@@ -110182,7 +105383,7 @@ func init() {
             "force_new": false
           },
           {
-            "name": "email_account_admins",
+            "name": "email_account_admins_enabled",
             "type": "bool",
             "optional": true,
             "default": false,
@@ -110258,19 +105459,7 @@ func init() {
             "name": "key_vault_key_id",
             "type": "string",
             "optional": true,
-            "force_new": false,
-            "conflicts_with": [
-              "managed_hsm_key_id"
-            ]
-          },
-          {
-            "name": "managed_hsm_key_id",
-            "type": "string",
-            "optional": true,
-            "force_new": false,
-            "conflicts_with": [
-              "key_vault_key_id"
-            ]
+            "force_new": false
           },
           {
             "name": "server_id",
@@ -110493,13 +105682,6 @@ func init() {
             "type_name": "auto_backup",
             "block": {
               "attributes": [
-                {
-                  "name": "encryption_enabled",
-                  "type": "bool",
-                  "optional": true,
-                  "computed": true,
-                  "force_new": false
-                },
                 {
                   "name": "encryption_password",
                   "type": "string",
@@ -111352,12 +106534,6 @@ func init() {
             "force_new": false
           },
           {
-            "name": "public_network_access_enabled",
-            "type": "bool",
-            "computed": true,
-            "force_new": false
-          },
-          {
             "name": "replica_capacity",
             "type": "number",
             "computed": true,
@@ -111439,22 +106615,6 @@ func init() {
                   "type": "string",
                   "optional": true,
                   "force_new": false,
-                  "conflicts_with": [
-                    "customer_managed_key.0.managed_hsm_key_id"
-                  ],
-                  "required_with": [
-                    "identity",
-                    "customer_managed_key.0.primary_user_assigned_identity_id"
-                  ]
-                },
-                {
-                  "name": "managed_hsm_key_id",
-                  "type": "string",
-                  "optional": true,
-                  "force_new": false,
-                  "conflicts_with": [
-                    "customer_managed_key.0.key_vault_key_id"
-                  ],
                   "required_with": [
                     "identity",
                     "customer_managed_key.0.primary_user_assigned_identity_id"
@@ -112489,6 +107649,13 @@ func init() {
             "force_new": true
           },
           {
+            "name": "breakthrough_mode_enabled",
+            "type": "bool",
+            "optional": true,
+            "default": false,
+            "force_new": true
+          },
+          {
             "name": "create_from_snapshot_resource_id",
             "type": "string",
             "optional": true,
@@ -112531,10 +107698,16 @@ func init() {
             "force_new": true
           },
           {
-            "name": "mount_ip_addresses",
+            "name": "mount_target",
             "type": [
               "list",
-              "string"
+              [
+                "object",
+                {
+                  "ip_address": "string",
+                  "smb_server_fqdn": "string"
+                }
+              ]
             ],
             "computed": true,
             "force_new": false
@@ -112646,6 +107819,13 @@ func init() {
             "type": "number",
             "optional": true,
             "computed": true,
+            "force_new": false
+          },
+          {
+            "name": "unix_permissions",
+            "type": "string",
+            "optional": true,
+            "default": "0770",
             "force_new": false
           },
           {
@@ -112857,17 +108037,6 @@ func init() {
                     "string"
                   ],
                   "optional": true,
-                  "computed": true,
-                  "force_new": false
-                },
-                {
-                  "name": "protocols_enabled",
-                  "type": [
-                    "list",
-                    "string"
-                  ],
-                  "optional": true,
-                  "computed": true,
                   "force_new": false
                 },
                 {
@@ -115765,141 +110934,6 @@ func init() {
         ]
       }
     },
-    "azurerm_network_packet_capture": {
-      "block": {
-        "attributes": [
-          {
-            "name": "maximum_bytes_per_packet",
-            "type": "number",
-            "optional": true,
-            "default": 0,
-            "force_new": true
-          },
-          {
-            "name": "maximum_bytes_per_session",
-            "type": "number",
-            "optional": true,
-            "default": 1073741824,
-            "force_new": true
-          },
-          {
-            "name": "maximum_capture_duration",
-            "type": "number",
-            "optional": true,
-            "default": 18000,
-            "force_new": true
-          },
-          {
-            "name": "name",
-            "type": "string",
-            "required": true,
-            "force_new": true
-          },
-          {
-            "name": "network_watcher_name",
-            "type": "string",
-            "required": true,
-            "force_new": true
-          },
-          {
-            "name": "resource_group_name",
-            "type": "string",
-            "required": true,
-            "force_new": true
-          },
-          {
-            "name": "target_resource_id",
-            "type": "string",
-            "required": true,
-            "force_new": true
-          }
-        ],
-        "block_types": [
-          {
-            "type_name": "filter",
-            "block": {
-              "attributes": [
-                {
-                  "name": "local_ip_address",
-                  "type": "string",
-                  "optional": true,
-                  "force_new": true
-                },
-                {
-                  "name": "local_port",
-                  "type": "string",
-                  "optional": true,
-                  "force_new": true
-                },
-                {
-                  "name": "protocol",
-                  "type": "string",
-                  "required": true,
-                  "force_new": true
-                },
-                {
-                  "name": "remote_ip_address",
-                  "type": "string",
-                  "optional": true,
-                  "force_new": true
-                },
-                {
-                  "name": "remote_port",
-                  "type": "string",
-                  "optional": true,
-                  "force_new": true
-                }
-              ]
-            },
-            "nesting_mode": 2,
-            "required": false,
-            "optional": true,
-            "computed": false,
-            "force_new": true
-          },
-          {
-            "type_name": "storage_location",
-            "block": {
-              "attributes": [
-                {
-                  "name": "file_path",
-                  "type": "string",
-                  "optional": true,
-                  "force_new": false,
-                  "at_least_one_of": [
-                    "storage_location.0.file_path",
-                    "storage_location.0.storage_account_id"
-                  ]
-                },
-                {
-                  "name": "storage_account_id",
-                  "type": "string",
-                  "optional": true,
-                  "force_new": false,
-                  "at_least_one_of": [
-                    "storage_location.0.file_path",
-                    "storage_location.0.storage_account_id"
-                  ]
-                },
-                {
-                  "name": "storage_path",
-                  "type": "string",
-                  "computed": true,
-                  "force_new": false
-                }
-              ]
-            },
-            "nesting_mode": 2,
-            "min_items": 1,
-            "max_items": 1,
-            "required": true,
-            "optional": false,
-            "computed": false,
-            "force_new": true
-          }
-        ]
-      }
-    },
     "azurerm_network_profile": {
       "block": {
         "attributes": [
@@ -116467,17 +111501,6 @@ func init() {
             "force_new": true
           },
           {
-            "name": "network_security_group_id",
-            "type": "string",
-            "optional": true,
-            "computed": true,
-            "force_new": false,
-            "exactly_one_of": [
-              "network_security_group_id",
-              "target_resource_id"
-            ]
-          },
-          {
             "name": "network_watcher_name",
             "type": "string",
             "required": true,
@@ -116507,13 +111530,8 @@ func init() {
           {
             "name": "target_resource_id",
             "type": "string",
-            "optional": true,
-            "computed": true,
-            "force_new": false,
-            "exactly_one_of": [
-              "network_security_group_id",
-              "target_resource_id"
-            ]
+            "required": true,
+            "force_new": false
           },
           {
             "name": "version",
@@ -117071,12 +112089,6 @@ func init() {
             "force_new": false
           },
           {
-            "name": "diagnose_support_enabled",
-            "type": "bool",
-            "optional": true,
-            "force_new": false
-          },
-          {
             "name": "email",
             "type": "string",
             "optional": true,
@@ -117093,13 +112105,6 @@ func init() {
             "type": "string",
             "required": true,
             "force_new": true
-          },
-          {
-            "name": "managed_resource_group",
-            "type": "string",
-            "optional": true,
-            "computed": true,
-            "force_new": false
           },
           {
             "name": "name",
@@ -117262,30 +112267,6 @@ func init() {
             },
             "nesting_mode": 2,
             "max_items": 1,
-            "required": false,
-            "optional": true,
-            "computed": false,
-            "force_new": false
-          },
-          {
-            "type_name": "logging_storage_account",
-            "block": {
-              "attributes": [
-                {
-                  "name": "container_name",
-                  "type": "string",
-                  "optional": true,
-                  "force_new": false
-                },
-                {
-                  "name": "name",
-                  "type": "string",
-                  "optional": true,
-                  "force_new": false
-                }
-              ]
-            },
-            "nesting_mode": 2,
             "required": false,
             "optional": true,
             "computed": false,
@@ -117792,6 +112773,12 @@ func init() {
             "force_new": true
           },
           {
+            "name": "ocid",
+            "type": "string",
+            "computed": true,
+            "force_new": false
+          },
+          {
             "name": "resource_group_name",
             "type": "string",
             "required": true,
@@ -118251,6 +113238,151 @@ func init() {
         ]
       }
     },
+    "azurerm_oracle_autonomous_database_cross_region_disaster_recovery": {
+      "block": {
+        "attributes": [
+          {
+            "name": "auto_scaling_enabled",
+            "type": "bool",
+            "computed": true,
+            "force_new": false
+          },
+          {
+            "name": "auto_scaling_for_storage_enabled",
+            "type": "bool",
+            "computed": true,
+            "force_new": false
+          },
+          {
+            "name": "backup_retention_period_in_days",
+            "type": "number",
+            "computed": true,
+            "force_new": false
+          },
+          {
+            "name": "character_set",
+            "type": "string",
+            "computed": true,
+            "force_new": false
+          },
+          {
+            "name": "compute_count",
+            "type": "number",
+            "computed": true,
+            "force_new": false
+          },
+          {
+            "name": "compute_model",
+            "type": "string",
+            "computed": true,
+            "force_new": false
+          },
+          {
+            "name": "customer_contacts",
+            "type": [
+              "list",
+              "string"
+            ],
+            "computed": true,
+            "force_new": false
+          },
+          {
+            "name": "data_storage_size_in_tb",
+            "type": "number",
+            "computed": true,
+            "force_new": false
+          },
+          {
+            "name": "database_version",
+            "type": "string",
+            "computed": true,
+            "force_new": false
+          },
+          {
+            "name": "database_workload",
+            "type": "string",
+            "computed": true,
+            "force_new": false
+          },
+          {
+            "name": "display_name",
+            "type": "string",
+            "required": true,
+            "force_new": true
+          },
+          {
+            "name": "license_model",
+            "type": "string",
+            "computed": true,
+            "force_new": false
+          },
+          {
+            "name": "location",
+            "type": "string",
+            "required": true,
+            "force_new": true
+          },
+          {
+            "name": "mtls_connection_required",
+            "type": "bool",
+            "computed": true,
+            "force_new": false
+          },
+          {
+            "name": "name",
+            "type": "string",
+            "required": true,
+            "force_new": true
+          },
+          {
+            "name": "national_character_set",
+            "type": "string",
+            "computed": true,
+            "force_new": false
+          },
+          {
+            "name": "remote_disaster_recovery_type",
+            "type": "string",
+            "computed": true,
+            "force_new": false
+          },
+          {
+            "name": "replicate_automatic_backups_enabled",
+            "type": "bool",
+            "optional": true,
+            "default": false,
+            "force_new": true
+          },
+          {
+            "name": "resource_group_name",
+            "type": "string",
+            "required": true,
+            "force_new": true
+          },
+          {
+            "name": "source_autonomous_database_id",
+            "type": "string",
+            "required": true,
+            "force_new": true
+          },
+          {
+            "name": "subnet_id",
+            "type": "string",
+            "required": true,
+            "force_new": true
+          },
+          {
+            "name": "tags",
+            "type": [
+              "map",
+              "string"
+            ],
+            "optional": true,
+            "force_new": true
+          }
+        ]
+      }
+    },
     "azurerm_oracle_cloud_vm_cluster": {
       "block": {
         "attributes": [
@@ -118603,7 +113735,7 @@ func init() {
               "set",
               "string"
             ],
-            "required": true,
+            "optional": true,
             "force_new": true
           }
         ],
@@ -118815,327 +113947,6 @@ func init() {
             ],
             "optional": true,
             "force_new": false
-          }
-        ]
-      }
-    },
-    "azurerm_orbital_contact": {
-      "block": {
-        "attributes": [
-          {
-            "name": "contact_profile_id",
-            "type": "string",
-            "required": true,
-            "force_new": true
-          },
-          {
-            "name": "ground_station_name",
-            "type": "string",
-            "required": true,
-            "force_new": true
-          },
-          {
-            "name": "name",
-            "type": "string",
-            "required": true,
-            "force_new": true
-          },
-          {
-            "name": "reservation_end_time",
-            "type": "string",
-            "required": true,
-            "force_new": true
-          },
-          {
-            "name": "reservation_start_time",
-            "type": "string",
-            "required": true,
-            "force_new": true
-          },
-          {
-            "name": "spacecraft_id",
-            "type": "string",
-            "required": true,
-            "force_new": true
-          }
-        ]
-      }
-    },
-    "azurerm_orbital_contact_profile": {
-      "block": {
-        "attributes": [
-          {
-            "name": "auto_tracking",
-            "type": "string",
-            "required": true,
-            "force_new": false
-          },
-          {
-            "name": "event_hub_uri",
-            "type": "string",
-            "optional": true,
-            "force_new": false
-          },
-          {
-            "name": "location",
-            "type": "string",
-            "required": true,
-            "force_new": true
-          },
-          {
-            "name": "minimum_elevation_degrees",
-            "type": "number",
-            "optional": true,
-            "force_new": false
-          },
-          {
-            "name": "minimum_variable_contact_duration",
-            "type": "string",
-            "required": true,
-            "force_new": false
-          },
-          {
-            "name": "name",
-            "type": "string",
-            "required": true,
-            "force_new": true
-          },
-          {
-            "name": "network_configuration_subnet_id",
-            "type": "string",
-            "required": true,
-            "force_new": true
-          },
-          {
-            "name": "resource_group_name",
-            "type": "string",
-            "required": true,
-            "force_new": true
-          },
-          {
-            "name": "tags",
-            "type": [
-              "map",
-              "string"
-            ],
-            "optional": true,
-            "force_new": false
-          }
-        ],
-        "block_types": [
-          {
-            "type_name": "links",
-            "block": {
-              "attributes": [
-                {
-                  "name": "direction",
-                  "type": "string",
-                  "required": true,
-                  "force_new": false
-                },
-                {
-                  "name": "name",
-                  "type": "string",
-                  "required": true,
-                  "force_new": false
-                },
-                {
-                  "name": "polarization",
-                  "type": "string",
-                  "required": true,
-                  "force_new": false
-                }
-              ],
-              "block_types": [
-                {
-                  "type_name": "channels",
-                  "block": {
-                    "attributes": [
-                      {
-                        "name": "bandwidth_mhz",
-                        "type": "number",
-                        "required": true,
-                        "force_new": false
-                      },
-                      {
-                        "name": "center_frequency_mhz",
-                        "type": "number",
-                        "required": true,
-                        "force_new": false
-                      },
-                      {
-                        "name": "demodulation_configuration",
-                        "type": "string",
-                        "optional": true,
-                        "force_new": false
-                      },
-                      {
-                        "name": "modulation_configuration",
-                        "type": "string",
-                        "optional": true,
-                        "force_new": false
-                      },
-                      {
-                        "name": "name",
-                        "type": "string",
-                        "required": true,
-                        "force_new": false
-                      }
-                    ],
-                    "block_types": [
-                      {
-                        "type_name": "end_point",
-                        "block": {
-                          "attributes": [
-                            {
-                              "name": "end_point_name",
-                              "type": "string",
-                              "required": true,
-                              "force_new": false
-                            },
-                            {
-                              "name": "ip_address",
-                              "type": "string",
-                              "optional": true,
-                              "force_new": false
-                            },
-                            {
-                              "name": "port",
-                              "type": "string",
-                              "required": true,
-                              "force_new": false
-                            },
-                            {
-                              "name": "protocol",
-                              "type": "string",
-                              "required": true,
-                              "force_new": false
-                            }
-                          ]
-                        },
-                        "nesting_mode": 3,
-                        "min_items": 1,
-                        "required": true,
-                        "optional": false,
-                        "computed": false,
-                        "force_new": false
-                      }
-                    ]
-                  },
-                  "nesting_mode": 2,
-                  "min_items": 1,
-                  "required": true,
-                  "optional": false,
-                  "computed": false,
-                  "force_new": false
-                }
-              ]
-            },
-            "nesting_mode": 2,
-            "min_items": 1,
-            "required": true,
-            "optional": false,
-            "computed": false,
-            "force_new": true
-          }
-        ]
-      }
-    },
-    "azurerm_orbital_spacecraft": {
-      "block": {
-        "attributes": [
-          {
-            "name": "location",
-            "type": "string",
-            "required": true,
-            "force_new": true
-          },
-          {
-            "name": "name",
-            "type": "string",
-            "required": true,
-            "force_new": true
-          },
-          {
-            "name": "norad_id",
-            "type": "string",
-            "required": true,
-            "force_new": false
-          },
-          {
-            "name": "resource_group_name",
-            "type": "string",
-            "required": true,
-            "force_new": true
-          },
-          {
-            "name": "tags",
-            "type": [
-              "map",
-              "string"
-            ],
-            "optional": true,
-            "force_new": false
-          },
-          {
-            "name": "title_line",
-            "type": "string",
-            "required": true,
-            "force_new": false
-          },
-          {
-            "name": "two_line_elements",
-            "type": [
-              "list",
-              "string"
-            ],
-            "required": true,
-            "force_new": true
-          }
-        ],
-        "block_types": [
-          {
-            "type_name": "links",
-            "block": {
-              "attributes": [
-                {
-                  "name": "bandwidth_mhz",
-                  "type": "number",
-                  "required": true,
-                  "force_new": false
-                },
-                {
-                  "name": "center_frequency_mhz",
-                  "type": "number",
-                  "required": true,
-                  "force_new": false
-                },
-                {
-                  "name": "direction",
-                  "type": "string",
-                  "required": true,
-                  "force_new": false
-                },
-                {
-                  "name": "name",
-                  "type": "string",
-                  "required": true,
-                  "force_new": false
-                },
-                {
-                  "name": "polarization",
-                  "type": "string",
-                  "required": true,
-                  "force_new": false
-                }
-              ]
-            },
-            "nesting_mode": 2,
-            "min_items": 1,
-            "required": true,
-            "optional": false,
-            "computed": false,
-            "force_new": true
           }
         ]
       }
@@ -119410,6 +114221,20 @@ func init() {
                   "force_new": true
                 },
                 {
+                  "name": "disk_iops_read_write",
+                  "type": "number",
+                  "optional": true,
+                  "computed": true,
+                  "force_new": false
+                },
+                {
+                  "name": "disk_mbps_read_write",
+                  "type": "number",
+                  "optional": true,
+                  "computed": true,
+                  "force_new": false
+                },
+                {
                   "name": "disk_size_gb",
                   "type": "number",
                   "optional": true,
@@ -119427,20 +114252,6 @@ func init() {
                   "name": "storage_account_type",
                   "type": "string",
                   "required": true,
-                  "force_new": false
-                },
-                {
-                  "name": "ultra_ssd_disk_iops_read_write",
-                  "type": "number",
-                  "optional": true,
-                  "computed": true,
-                  "force_new": false
-                },
-                {
-                  "name": "ultra_ssd_disk_mbps_read_write",
-                  "type": "number",
-                  "optional": true,
-                  "computed": true,
                   "force_new": false
                 },
                 {
@@ -119596,6 +114407,13 @@ func init() {
             "block": {
               "attributes": [
                 {
+                  "name": "accelerated_networking_enabled",
+                  "type": "bool",
+                  "optional": true,
+                  "default": false,
+                  "force_new": false
+                },
+                {
                   "name": "auxiliary_mode",
                   "type": "string",
                   "optional": true,
@@ -119617,14 +114435,7 @@ func init() {
                   "force_new": false
                 },
                 {
-                  "name": "enable_accelerated_networking",
-                  "type": "bool",
-                  "optional": true,
-                  "default": false,
-                  "force_new": false
-                },
-                {
-                  "name": "enable_ip_forwarding",
+                  "name": "ip_forwarding_enabled",
                   "type": "bool",
                   "optional": true,
                   "default": false,
@@ -119647,6 +114458,15 @@ func init() {
                   "type": "bool",
                   "optional": true,
                   "default": false,
+                  "force_new": false
+                },
+                {
+                  "name": "tags",
+                  "type": [
+                    "map",
+                    "string"
+                  ],
+                  "optional": true,
                   "force_new": false
                 }
               ],
@@ -120033,18 +114853,18 @@ func init() {
                         "force_new": true
                       },
                       {
+                        "name": "automatic_updates_enabled",
+                        "type": "bool",
+                        "optional": true,
+                        "default": true,
+                        "force_new": false
+                      },
+                      {
                         "name": "computer_name_prefix",
                         "type": "string",
                         "optional": true,
                         "computed": true,
                         "force_new": true
-                      },
-                      {
-                        "name": "enable_automatic_updates",
-                        "type": "bool",
-                        "optional": true,
-                        "default": true,
-                        "force_new": false
                       },
                       {
                         "name": "hotpatching_enabled",
@@ -120316,19 +115136,6 @@ func init() {
                   "type": "string",
                   "required": true,
                   "force_new": false
-                },
-                {
-                  "name": "vm_sizes",
-                  "type": [
-                    "set",
-                    "string"
-                  ],
-                  "optional": true,
-                  "computed": true,
-                  "force_new": false,
-                  "conflicts_with": [
-                    "sku_profile.0.virtual_machine_size"
-                  ]
                 }
               ],
               "block_types": [
@@ -120351,14 +115158,12 @@ func init() {
                     ]
                   },
                   "nesting_mode": 3,
+                  "min_items": 1,
                   "max_items": 5,
-                  "required": false,
-                  "optional": true,
-                  "computed": true,
-                  "force_new": false,
-                  "conflicts_with": [
-                    "sku_profile.0.vm_sizes"
-                  ]
+                  "required": true,
+                  "optional": false,
+                  "computed": false,
+                  "force_new": false
                 }
               ]
             },
@@ -121002,7 +115807,7 @@ func init() {
             "name": "plan_id",
             "type": "string",
             "optional": true,
-            "default": "panw-cloud-ngfw-payg",
+            "default": "panw-cngfw-payg",
             "force_new": false
           },
           {
@@ -121292,7 +116097,7 @@ func init() {
             "name": "plan_id",
             "type": "string",
             "optional": true,
-            "default": "panw-cloud-ngfw-payg",
+            "default": "panw-cngfw-payg",
             "force_new": false
           },
           {
@@ -121836,7 +116641,7 @@ func init() {
             "name": "plan_id",
             "type": "string",
             "optional": true,
-            "default": "panw-cloud-ngfw-payg",
+            "default": "panw-cngfw-payg",
             "force_new": false
           },
           {
@@ -122136,7 +116941,7 @@ func init() {
             "name": "plan_id",
             "type": "string",
             "optional": true,
-            "default": "panw-cloud-ngfw-payg",
+            "default": "panw-cngfw-payg",
             "force_new": false
           },
           {
@@ -122980,6 +117785,51 @@ func init() {
         ]
       }
     },
+    "azurerm_playwright_workspace": {
+      "block": {
+        "attributes": [
+          {
+            "name": "dataplane_uri",
+            "type": "string",
+            "computed": true,
+            "force_new": false
+          },
+          {
+            "name": "location",
+            "type": "string",
+            "required": true,
+            "force_new": true
+          },
+          {
+            "name": "name",
+            "type": "string",
+            "required": true,
+            "force_new": true
+          },
+          {
+            "name": "resource_group_name",
+            "type": "string",
+            "required": true,
+            "force_new": true
+          },
+          {
+            "name": "tags",
+            "type": [
+              "map",
+              "string"
+            ],
+            "optional": true,
+            "force_new": false
+          },
+          {
+            "name": "uuid",
+            "type": "string",
+            "computed": true,
+            "force_new": false
+          }
+        ]
+      }
+    },
     "azurerm_point_to_site_vpn_gateway": {
       "block": {
         "attributes": [
@@ -123250,12 +118100,6 @@ func init() {
             "force_new": false
           },
           {
-            "name": "management_group_id",
-            "type": "string",
-            "optional": true,
-            "force_new": true
-          },
-          {
             "name": "metadata",
             "type": "string",
             "optional": true,
@@ -123518,144 +118362,6 @@ func init() {
         ]
       }
     },
-    "azurerm_postgresql_active_directory_administrator": {
-      "block": {
-        "attributes": [
-          {
-            "name": "login",
-            "type": "string",
-            "required": true,
-            "force_new": false
-          },
-          {
-            "name": "object_id",
-            "type": "string",
-            "required": true,
-            "force_new": false
-          },
-          {
-            "name": "resource_group_name",
-            "type": "string",
-            "required": true,
-            "force_new": true
-          },
-          {
-            "name": "server_name",
-            "type": "string",
-            "required": true,
-            "force_new": true
-          },
-          {
-            "name": "tenant_id",
-            "type": "string",
-            "required": true,
-            "force_new": false
-          }
-        ]
-      }
-    },
-    "azurerm_postgresql_configuration": {
-      "block": {
-        "attributes": [
-          {
-            "name": "name",
-            "type": "string",
-            "required": true,
-            "force_new": true
-          },
-          {
-            "name": "resource_group_name",
-            "type": "string",
-            "required": true,
-            "force_new": true
-          },
-          {
-            "name": "server_name",
-            "type": "string",
-            "required": true,
-            "force_new": true
-          },
-          {
-            "name": "value",
-            "type": "string",
-            "required": true,
-            "force_new": true
-          }
-        ]
-      }
-    },
-    "azurerm_postgresql_database": {
-      "block": {
-        "attributes": [
-          {
-            "name": "charset",
-            "type": "string",
-            "required": true,
-            "force_new": true
-          },
-          {
-            "name": "collation",
-            "type": "string",
-            "required": true,
-            "force_new": true
-          },
-          {
-            "name": "name",
-            "type": "string",
-            "required": true,
-            "force_new": true
-          },
-          {
-            "name": "resource_group_name",
-            "type": "string",
-            "required": true,
-            "force_new": true
-          },
-          {
-            "name": "server_name",
-            "type": "string",
-            "required": true,
-            "force_new": true
-          }
-        ]
-      }
-    },
-    "azurerm_postgresql_firewall_rule": {
-      "block": {
-        "attributes": [
-          {
-            "name": "end_ip_address",
-            "type": "string",
-            "required": true,
-            "force_new": true
-          },
-          {
-            "name": "name",
-            "type": "string",
-            "required": true,
-            "force_new": true
-          },
-          {
-            "name": "resource_group_name",
-            "type": "string",
-            "required": true,
-            "force_new": true
-          },
-          {
-            "name": "server_name",
-            "type": "string",
-            "required": true,
-            "force_new": true
-          },
-          {
-            "name": "start_ip_address",
-            "type": "string",
-            "required": true,
-            "force_new": true
-          }
-        ]
-      }
-    },
     "azurerm_postgresql_flexible_server": {
       "block": {
         "attributes": [
@@ -123794,7 +118500,21 @@ func init() {
             "force_new": true
           },
           {
+            "name": "storage_iops",
+            "type": "number",
+            "optional": true,
+            "computed": true,
+            "force_new": false
+          },
+          {
             "name": "storage_mb",
+            "type": "number",
+            "optional": true,
+            "computed": true,
+            "force_new": false
+          },
+          {
+            "name": "storage_throughput",
             "type": "number",
             "optional": true,
             "computed": true,
@@ -123806,6 +118526,13 @@ func init() {
             "optional": true,
             "computed": true,
             "force_new": false
+          },
+          {
+            "name": "storage_type",
+            "type": "string",
+            "optional": true,
+            "default": "Premium_LRS",
+            "force_new": true
           },
           {
             "name": "tags",
@@ -124222,380 +118949,6 @@ func init() {
         ]
       }
     },
-    "azurerm_postgresql_server": {
-      "block": {
-        "attributes": [
-          {
-            "name": "administrator_login",
-            "type": "string",
-            "optional": true,
-            "computed": true,
-            "force_new": true
-          },
-          {
-            "name": "administrator_login_password",
-            "type": "string",
-            "optional": true,
-            "sensitive": true,
-            "force_new": false,
-            "conflicts_with": [
-              "administrator_login_password_wo"
-            ]
-          },
-          {
-            "name": "administrator_login_password_wo",
-            "type": "string",
-            "optional": true,
-            "force_new": false,
-            "conflicts_with": [
-              "administrator_login_password"
-            ],
-            "required_with": [
-              "administrator_login_password_wo_version"
-            ]
-          },
-          {
-            "name": "administrator_login_password_wo_version",
-            "type": "number",
-            "optional": true,
-            "force_new": false,
-            "required_with": [
-              "administrator_login_password_wo"
-            ]
-          },
-          {
-            "name": "auto_grow_enabled",
-            "type": "bool",
-            "optional": true,
-            "default": true,
-            "force_new": false
-          },
-          {
-            "name": "backup_retention_days",
-            "type": "number",
-            "optional": true,
-            "computed": true,
-            "force_new": false
-          },
-          {
-            "name": "create_mode",
-            "type": "string",
-            "optional": true,
-            "default": "Default",
-            "force_new": false
-          },
-          {
-            "name": "creation_source_server_id",
-            "type": "string",
-            "optional": true,
-            "force_new": false
-          },
-          {
-            "name": "fqdn",
-            "type": "string",
-            "computed": true,
-            "force_new": false
-          },
-          {
-            "name": "geo_redundant_backup_enabled",
-            "type": "bool",
-            "optional": true,
-            "default": false,
-            "force_new": true
-          },
-          {
-            "name": "infrastructure_encryption_enabled",
-            "type": "bool",
-            "optional": true,
-            "force_new": true
-          },
-          {
-            "name": "location",
-            "type": "string",
-            "required": true,
-            "force_new": true
-          },
-          {
-            "name": "name",
-            "type": "string",
-            "required": true,
-            "force_new": true
-          },
-          {
-            "name": "public_network_access_enabled",
-            "type": "bool",
-            "optional": true,
-            "default": true,
-            "force_new": false
-          },
-          {
-            "name": "resource_group_name",
-            "type": "string",
-            "required": true,
-            "force_new": true
-          },
-          {
-            "name": "restore_point_in_time",
-            "type": "string",
-            "optional": true,
-            "force_new": false
-          },
-          {
-            "name": "sku_name",
-            "type": "string",
-            "required": true,
-            "force_new": false
-          },
-          {
-            "name": "ssl_enforcement_enabled",
-            "type": "bool",
-            "required": true,
-            "force_new": false
-          },
-          {
-            "name": "ssl_minimal_tls_version_enforced",
-            "type": "string",
-            "optional": true,
-            "default": "TLS1_2",
-            "force_new": false
-          },
-          {
-            "name": "storage_mb",
-            "type": "number",
-            "optional": true,
-            "computed": true,
-            "force_new": false
-          },
-          {
-            "name": "tags",
-            "type": [
-              "map",
-              "string"
-            ],
-            "optional": true,
-            "force_new": false
-          },
-          {
-            "name": "version",
-            "type": "string",
-            "required": true,
-            "force_new": true
-          }
-        ],
-        "block_types": [
-          {
-            "type_name": "identity",
-            "block": {
-              "attributes": [
-                {
-                  "name": "principal_id",
-                  "type": "string",
-                  "computed": true,
-                  "force_new": false
-                },
-                {
-                  "name": "tenant_id",
-                  "type": "string",
-                  "computed": true,
-                  "force_new": false
-                },
-                {
-                  "name": "type",
-                  "type": "string",
-                  "required": true,
-                  "force_new": false
-                }
-              ]
-            },
-            "nesting_mode": 2,
-            "max_items": 1,
-            "required": false,
-            "optional": true,
-            "computed": false,
-            "force_new": false
-          },
-          {
-            "type_name": "threat_detection_policy",
-            "block": {
-              "attributes": [
-                {
-                  "name": "disabled_alerts",
-                  "type": [
-                    "set",
-                    "string"
-                  ],
-                  "optional": true,
-                  "force_new": false,
-                  "at_least_one_of": [
-                    "threat_detection_policy.0.enabled",
-                    "threat_detection_policy.0.disabled_alerts",
-                    "threat_detection_policy.0.email_account_admins",
-                    "threat_detection_policy.0.email_addresses",
-                    "threat_detection_policy.0.retention_days",
-                    "threat_detection_policy.0.storage_account_access_key",
-                    "threat_detection_policy.0.storage_endpoint"
-                  ]
-                },
-                {
-                  "name": "email_account_admins",
-                  "type": "bool",
-                  "optional": true,
-                  "force_new": false,
-                  "at_least_one_of": [
-                    "threat_detection_policy.0.enabled",
-                    "threat_detection_policy.0.disabled_alerts",
-                    "threat_detection_policy.0.email_account_admins",
-                    "threat_detection_policy.0.email_addresses",
-                    "threat_detection_policy.0.retention_days",
-                    "threat_detection_policy.0.storage_account_access_key",
-                    "threat_detection_policy.0.storage_endpoint"
-                  ]
-                },
-                {
-                  "name": "email_addresses",
-                  "type": [
-                    "set",
-                    "string"
-                  ],
-                  "optional": true,
-                  "force_new": false,
-                  "at_least_one_of": [
-                    "threat_detection_policy.0.enabled",
-                    "threat_detection_policy.0.disabled_alerts",
-                    "threat_detection_policy.0.email_account_admins",
-                    "threat_detection_policy.0.email_addresses",
-                    "threat_detection_policy.0.retention_days",
-                    "threat_detection_policy.0.storage_account_access_key",
-                    "threat_detection_policy.0.storage_endpoint"
-                  ]
-                },
-                {
-                  "name": "enabled",
-                  "type": "bool",
-                  "optional": true,
-                  "force_new": false,
-                  "at_least_one_of": [
-                    "threat_detection_policy.0.enabled",
-                    "threat_detection_policy.0.disabled_alerts",
-                    "threat_detection_policy.0.email_account_admins",
-                    "threat_detection_policy.0.email_addresses",
-                    "threat_detection_policy.0.retention_days",
-                    "threat_detection_policy.0.storage_account_access_key",
-                    "threat_detection_policy.0.storage_endpoint"
-                  ]
-                },
-                {
-                  "name": "retention_days",
-                  "type": "number",
-                  "optional": true,
-                  "force_new": false,
-                  "at_least_one_of": [
-                    "threat_detection_policy.0.enabled",
-                    "threat_detection_policy.0.disabled_alerts",
-                    "threat_detection_policy.0.email_account_admins",
-                    "threat_detection_policy.0.email_addresses",
-                    "threat_detection_policy.0.retention_days",
-                    "threat_detection_policy.0.storage_account_access_key",
-                    "threat_detection_policy.0.storage_endpoint"
-                  ]
-                },
-                {
-                  "name": "storage_account_access_key",
-                  "type": "string",
-                  "optional": true,
-                  "sensitive": true,
-                  "force_new": false,
-                  "at_least_one_of": [
-                    "threat_detection_policy.0.enabled",
-                    "threat_detection_policy.0.disabled_alerts",
-                    "threat_detection_policy.0.email_account_admins",
-                    "threat_detection_policy.0.email_addresses",
-                    "threat_detection_policy.0.retention_days",
-                    "threat_detection_policy.0.storage_account_access_key",
-                    "threat_detection_policy.0.storage_endpoint"
-                  ]
-                },
-                {
-                  "name": "storage_endpoint",
-                  "type": "string",
-                  "optional": true,
-                  "force_new": false,
-                  "at_least_one_of": [
-                    "threat_detection_policy.0.enabled",
-                    "threat_detection_policy.0.disabled_alerts",
-                    "threat_detection_policy.0.email_account_admins",
-                    "threat_detection_policy.0.email_addresses",
-                    "threat_detection_policy.0.retention_days",
-                    "threat_detection_policy.0.storage_account_access_key",
-                    "threat_detection_policy.0.storage_endpoint"
-                  ]
-                }
-              ]
-            },
-            "nesting_mode": 2,
-            "max_items": 1,
-            "required": false,
-            "optional": true,
-            "computed": false,
-            "force_new": false
-          }
-        ]
-      }
-    },
-    "azurerm_postgresql_server_key": {
-      "block": {
-        "attributes": [
-          {
-            "name": "key_vault_key_id",
-            "type": "string",
-            "required": true,
-            "force_new": false
-          },
-          {
-            "name": "server_id",
-            "type": "string",
-            "required": true,
-            "force_new": true
-          }
-        ]
-      }
-    },
-    "azurerm_postgresql_virtual_network_rule": {
-      "block": {
-        "attributes": [
-          {
-            "name": "ignore_missing_vnet_service_endpoint",
-            "type": "bool",
-            "optional": true,
-            "force_new": false
-          },
-          {
-            "name": "name",
-            "type": "string",
-            "required": true,
-            "force_new": true
-          },
-          {
-            "name": "resource_group_name",
-            "type": "string",
-            "required": true,
-            "force_new": true
-          },
-          {
-            "name": "server_name",
-            "type": "string",
-            "required": true,
-            "force_new": true
-          },
-          {
-            "name": "subnet_id",
-            "type": "string",
-            "required": true,
-            "force_new": false
-          }
-        ]
-      }
-    },
     "azurerm_powerbi_embedded": {
       "block": {
         "attributes": [
@@ -124618,7 +118971,7 @@ func init() {
             "name": "mode",
             "type": "string",
             "optional": true,
-            "default": "Gen1",
+            "default": "Gen2",
             "force_new": true
           },
           {
@@ -124667,6 +119020,12 @@ func init() {
             "force_new": true
           },
           {
+            "name": "private_dns_zone_id",
+            "type": "string",
+            "required": true,
+            "force_new": true
+          },
+          {
             "name": "records",
             "type": [
               "set",
@@ -124674,12 +119033,6 @@ func init() {
             ],
             "required": true,
             "force_new": false
-          },
-          {
-            "name": "resource_group_name",
-            "type": "string",
-            "required": true,
-            "force_new": true
           },
           {
             "name": "tags",
@@ -124695,12 +119048,6 @@ func init() {
             "type": "number",
             "required": true,
             "force_new": false
-          },
-          {
-            "name": "zone_name",
-            "type": "string",
-            "required": true,
-            "force_new": true
           }
         ]
       }
@@ -124721,6 +119068,12 @@ func init() {
             "force_new": true
           },
           {
+            "name": "private_dns_zone_id",
+            "type": "string",
+            "required": true,
+            "force_new": true
+          },
+          {
             "name": "records",
             "type": [
               "set",
@@ -124728,12 +119081,6 @@ func init() {
             ],
             "required": true,
             "force_new": false
-          },
-          {
-            "name": "resource_group_name",
-            "type": "string",
-            "required": true,
-            "force_new": true
           },
           {
             "name": "tags",
@@ -124749,12 +119096,6 @@ func init() {
             "type": "number",
             "required": true,
             "force_new": false
-          },
-          {
-            "name": "zone_name",
-            "type": "string",
-            "required": true,
-            "force_new": true
           }
         ]
       }
@@ -124775,16 +119116,16 @@ func init() {
             "force_new": true
           },
           {
+            "name": "private_dns_zone_id",
+            "type": "string",
+            "required": true,
+            "force_new": true
+          },
+          {
             "name": "record",
             "type": "string",
             "required": true,
             "force_new": false
-          },
-          {
-            "name": "resource_group_name",
-            "type": "string",
-            "required": true,
-            "force_new": true
           },
           {
             "name": "tags",
@@ -124800,12 +119141,6 @@ func init() {
             "type": "number",
             "required": true,
             "force_new": false
-          },
-          {
-            "name": "zone_name",
-            "type": "string",
-            "required": true,
-            "force_new": true
           }
         ]
       }
@@ -124827,7 +119162,7 @@ func init() {
             "force_new": true
           },
           {
-            "name": "resource_group_name",
+            "name": "private_dns_zone_id",
             "type": "string",
             "required": true,
             "force_new": true
@@ -124846,12 +119181,6 @@ func init() {
             "type": "number",
             "required": true,
             "force_new": false
-          },
-          {
-            "name": "zone_name",
-            "type": "string",
-            "required": true,
-            "force_new": true
           }
         ],
         "block_types": [
@@ -124899,6 +119228,12 @@ func init() {
             "force_new": true
           },
           {
+            "name": "private_dns_zone_id",
+            "type": "string",
+            "required": true,
+            "force_new": true
+          },
+          {
             "name": "records",
             "type": [
               "set",
@@ -124906,12 +119241,6 @@ func init() {
             ],
             "required": true,
             "force_new": false
-          },
-          {
-            "name": "resource_group_name",
-            "type": "string",
-            "required": true,
-            "force_new": true
           },
           {
             "name": "tags",
@@ -124927,12 +119256,6 @@ func init() {
             "type": "number",
             "required": true,
             "force_new": false
-          },
-          {
-            "name": "zone_name",
-            "type": "string",
-            "required": true,
-            "force_new": true
           }
         ]
       }
@@ -125242,7 +119565,7 @@ func init() {
             "force_new": true
           },
           {
-            "name": "resource_group_name",
+            "name": "private_dns_zone_id",
             "type": "string",
             "required": true,
             "force_new": true
@@ -125261,12 +119584,6 @@ func init() {
             "type": "number",
             "required": true,
             "force_new": false
-          },
-          {
-            "name": "zone_name",
-            "type": "string",
-            "required": true,
-            "force_new": true
           }
         ],
         "block_types": [
@@ -125326,7 +119643,7 @@ func init() {
             "force_new": true
           },
           {
-            "name": "resource_group_name",
+            "name": "private_dns_zone_id",
             "type": "string",
             "required": true,
             "force_new": true
@@ -125345,12 +119662,6 @@ func init() {
             "type": "number",
             "required": true,
             "force_new": false
-          },
-          {
-            "name": "zone_name",
-            "type": "string",
-            "required": true,
-            "force_new": true
           }
         ],
         "block_types": [
@@ -125520,7 +119831,7 @@ func init() {
             "force_new": true
           },
           {
-            "name": "private_dns_zone_name",
+            "name": "private_dns_zone_id",
             "type": "string",
             "required": true,
             "force_new": true
@@ -125538,12 +119849,6 @@ func init() {
             "optional": true,
             "computed": true,
             "force_new": false
-          },
-          {
-            "name": "resource_group_name",
-            "type": "string",
-            "required": true,
-            "force_new": true
           },
           {
             "name": "tags",
@@ -125586,6 +119891,12 @@ func init() {
           },
           {
             "name": "custom_network_interface_name",
+            "type": "string",
+            "optional": true,
+            "force_new": true
+          },
+          {
+            "name": "edge_zone",
             "type": "string",
             "optional": true,
             "force_new": true
@@ -125860,16 +120171,6 @@ func init() {
             ]
           },
           {
-            "name": "enable_proxy_protocol",
-            "type": "bool",
-            "optional": true,
-            "computed": true,
-            "force_new": false,
-            "conflicts_with": [
-              "proxy_protocol_enabled"
-            ]
-          },
-          {
             "name": "fqdns",
             "type": [
               "list",
@@ -125907,11 +120208,8 @@ func init() {
             "name": "proxy_protocol_enabled",
             "type": "bool",
             "optional": true,
-            "computed": true,
-            "force_new": false,
-            "conflicts_with": [
-              "enable_proxy_protocol"
-            ]
+            "default": false,
+            "force_new": false
           },
           {
             "name": "resource_group_name",
@@ -126230,7 +120528,7 @@ func init() {
             "type": "string",
             "optional": true,
             "default": "Standard",
-            "force_new": true
+            "force_new": false
           },
           {
             "name": "sku_tier",
@@ -126551,13 +120849,6 @@ func init() {
             "force_new": false
           },
           {
-            "name": "soft_delete_enabled",
-            "type": "bool",
-            "optional": true,
-            "default": true,
-            "force_new": false
-          },
-          {
             "name": "storage_mode_type",
             "type": "string",
             "optional": true,
@@ -126848,6 +121139,41 @@ func init() {
             "force_new": true
           },
           {
+            "type_name": "identity",
+            "block": {
+              "attributes": [
+                {
+                  "name": "identity_ids",
+                  "type": [
+                    "set",
+                    "string"
+                  ],
+                  "required": true,
+                  "force_new": false
+                },
+                {
+                  "name": "type",
+                  "type": "string",
+                  "required": true,
+                  "force_new": false
+                }
+              ]
+            },
+            "nesting_mode": 2,
+            "max_items": 1,
+            "required": false,
+            "optional": true,
+            "computed": false,
+            "force_new": false,
+            "exactly_one_of": [
+              "service_principal",
+              "identity"
+            ],
+            "required_with": [
+              "platform_workload_identity_profile"
+            ]
+          },
+          {
             "type_name": "ingress_profile",
             "block": {
               "attributes": [
@@ -126948,6 +121274,36 @@ func init() {
                   "required": true,
                   "force_new": true
                 }
+              ],
+              "block_types": [
+                {
+                  "type_name": "load_balancer_profile",
+                  "block": {
+                    "attributes": [
+                      {
+                        "name": "effective_outbound_ips",
+                        "type": [
+                          "list",
+                          "string"
+                        ],
+                        "computed": true,
+                        "force_new": false
+                      },
+                      {
+                        "name": "managed_outbound_ip_count",
+                        "type": "number",
+                        "required": true,
+                        "force_new": false
+                      }
+                    ]
+                  },
+                  "nesting_mode": 2,
+                  "max_items": 1,
+                  "required": false,
+                  "optional": true,
+                  "computed": true,
+                  "force_new": false
+                }
               ]
             },
             "nesting_mode": 2,
@@ -126956,7 +121312,68 @@ func init() {
             "required": true,
             "optional": false,
             "computed": false,
-            "force_new": true
+            "force_new": false
+          },
+          {
+            "type_name": "platform_workload_identity_profile",
+            "block": {
+              "attributes": [
+                {
+                  "name": "upgradeable_to",
+                  "type": "string",
+                  "optional": true,
+                  "force_new": false
+                }
+              ],
+              "block_types": [
+                {
+                  "type_name": "platform_workload_identity",
+                  "block": {
+                    "attributes": [
+                      {
+                        "name": "client_id",
+                        "type": "string",
+                        "computed": true,
+                        "force_new": false
+                      },
+                      {
+                        "name": "identity_id",
+                        "type": "string",
+                        "required": true,
+                        "force_new": false
+                      },
+                      {
+                        "name": "name",
+                        "type": "string",
+                        "required": true,
+                        "force_new": false
+                      },
+                      {
+                        "name": "object_id",
+                        "type": "string",
+                        "computed": true,
+                        "force_new": false
+                      }
+                    ]
+                  },
+                  "nesting_mode": 3,
+                  "min_items": 1,
+                  "required": true,
+                  "optional": false,
+                  "computed": false,
+                  "force_new": false
+                }
+              ]
+            },
+            "nesting_mode": 2,
+            "max_items": 1,
+            "required": false,
+            "optional": true,
+            "computed": false,
+            "force_new": false,
+            "required_with": [
+              "identity"
+            ]
           },
           {
             "type_name": "service_principal",
@@ -126978,12 +121395,15 @@ func init() {
               ]
             },
             "nesting_mode": 2,
-            "min_items": 1,
             "max_items": 1,
-            "required": true,
-            "optional": false,
+            "required": false,
+            "optional": true,
             "computed": false,
-            "force_new": false
+            "force_new": false,
+            "exactly_one_of": [
+              "service_principal",
+              "identity"
+            ]
           },
           {
             "type_name": "worker_profile",
@@ -127473,180 +121893,6 @@ func init() {
             "name": "redis_cache_id",
             "type": "string",
             "required": true,
-            "force_new": true
-          }
-        ]
-      }
-    },
-    "azurerm_redis_enterprise_cluster": {
-      "block": {
-        "attributes": [
-          {
-            "name": "hostname",
-            "type": "string",
-            "computed": true,
-            "force_new": false
-          },
-          {
-            "name": "location",
-            "type": "string",
-            "required": true,
-            "force_new": true
-          },
-          {
-            "name": "minimum_tls_version",
-            "type": "string",
-            "optional": true,
-            "default": "1.2",
-            "force_new": true
-          },
-          {
-            "name": "name",
-            "type": "string",
-            "required": true,
-            "force_new": true
-          },
-          {
-            "name": "resource_group_name",
-            "type": "string",
-            "required": true,
-            "force_new": true
-          },
-          {
-            "name": "sku_name",
-            "type": "string",
-            "required": true,
-            "force_new": true
-          },
-          {
-            "name": "tags",
-            "type": [
-              "map",
-              "string"
-            ],
-            "optional": true,
-            "force_new": false
-          },
-          {
-            "name": "zones",
-            "type": [
-              "set",
-              "string"
-            ],
-            "optional": true,
-            "force_new": true
-          }
-        ]
-      }
-    },
-    "azurerm_redis_enterprise_database": {
-      "block": {
-        "attributes": [
-          {
-            "name": "client_protocol",
-            "type": "string",
-            "optional": true,
-            "default": "Encrypted",
-            "force_new": true
-          },
-          {
-            "name": "cluster_id",
-            "type": "string",
-            "required": true,
-            "force_new": true
-          },
-          {
-            "name": "clustering_policy",
-            "type": "string",
-            "optional": true,
-            "default": "OSSCluster",
-            "force_new": true
-          },
-          {
-            "name": "eviction_policy",
-            "type": "string",
-            "optional": true,
-            "default": "VolatileLRU",
-            "force_new": true
-          },
-          {
-            "name": "linked_database_group_nickname",
-            "type": "string",
-            "optional": true,
-            "force_new": true,
-            "required_with": [
-              "linked_database_id"
-            ]
-          },
-          {
-            "name": "linked_database_id",
-            "type": [
-              "set",
-              "string"
-            ],
-            "optional": true,
-            "force_new": false
-          },
-          {
-            "name": "name",
-            "type": "string",
-            "optional": true,
-            "default": "default",
-            "force_new": true
-          },
-          {
-            "name": "port",
-            "type": "number",
-            "optional": true,
-            "default": 10000,
-            "force_new": true
-          },
-          {
-            "name": "primary_access_key",
-            "type": "string",
-            "computed": true,
-            "sensitive": true,
-            "force_new": false
-          },
-          {
-            "name": "secondary_access_key",
-            "type": "string",
-            "computed": true,
-            "sensitive": true,
-            "force_new": false
-          }
-        ],
-        "block_types": [
-          {
-            "type_name": "module",
-            "block": {
-              "attributes": [
-                {
-                  "name": "args",
-                  "type": "string",
-                  "optional": true,
-                  "default": "",
-                  "force_new": true
-                },
-                {
-                  "name": "name",
-                  "type": "string",
-                  "required": true,
-                  "force_new": true
-                },
-                {
-                  "name": "version",
-                  "type": "string",
-                  "computed": true,
-                  "force_new": false
-                }
-              ]
-            },
-            "nesting_mode": 2,
-            "max_items": 4,
-            "required": false,
-            "optional": true,
-            "computed": false,
             "force_new": true
           }
         ]
@@ -128435,7 +122681,7 @@ func init() {
             "name": "managed_by",
             "type": "string",
             "optional": true,
-            "force_new": false
+            "force_new": true
           },
           {
             "name": "name",
@@ -129693,45 +123939,6 @@ func init() {
         ]
       }
     },
-    "azurerm_restore_point_collection": {
-      "block": {
-        "attributes": [
-          {
-            "name": "location",
-            "type": "string",
-            "required": true,
-            "force_new": true
-          },
-          {
-            "name": "name",
-            "type": "string",
-            "required": true,
-            "force_new": true
-          },
-          {
-            "name": "resource_group_name",
-            "type": "string",
-            "required": true,
-            "force_new": true
-          },
-          {
-            "name": "source_virtual_machine_id",
-            "type": "string",
-            "required": true,
-            "force_new": true
-          },
-          {
-            "name": "tags",
-            "type": [
-              "map",
-              "string"
-            ],
-            "optional": true,
-            "force_new": false
-          }
-        ]
-      }
-    },
     "azurerm_role_assignment": {
       "block": {
         "attributes": [
@@ -129739,14 +123946,14 @@ func init() {
             "name": "condition",
             "type": "string",
             "optional": true,
-            "force_new": true
+            "force_new": false
           },
           {
             "name": "condition_version",
             "type": "string",
             "optional": true,
             "computed": true,
-            "force_new": true
+            "force_new": false
           },
           {
             "name": "delegated_managed_identity_resource_id",
@@ -129758,7 +123965,7 @@ func init() {
             "name": "description",
             "type": "string",
             "optional": true,
-            "force_new": true
+            "force_new": false
           },
           {
             "name": "name",
@@ -131283,18 +125490,6 @@ func init() {
         ]
       }
     },
-    "azurerm_security_center_auto_provisioning": {
-      "block": {
-        "attributes": [
-          {
-            "name": "auto_provision",
-            "type": "string",
-            "required": true,
-            "force_new": false
-          }
-        ]
-      }
-    },
     "azurerm_security_center_automation": {
       "block": {
         "attributes": [
@@ -131376,8 +125571,7 @@ func init() {
                 {
                   "name": "type",
                   "type": "string",
-                  "optional": true,
-                  "computed": true,
+                  "required": true,
                   "force_new": false
                 }
               ]
@@ -131684,7 +125878,7 @@ func init() {
             "type": "string",
             "optional": true,
             "computed": true,
-            "force_new": false,
+            "force_new": true,
             "exactly_one_of": [
               "name",
               "display_name"
@@ -131742,7 +125936,7 @@ func init() {
             "type": "string",
             "optional": true,
             "computed": true,
-            "force_new": false,
+            "force_new": true,
             "exactly_one_of": [
               "name",
               "display_name"
@@ -132143,13 +126337,6 @@ func init() {
             "name": "log_analytics_workspace_id",
             "type": "string",
             "required": true,
-            "force_new": true
-          },
-          {
-            "name": "name",
-            "type": "string",
-            "optional": true,
-            "default": "BuiltInFusion",
             "force_new": true
           }
         ],
@@ -134122,13 +128309,13 @@ func init() {
             "name": "description",
             "type": "string",
             "optional": true,
-            "force_new": false
+            "force_new": true
           },
           {
             "name": "display_name",
             "type": "string",
             "required": true,
-            "force_new": false
+            "force_new": true
           },
           {
             "name": "extension",
@@ -134262,12 +128449,13 @@ func init() {
             "name": "validate_from_utc",
             "type": "string",
             "required": true,
-            "force_new": false
+            "force_new": true
           },
           {
             "name": "validate_until_utc",
             "type": "string",
             "optional": true,
+            "computed": true,
             "force_new": false
           },
           {
@@ -137309,6 +131497,176 @@ func init() {
             "optional": false,
             "computed": false,
             "force_new": false
+          },
+          {
+            "type_name": "uefi",
+            "block": {
+              "attributes": [
+                {
+                  "name": "signature_template_names",
+                  "type": [
+                    "set",
+                    "string"
+                  ],
+                  "required": true,
+                  "force_new": true
+                }
+              ],
+              "block_types": [
+                {
+                  "type_name": "additional_signatures",
+                  "block": {
+                    "block_types": [
+                      {
+                        "type_name": "db",
+                        "block": {
+                          "attributes": [
+                            {
+                              "name": "type",
+                              "type": "string",
+                              "required": true,
+                              "force_new": true
+                            },
+                            {
+                              "name": "values_base64",
+                              "type": [
+                                "list",
+                                "string"
+                              ],
+                              "required": true,
+                              "force_new": true
+                            }
+                          ]
+                        },
+                        "nesting_mode": 2,
+                        "required": false,
+                        "optional": true,
+                        "computed": false,
+                        "force_new": true,
+                        "at_least_one_of": [
+                          "uefi.0.additional_signatures.0.db",
+                          "uefi.0.additional_signatures.0.dbx",
+                          "uefi.0.additional_signatures.0.kek",
+                          "uefi.0.additional_signatures.0.pk"
+                        ]
+                      },
+                      {
+                        "type_name": "dbx",
+                        "block": {
+                          "attributes": [
+                            {
+                              "name": "type",
+                              "type": "string",
+                              "required": true,
+                              "force_new": true
+                            },
+                            {
+                              "name": "values_base64",
+                              "type": [
+                                "list",
+                                "string"
+                              ],
+                              "required": true,
+                              "force_new": true
+                            }
+                          ]
+                        },
+                        "nesting_mode": 2,
+                        "required": false,
+                        "optional": true,
+                        "computed": false,
+                        "force_new": true,
+                        "at_least_one_of": [
+                          "uefi.0.additional_signatures.0.db",
+                          "uefi.0.additional_signatures.0.dbx",
+                          "uefi.0.additional_signatures.0.kek",
+                          "uefi.0.additional_signatures.0.pk"
+                        ]
+                      },
+                      {
+                        "type_name": "kek",
+                        "block": {
+                          "attributes": [
+                            {
+                              "name": "type",
+                              "type": "string",
+                              "required": true,
+                              "force_new": true
+                            },
+                            {
+                              "name": "values_base64",
+                              "type": [
+                                "list",
+                                "string"
+                              ],
+                              "required": true,
+                              "force_new": true
+                            }
+                          ]
+                        },
+                        "nesting_mode": 2,
+                        "required": false,
+                        "optional": true,
+                        "computed": false,
+                        "force_new": true,
+                        "at_least_one_of": [
+                          "uefi.0.additional_signatures.0.db",
+                          "uefi.0.additional_signatures.0.dbx",
+                          "uefi.0.additional_signatures.0.kek",
+                          "uefi.0.additional_signatures.0.pk"
+                        ]
+                      },
+                      {
+                        "type_name": "pk",
+                        "block": {
+                          "attributes": [
+                            {
+                              "name": "type",
+                              "type": "string",
+                              "required": true,
+                              "force_new": true
+                            },
+                            {
+                              "name": "values_base64",
+                              "type": [
+                                "list",
+                                "string"
+                              ],
+                              "required": true,
+                              "force_new": true
+                            }
+                          ]
+                        },
+                        "nesting_mode": 2,
+                        "max_items": 1,
+                        "required": false,
+                        "optional": true,
+                        "computed": false,
+                        "force_new": true,
+                        "at_least_one_of": [
+                          "uefi.0.additional_signatures.0.db",
+                          "uefi.0.additional_signatures.0.dbx",
+                          "uefi.0.additional_signatures.0.kek",
+                          "uefi.0.additional_signatures.0.pk"
+                        ]
+                      }
+                    ]
+                  },
+                  "nesting_mode": 2,
+                  "max_items": 1,
+                  "required": false,
+                  "optional": true,
+                  "computed": false,
+                  "force_new": true
+                }
+              ]
+            },
+            "nesting_mode": 2,
+            "max_items": 1,
+            "required": false,
+            "optional": true,
+            "computed": false,
+            "force_new": true
           }
         ]
       }
@@ -138110,14 +132468,7 @@ func init() {
                 {
                   "name": "automation_account_id",
                   "type": "string",
-                  "optional": true,
-                  "force_new": false
-                },
-                {
-                  "name": "enabled",
-                  "type": "bool",
-                  "optional": true,
-                  "default": false,
+                  "required": true,
                   "force_new": false
                 }
               ]
@@ -138126,7 +132477,7 @@ func init() {
             "max_items": 1,
             "required": false,
             "optional": true,
-            "computed": true,
+            "computed": false,
             "force_new": false
           }
         ]
@@ -138181,7 +132532,7 @@ func init() {
             ],
             "optional": true,
             "computed": true,
-            "force_new": true
+            "force_new": false
           },
           {
             "name": "multi_vm_group_name",
@@ -138198,21 +132549,31 @@ func init() {
           {
             "name": "network_interface",
             "type": [
-              "set",
+              "list",
               [
                 "object",
                 {
-                  "failover_test_public_ip_address_id": "string",
-                  "failover_test_static_ip": "string",
-                  "failover_test_subnet_name": "string",
-                  "recovery_load_balancer_backend_address_pool_ids": [
-                    "set",
-                    "string"
+                  "ip_configuration": [
+                    "list",
+                    [
+                      "object",
+                      {
+                        "failover_test_public_ip_address_id": "string",
+                        "failover_test_static_ip": "string",
+                        "failover_test_subnet_name": "string",
+                        "name": "string",
+                        "primary": "bool",
+                        "recovery_load_balancer_backend_address_pool_ids": [
+                          "set",
+                          "string"
+                        ],
+                        "recovery_public_ip_address_id": "string",
+                        "target_static_ip": "string",
+                        "target_subnet_name": "string"
+                      }
+                    ]
                   ],
-                  "recovery_public_ip_address_id": "string",
-                  "source_network_interface_id": "string",
-                  "target_static_ip": "string",
-                  "target_subnet_name": "string"
+                  "source_network_interface_id": "string"
                 }
               ]
             ],
@@ -140537,7 +134898,6 @@ func init() {
             "name": "client_type",
             "type": "string",
             "optional": true,
-            "default": "none",
             "force_new": false
           },
           {
@@ -143625,148 +137985,6 @@ func init() {
         ]
       }
     },
-    "azurerm_static_site": {
-      "block": {
-        "attributes": [
-          {
-            "name": "api_key",
-            "type": "string",
-            "computed": true,
-            "sensitive": true,
-            "force_new": false
-          },
-          {
-            "name": "app_settings",
-            "type": [
-              "map",
-              "string"
-            ],
-            "optional": true,
-            "force_new": false
-          },
-          {
-            "name": "default_host_name",
-            "type": "string",
-            "computed": true,
-            "force_new": false
-          },
-          {
-            "name": "location",
-            "type": "string",
-            "required": true,
-            "force_new": true
-          },
-          {
-            "name": "name",
-            "type": "string",
-            "required": true,
-            "force_new": true
-          },
-          {
-            "name": "resource_group_name",
-            "type": "string",
-            "required": true,
-            "force_new": true
-          },
-          {
-            "name": "sku_size",
-            "type": "string",
-            "optional": true,
-            "default": "Free",
-            "force_new": false
-          },
-          {
-            "name": "sku_tier",
-            "type": "string",
-            "optional": true,
-            "default": "Free",
-            "force_new": false
-          },
-          {
-            "name": "tags",
-            "type": [
-              "map",
-              "string"
-            ],
-            "optional": true,
-            "force_new": false
-          }
-        ],
-        "block_types": [
-          {
-            "type_name": "identity",
-            "block": {
-              "attributes": [
-                {
-                  "name": "identity_ids",
-                  "type": [
-                    "set",
-                    "string"
-                  ],
-                  "optional": true,
-                  "force_new": false
-                },
-                {
-                  "name": "principal_id",
-                  "type": "string",
-                  "computed": true,
-                  "force_new": false
-                },
-                {
-                  "name": "tenant_id",
-                  "type": "string",
-                  "computed": true,
-                  "force_new": false
-                },
-                {
-                  "name": "type",
-                  "type": "string",
-                  "required": true,
-                  "force_new": false
-                }
-              ]
-            },
-            "nesting_mode": 2,
-            "max_items": 1,
-            "required": false,
-            "optional": true,
-            "computed": false,
-            "force_new": false
-          }
-        ]
-      }
-    },
-    "azurerm_static_site_custom_domain": {
-      "block": {
-        "attributes": [
-          {
-            "name": "domain_name",
-            "type": "string",
-            "required": true,
-            "force_new": true
-          },
-          {
-            "name": "static_site_id",
-            "type": "string",
-            "required": true,
-            "force_new": true
-          },
-          {
-            "name": "validation_token",
-            "type": "string",
-            "computed": true,
-            "sensitive": true,
-            "force_new": false
-          },
-          {
-            "name": "validation_type",
-            "type": "string",
-            "optional": true,
-            "force_new": true
-          }
-        ]
-      }
-    },
     "azurerm_static_web_app": {
       "block": {
         "attributes": [
@@ -144029,6 +138247,18 @@ func init() {
             "force_new": false
           },
           {
+            "name": "account_replication_type_migrating_to",
+            "type": "string",
+            "computed": true,
+            "force_new": false
+          },
+          {
+            "name": "account_replication_type_migration_in_progress",
+            "type": "bool",
+            "computed": true,
+            "force_new": false
+          },
+          {
             "name": "account_tier",
             "type": "string",
             "required": true,
@@ -144038,7 +138268,7 @@ func init() {
             "name": "allow_nested_items_to_be_public",
             "type": "bool",
             "optional": true,
-            "default": true,
+            "default": false,
             "force_new": false
           },
           {
@@ -144361,11 +138591,24 @@ func init() {
             "force_new": true
           },
           {
+            "name": "public_network_access",
+            "type": "string",
+            "optional": true,
+            "computed": true,
+            "force_new": false,
+            "conflicts_with": [
+              "public_network_access_enabled"
+            ]
+          },
+          {
             "name": "public_network_access_enabled",
             "type": "bool",
             "optional": true,
-            "default": true,
-            "force_new": false
+            "computed": true,
+            "force_new": false,
+            "conflicts_with": [
+              "public_network_access"
+            ]
           },
           {
             "name": "queue_encryption_key_type",
@@ -144914,24 +139157,8 @@ func init() {
                 {
                   "name": "key_vault_key_id",
                   "type": "string",
-                  "optional": true,
-                  "computed": true,
-                  "force_new": false,
-                  "exactly_one_of": [
-                    "customer_managed_key.0.managed_hsm_key_id",
-                    "customer_managed_key.0.key_vault_key_id"
-                  ]
-                },
-                {
-                  "name": "managed_hsm_key_id",
-                  "type": "string",
-                  "optional": true,
-                  "computed": true,
-                  "force_new": false,
-                  "exactly_one_of": [
-                    "customer_managed_key.0.managed_hsm_key_id",
-                    "customer_managed_key.0.key_vault_key_id"
-                  ]
+                  "required": true,
+                  "force_new": false
                 },
                 {
                   "name": "user_assigned_identity_id",
@@ -145084,191 +139311,6 @@ func init() {
                   "required": false,
                   "optional": true,
                   "computed": false,
-                  "force_new": false
-                }
-              ]
-            },
-            "nesting_mode": 2,
-            "max_items": 1,
-            "required": false,
-            "optional": true,
-            "computed": true,
-            "force_new": false
-          },
-          {
-            "type_name": "queue_properties",
-            "block": {
-              "block_types": [
-                {
-                  "type_name": "cors_rule",
-                  "block": {
-                    "attributes": [
-                      {
-                        "name": "allowed_headers",
-                        "type": [
-                          "list",
-                          "string"
-                        ],
-                        "required": true,
-                        "force_new": false
-                      },
-                      {
-                        "name": "allowed_methods",
-                        "type": [
-                          "list",
-                          "string"
-                        ],
-                        "required": true,
-                        "force_new": false
-                      },
-                      {
-                        "name": "allowed_origins",
-                        "type": [
-                          "list",
-                          "string"
-                        ],
-                        "required": true,
-                        "force_new": false
-                      },
-                      {
-                        "name": "exposed_headers",
-                        "type": [
-                          "list",
-                          "string"
-                        ],
-                        "required": true,
-                        "force_new": false
-                      },
-                      {
-                        "name": "max_age_in_seconds",
-                        "type": "number",
-                        "required": true,
-                        "force_new": false
-                      }
-                    ]
-                  },
-                  "nesting_mode": 2,
-                  "max_items": 5,
-                  "required": false,
-                  "optional": true,
-                  "computed": false,
-                  "force_new": false
-                },
-                {
-                  "type_name": "hour_metrics",
-                  "block": {
-                    "attributes": [
-                      {
-                        "name": "enabled",
-                        "type": "bool",
-                        "required": true,
-                        "force_new": false
-                      },
-                      {
-                        "name": "include_apis",
-                        "type": "bool",
-                        "optional": true,
-                        "force_new": false
-                      },
-                      {
-                        "name": "retention_policy_days",
-                        "type": "number",
-                        "optional": true,
-                        "force_new": false
-                      },
-                      {
-                        "name": "version",
-                        "type": "string",
-                        "required": true,
-                        "force_new": false
-                      }
-                    ]
-                  },
-                  "nesting_mode": 2,
-                  "max_items": 1,
-                  "required": false,
-                  "optional": true,
-                  "computed": true,
-                  "force_new": false
-                },
-                {
-                  "type_name": "logging",
-                  "block": {
-                    "attributes": [
-                      {
-                        "name": "delete",
-                        "type": "bool",
-                        "required": true,
-                        "force_new": false
-                      },
-                      {
-                        "name": "read",
-                        "type": "bool",
-                        "required": true,
-                        "force_new": false
-                      },
-                      {
-                        "name": "retention_policy_days",
-                        "type": "number",
-                        "optional": true,
-                        "force_new": false
-                      },
-                      {
-                        "name": "version",
-                        "type": "string",
-                        "required": true,
-                        "force_new": false
-                      },
-                      {
-                        "name": "write",
-                        "type": "bool",
-                        "required": true,
-                        "force_new": false
-                      }
-                    ]
-                  },
-                  "nesting_mode": 2,
-                  "max_items": 1,
-                  "required": false,
-                  "optional": true,
-                  "computed": true,
-                  "force_new": false
-                },
-                {
-                  "type_name": "minute_metrics",
-                  "block": {
-                    "attributes": [
-                      {
-                        "name": "enabled",
-                        "type": "bool",
-                        "required": true,
-                        "force_new": false
-                      },
-                      {
-                        "name": "include_apis",
-                        "type": "bool",
-                        "optional": true,
-                        "force_new": false
-                      },
-                      {
-                        "name": "retention_policy_days",
-                        "type": "number",
-                        "optional": true,
-                        "force_new": false
-                      },
-                      {
-                        "name": "version",
-                        "type": "string",
-                        "required": true,
-                        "force_new": false
-                      }
-                    ]
-                  },
-                  "nesting_mode": 2,
-                  "max_items": 1,
-                  "required": false,
-                  "optional": true,
-                  "computed": true,
                   "force_new": false
                 }
               ]
@@ -145483,31 +139525,6 @@ func init() {
             "optional": true,
             "computed": true,
             "force_new": false
-          },
-          {
-            "type_name": "static_website",
-            "block": {
-              "attributes": [
-                {
-                  "name": "error_404_document",
-                  "type": "string",
-                  "optional": true,
-                  "force_new": false
-                },
-                {
-                  "name": "index_document",
-                  "type": "string",
-                  "optional": true,
-                  "force_new": false
-                }
-              ]
-            },
-            "nesting_mode": 2,
-            "max_items": 1,
-            "required": false,
-            "optional": true,
-            "computed": true,
-            "force_new": false
           }
         ]
       }
@@ -145525,70 +139542,10 @@ func init() {
             ]
           },
           {
-            "name": "key_name",
-            "type": "string",
-            "optional": true,
-            "computed": true,
-            "force_new": false
-          },
-          {
-            "name": "key_vault_id",
-            "type": "string",
-            "optional": true,
-            "computed": true,
-            "force_new": false,
-            "exactly_one_of": [
-              "managed_hsm_key_id",
-              "key_vault_id",
-              "key_vault_uri",
-              "key_vault_key_id"
-            ]
-          },
-          {
             "name": "key_vault_key_id",
             "type": "string",
-            "optional": true,
-            "computed": true,
-            "force_new": false,
-            "exactly_one_of": [
-              "managed_hsm_key_id",
-              "key_vault_id",
-              "key_vault_uri",
-              "key_vault_key_id"
-            ]
-          },
-          {
-            "name": "key_vault_uri",
-            "type": "string",
-            "optional": true,
-            "computed": true,
-            "force_new": false,
-            "exactly_one_of": [
-              "managed_hsm_key_id",
-              "key_vault_id",
-              "key_vault_uri",
-              "key_vault_key_id"
-            ]
-          },
-          {
-            "name": "key_version",
-            "type": "string",
-            "optional": true,
-            "computed": true,
+            "required": true,
             "force_new": false
-          },
-          {
-            "name": "managed_hsm_key_id",
-            "type": "string",
-            "optional": true,
-            "computed": true,
-            "force_new": false,
-            "exactly_one_of": [
-              "managed_hsm_key_id",
-              "key_vault_id",
-              "key_vault_uri",
-              "key_vault_key_id"
-            ]
           },
           {
             "name": "storage_account_id",
@@ -146074,6 +140031,206 @@ func init() {
         ]
       }
     },
+    "azurerm_storage_account_table_properties": {
+      "block": {
+        "attributes": [
+          {
+            "name": "storage_account_id",
+            "type": "string",
+            "required": true,
+            "force_new": true
+          }
+        ],
+        "block_types": [
+          {
+            "type_name": "cors_rule",
+            "block": {
+              "attributes": [
+                {
+                  "name": "allowed_headers",
+                  "type": [
+                    "list",
+                    "string"
+                  ],
+                  "required": true,
+                  "force_new": false
+                },
+                {
+                  "name": "allowed_methods",
+                  "type": [
+                    "list",
+                    "string"
+                  ],
+                  "required": true,
+                  "force_new": false
+                },
+                {
+                  "name": "allowed_origins",
+                  "type": [
+                    "list",
+                    "string"
+                  ],
+                  "required": true,
+                  "force_new": false
+                },
+                {
+                  "name": "exposed_headers",
+                  "type": [
+                    "list",
+                    "string"
+                  ],
+                  "required": true,
+                  "force_new": false
+                },
+                {
+                  "name": "max_age_in_seconds",
+                  "type": "number",
+                  "required": true,
+                  "force_new": false
+                }
+              ]
+            },
+            "nesting_mode": 2,
+            "max_items": 5,
+            "required": false,
+            "optional": true,
+            "computed": false,
+            "force_new": false,
+            "at_least_one_of": [
+              "minute_metrics",
+              "hour_metrics",
+              "logging",
+              "cors_rule"
+            ]
+          },
+          {
+            "type_name": "hour_metrics",
+            "block": {
+              "attributes": [
+                {
+                  "name": "include_apis",
+                  "type": "bool",
+                  "optional": true,
+                  "default": false,
+                  "force_new": false
+                },
+                {
+                  "name": "retention_policy_days",
+                  "type": "number",
+                  "optional": true,
+                  "force_new": false
+                },
+                {
+                  "name": "version",
+                  "type": "string",
+                  "required": true,
+                  "force_new": false
+                }
+              ]
+            },
+            "nesting_mode": 2,
+            "max_items": 1,
+            "required": false,
+            "optional": true,
+            "computed": true,
+            "force_new": false,
+            "at_least_one_of": [
+              "minute_metrics",
+              "hour_metrics",
+              "logging",
+              "cors_rule"
+            ]
+          },
+          {
+            "type_name": "logging",
+            "block": {
+              "attributes": [
+                {
+                  "name": "delete",
+                  "type": "bool",
+                  "required": true,
+                  "force_new": false
+                },
+                {
+                  "name": "read",
+                  "type": "bool",
+                  "required": true,
+                  "force_new": false
+                },
+                {
+                  "name": "retention_policy_days",
+                  "type": "number",
+                  "optional": true,
+                  "force_new": false
+                },
+                {
+                  "name": "version",
+                  "type": "string",
+                  "required": true,
+                  "force_new": false
+                },
+                {
+                  "name": "write",
+                  "type": "bool",
+                  "required": true,
+                  "force_new": false
+                }
+              ]
+            },
+            "nesting_mode": 2,
+            "max_items": 1,
+            "required": false,
+            "optional": true,
+            "computed": true,
+            "force_new": false,
+            "at_least_one_of": [
+              "minute_metrics",
+              "hour_metrics",
+              "logging",
+              "cors_rule"
+            ]
+          },
+          {
+            "type_name": "minute_metrics",
+            "block": {
+              "attributes": [
+                {
+                  "name": "include_apis",
+                  "type": "bool",
+                  "optional": true,
+                  "default": false,
+                  "force_new": false
+                },
+                {
+                  "name": "retention_policy_days",
+                  "type": "number",
+                  "optional": true,
+                  "force_new": false
+                },
+                {
+                  "name": "version",
+                  "type": "string",
+                  "required": true,
+                  "force_new": false
+                }
+              ]
+            },
+            "nesting_mode": 2,
+            "max_items": 1,
+            "required": false,
+            "optional": true,
+            "computed": true,
+            "force_new": false,
+            "at_least_one_of": [
+              "minute_metrics",
+              "hour_metrics",
+              "logging",
+              "cors_rule"
+            ]
+          }
+        ]
+      }
+    },
     "azurerm_storage_blob": {
       "block": {
         "attributes": [
@@ -146173,35 +140330,10 @@ func init() {
             ]
           },
           {
-            "name": "storage_account_name",
-            "type": "string",
-            "optional": true,
-            "computed": true,
-            "force_new": true,
-            "conflicts_with": [
-              "storage_container_id"
-            ]
-          },
-          {
             "name": "storage_container_id",
             "type": "string",
-            "optional": true,
-            "computed": true,
-            "force_new": true,
-            "conflicts_with": [
-              "storage_account_name",
-              "storage_container_name"
-            ]
-          },
-          {
-            "name": "storage_container_name",
-            "type": "string",
-            "optional": true,
-            "computed": true,
-            "force_new": true,
-            "conflicts_with": [
-              "storage_container_id"
-            ]
+            "required": true,
+            "force_new": true
           },
           {
             "name": "type",
@@ -146285,6 +140417,12 @@ func init() {
                           "string"
                         ],
                         "required": true,
+                        "force_new": false
+                      },
+                      {
+                        "name": "created_within_days",
+                        "type": "number",
+                        "optional": true,
                         "force_new": false
                       },
                       {
@@ -146403,30 +140541,10 @@ func init() {
             "force_new": true
           },
           {
-            "name": "resource_manager_id",
-            "type": "string",
-            "computed": true,
-            "force_new": false
-          },
-          {
             "name": "storage_account_id",
             "type": "string",
-            "optional": true,
-            "force_new": false,
-            "exactly_one_of": [
-              "storage_account_id",
-              "storage_account_name"
-            ]
-          },
-          {
-            "name": "storage_account_name",
-            "type": "string",
-            "optional": true,
-            "force_new": false,
-            "exactly_one_of": [
-              "storage_account_id",
-              "storage_account_name"
-            ]
+            "required": true,
+            "force_new": true
           },
           {
             "name": "url",
@@ -146641,6 +140759,110 @@ func init() {
             "required": false,
             "optional": true,
             "computed": true,
+            "force_new": false
+          }
+        ]
+      }
+    },
+    "azurerm_storage_discovery_workspace": {
+      "block": {
+        "attributes": [
+          {
+            "name": "description",
+            "type": "string",
+            "optional": true,
+            "force_new": false
+          },
+          {
+            "name": "location",
+            "type": "string",
+            "required": true,
+            "force_new": true
+          },
+          {
+            "name": "name",
+            "type": "string",
+            "required": true,
+            "force_new": true
+          },
+          {
+            "name": "resource_group_name",
+            "type": "string",
+            "required": true,
+            "force_new": true
+          },
+          {
+            "name": "sku",
+            "type": "string",
+            "optional": true,
+            "default": "Standard",
+            "force_new": false
+          },
+          {
+            "name": "tags",
+            "type": [
+              "map",
+              "string"
+            ],
+            "optional": true,
+            "force_new": false
+          },
+          {
+            "name": "workspace_roots",
+            "type": [
+              "set",
+              "string"
+            ],
+            "required": true,
+            "force_new": true
+          }
+        ],
+        "block_types": [
+          {
+            "type_name": "scope",
+            "block": {
+              "attributes": [
+                {
+                  "name": "display_name",
+                  "type": "string",
+                  "required": true,
+                  "force_new": false
+                },
+                {
+                  "name": "resource_types",
+                  "type": [
+                    "set",
+                    "string"
+                  ],
+                  "required": true,
+                  "force_new": false
+                },
+                {
+                  "name": "tag_keys_only",
+                  "type": [
+                    "set",
+                    "string"
+                  ],
+                  "optional": true,
+                  "force_new": false
+                },
+                {
+                  "name": "tags",
+                  "type": [
+                    "map",
+                    "string"
+                  ],
+                  "optional": true,
+                  "force_new": false
+                }
+              ]
+            },
+            "nesting_mode": 2,
+            "min_items": 1,
+            "max_items": 10,
+            "required": true,
+            "optional": false,
+            "computed": false,
             "force_new": false
           }
         ]
@@ -147350,30 +141572,10 @@ func init() {
             "force_new": true
           },
           {
-            "name": "resource_manager_id",
-            "type": "string",
-            "computed": true,
-            "force_new": false
-          },
-          {
             "name": "storage_account_id",
             "type": "string",
-            "optional": true,
-            "force_new": false,
-            "exactly_one_of": [
-              "storage_account_id",
-              "storage_account_name"
-            ]
-          },
-          {
-            "name": "storage_account_name",
-            "type": "string",
-            "optional": true,
-            "force_new": false,
-            "exactly_one_of": [
-              "storage_account_id",
-              "storage_account_name"
-            ]
+            "required": true,
+            "force_new": true
           },
           {
             "name": "url",
@@ -147430,30 +141632,10 @@ func init() {
             "force_new": false
           },
           {
-            "name": "resource_manager_id",
-            "type": "string",
-            "computed": true,
-            "force_new": false
-          },
-          {
             "name": "storage_account_id",
             "type": "string",
-            "optional": true,
-            "force_new": false,
-            "exactly_one_of": [
-              "storage_account_name",
-              "storage_account_id"
-            ]
-          },
-          {
-            "name": "storage_account_name",
-            "type": "string",
-            "optional": true,
-            "force_new": false,
-            "exactly_one_of": [
-              "storage_account_name",
-              "storage_account_id"
-            ]
+            "required": true,
+            "force_new": true
           },
           {
             "name": "url",
@@ -147535,26 +141717,10 @@ func init() {
             "force_new": true
           },
           {
-            "name": "storage_share_id",
-            "type": "string",
-            "optional": true,
-            "computed": true,
-            "force_new": true,
-            "exactly_one_of": [
-              "storage_share_id",
-              "storage_share_url"
-            ]
-          },
-          {
             "name": "storage_share_url",
             "type": "string",
-            "optional": true,
-            "computed": true,
-            "force_new": true,
-            "exactly_one_of": [
-              "storage_share_id",
-              "storage_share_url"
-            ]
+            "required": true,
+            "force_new": true
           }
         ]
       }
@@ -147619,29 +141785,25 @@ func init() {
             "name": "source",
             "type": "string",
             "optional": true,
-            "force_new": true
+            "force_new": true,
+            "conflicts_with": [
+              "source_content"
+            ]
           },
           {
-            "name": "storage_share_id",
+            "name": "source_content",
             "type": "string",
             "optional": true,
-            "computed": true,
             "force_new": true,
-            "exactly_one_of": [
-              "storage_share_id",
-              "storage_share_url"
+            "conflicts_with": [
+              "source"
             ]
           },
           {
             "name": "storage_share_url",
             "type": "string",
-            "optional": true,
-            "computed": true,
-            "force_new": true,
-            "exactly_one_of": [
-              "storage_share_id",
-              "storage_share_url"
-            ]
+            "required": true,
+            "force_new": true
           }
         ]
       }
@@ -147832,22 +141994,8 @@ func init() {
           {
             "name": "storage_account_id",
             "type": "string",
-            "optional": true,
-            "force_new": true,
-            "exactly_one_of": [
-              "storage_account_id",
-              "storage_account_name"
-            ]
-          },
-          {
-            "name": "storage_account_name",
-            "type": "string",
-            "optional": true,
-            "force_new": true,
-            "exactly_one_of": [
-              "storage_account_id",
-              "storage_account_name"
-            ]
+            "required": true,
+            "force_new": true
           }
         ],
         "block_types": [
@@ -149853,6 +144001,30 @@ func init() {
             "force_new": true
           },
           {
+            "name": "network_security_group_id",
+            "type": "string",
+            "computed": true,
+            "force_new": false
+          },
+          {
+            "name": "network_security_group_id_wo",
+            "type": "string",
+            "optional": true,
+            "force_new": false,
+            "required_with": [
+              "network_security_group_id_wo_version"
+            ]
+          },
+          {
+            "name": "network_security_group_id_wo_version",
+            "type": "number",
+            "optional": true,
+            "force_new": false,
+            "required_with": [
+              "network_security_group_id_wo"
+            ]
+          },
+          {
             "name": "private_endpoint_network_policies",
             "type": "string",
             "optional": true,
@@ -149873,16 +144045,31 @@ func init() {
             "force_new": true
           },
           {
-            "name": "service_endpoint_policy_ids",
-            "type": [
-              "set",
-              "string"
-            ],
-            "optional": true,
+            "name": "route_table_id",
+            "type": "string",
+            "computed": true,
             "force_new": false
           },
           {
-            "name": "service_endpoints",
+            "name": "route_table_id_wo",
+            "type": "string",
+            "optional": true,
+            "force_new": false,
+            "required_with": [
+              "route_table_id_wo_version"
+            ]
+          },
+          {
+            "name": "route_table_id_wo_version",
+            "type": "number",
+            "optional": true,
+            "force_new": false,
+            "required_with": [
+              "route_table_id_wo"
+            ]
+          },
+          {
+            "name": "service_endpoint_policy_ids",
             "type": [
               "set",
               "string"
@@ -149990,6 +144177,30 @@ func init() {
               "address_prefixes",
               "ip_address_pool"
             ]
+          },
+          {
+            "type_name": "service_endpoint",
+            "block": {
+              "attributes": [
+                {
+                  "name": "network_identifier",
+                  "type": "string",
+                  "optional": true,
+                  "force_new": false
+                },
+                {
+                  "name": "service",
+                  "type": "string",
+                  "required": true,
+                  "force_new": false
+                }
+              ]
+            },
+            "nesting_mode": 2,
+            "required": false,
+            "optional": true,
+            "computed": false,
+            "force_new": false
           }
         ]
       }
@@ -157872,11 +152083,17 @@ func init() {
                   "private_link_service_network_policies_enabled": "bool",
                   "route_table_id": "string",
                   "security_group": "string",
-                  "service_endpoint_policy_ids": [
-                    "set",
-                    "string"
+                  "service_endpoint": [
+                    "list",
+                    [
+                      "object",
+                      {
+                        "network_identifier": "string",
+                        "service": "string"
+                      }
+                    ]
                   ],
-                  "service_endpoints": [
+                  "service_endpoint_policy_ids": [
                     "set",
                     "string"
                   ]
@@ -158018,11 +152235,8 @@ func init() {
             "name": "bgp_enabled",
             "type": "bool",
             "optional": true,
-            "computed": true,
-            "force_new": false,
-            "conflicts_with": [
-              "enable_bgp"
-            ]
+            "default": false,
+            "force_new": false
           },
           {
             "name": "bgp_route_translation_for_nat_enabled",
@@ -158048,16 +152262,6 @@ func init() {
             "type": "string",
             "optional": true,
             "force_new": true
-          },
-          {
-            "name": "enable_bgp",
-            "type": "bool",
-            "optional": true,
-            "computed": true,
-            "force_new": false,
-            "conflicts_with": [
-              "bgp_enabled"
-            ]
           },
           {
             "name": "generation",
@@ -158665,11 +152869,8 @@ func init() {
             "name": "bgp_enabled",
             "type": "bool",
             "optional": true,
-            "computed": true,
-            "force_new": false,
-            "conflicts_with": [
-              "enable_bgp"
-            ]
+            "default": false,
+            "force_new": false
           },
           {
             "name": "connection_mode",
@@ -158699,16 +152900,6 @@ func init() {
             ],
             "optional": true,
             "force_new": false
-          },
-          {
-            "name": "enable_bgp",
-            "type": "bool",
-            "optional": true,
-            "computed": true,
-            "force_new": false,
-            "conflicts_with": [
-              "bgp_enabled"
-            ]
           },
           {
             "name": "express_route_circuit_id",
@@ -161087,7 +155278,6 @@ func init() {
                   "name": "file_upload_enforcement",
                   "type": "bool",
                   "optional": true,
-                  "computed": true,
                   "force_new": false
                 },
                 {
@@ -162036,6 +156226,13 @@ func init() {
             "type": "bool",
             "optional": true,
             "default": true,
+            "force_new": false
+          },
+          {
+            "name": "end_to_end_tls_encryption_enabled",
+            "type": "bool",
+            "optional": true,
+            "default": false,
             "force_new": false
           },
           {
@@ -164207,6 +158404,13 @@ func init() {
             "force_new": false
           },
           {
+            "name": "end_to_end_tls_encryption_enabled",
+            "type": "bool",
+            "optional": true,
+            "default": false,
+            "force_new": false
+          },
+          {
             "name": "ftp_publish_basic_authentication_enabled",
             "type": "bool",
             "optional": true,
@@ -166293,7 +160497,6 @@ func init() {
             "computed": true,
             "force_new": true,
             "conflicts_with": [
-              "enable_automatic_updates",
               "os_managed_disk_id"
             ]
           },
@@ -166378,17 +160581,6 @@ func init() {
             "type": "string",
             "optional": true,
             "force_new": true
-          },
-          {
-            "name": "enable_automatic_updates",
-            "type": "bool",
-            "optional": true,
-            "computed": true,
-            "force_new": true,
-            "conflicts_with": [
-              "automatic_updates_enabled",
-              "os_managed_disk_id"
-            ]
           },
           {
             "name": "encryption_at_host_enabled",
@@ -166628,7 +160820,6 @@ func init() {
           {
             "name": "vm_agent_platform_updates_enabled",
             "type": "bool",
-            "optional": true,
             "computed": true,
             "force_new": false
           },
@@ -167145,6 +161336,13 @@ func init() {
             "force_new": true
           },
           {
+            "name": "automatic_updates_enabled",
+            "type": "bool",
+            "optional": true,
+            "default": true,
+            "force_new": false
+          },
+          {
             "name": "capacity_reservation_group_id",
             "type": "string",
             "optional": true,
@@ -167179,13 +161377,6 @@ func init() {
             "type": "string",
             "optional": true,
             "force_new": true
-          },
-          {
-            "name": "enable_automatic_updates",
-            "type": "bool",
-            "optional": true,
-            "default": true,
-            "force_new": false
           },
           {
             "name": "encryption_at_host_enabled",
@@ -167483,13 +161674,13 @@ func init() {
             "block": {
               "attributes": [
                 {
-                  "name": "disable_automatic_rollback",
+                  "name": "automatic_os_upgrade_enabled",
                   "type": "bool",
                   "required": true,
                   "force_new": false
                 },
                 {
-                  "name": "enable_automatic_os_upgrade",
+                  "name": "automatic_rollback_enabled",
                   "type": "bool",
                   "required": true,
                   "force_new": false
@@ -167546,6 +161737,20 @@ func init() {
                   "force_new": true
                 },
                 {
+                  "name": "disk_iops_read_write",
+                  "type": "number",
+                  "optional": true,
+                  "computed": true,
+                  "force_new": false
+                },
+                {
+                  "name": "disk_mbps_read_write",
+                  "type": "number",
+                  "optional": true,
+                  "computed": true,
+                  "force_new": false
+                },
+                {
                   "name": "disk_size_gb",
                   "type": "number",
                   "required": true,
@@ -167567,20 +161772,6 @@ func init() {
                   "name": "storage_account_type",
                   "type": "string",
                   "required": true,
-                  "force_new": false
-                },
-                {
-                  "name": "ultra_ssd_disk_iops_read_write",
-                  "type": "number",
-                  "optional": true,
-                  "computed": true,
-                  "force_new": false
-                },
-                {
-                  "name": "ultra_ssd_disk_mbps_read_write",
-                  "type": "number",
-                  "optional": true,
-                  "computed": true,
                   "force_new": false
                 },
                 {
@@ -167786,6 +161977,13 @@ func init() {
             "block": {
               "attributes": [
                 {
+                  "name": "accelerated_networking_enabled",
+                  "type": "bool",
+                  "optional": true,
+                  "default": false,
+                  "force_new": false
+                },
+                {
                   "name": "auxiliary_mode",
                   "type": "string",
                   "optional": true,
@@ -167807,14 +162005,7 @@ func init() {
                   "force_new": false
                 },
                 {
-                  "name": "enable_accelerated_networking",
-                  "type": "bool",
-                  "optional": true,
-                  "default": false,
-                  "force_new": false
-                },
-                {
-                  "name": "enable_ip_forwarding",
+                  "name": "ip_forwarding_enabled",
                   "type": "bool",
                   "optional": true,
                   "default": false,
@@ -168428,6 +162619,13 @@ func init() {
             "force_new": false
           },
           {
+            "name": "end_to_end_tls_encryption_enabled",
+            "type": "bool",
+            "optional": true,
+            "default": false,
+            "force_new": false
+          },
+          {
             "name": "ftp_publish_basic_authentication_enabled",
             "type": "bool",
             "optional": true,
@@ -168557,7 +162755,7 @@ func init() {
             "name": "virtual_network_image_pull_enabled",
             "type": "bool",
             "optional": true,
-            "computed": true,
+            "default": false,
             "force_new": false
           },
           {
@@ -171068,6 +165266,13 @@ func init() {
             "force_new": false
           },
           {
+            "name": "end_to_end_tls_encryption_enabled",
+            "type": "bool",
+            "optional": true,
+            "default": false,
+            "force_new": false
+          },
+          {
             "name": "ftp_publish_basic_authentication_enabled",
             "type": "bool",
             "optional": true,
@@ -171185,7 +165390,7 @@ func init() {
             "name": "virtual_network_image_pull_enabled",
             "type": "bool",
             "optional": true,
-            "computed": true,
+            "default": false,
             "force_new": false
           },
           {
@@ -175438,7 +169643,6 @@ func init() {
                       {
                         "host_name": "string",
                         "key_vault_certificate_id": "string",
-                        "key_vault_id": "string",
                         "negotiate_client_certificate": "bool"
                       }
                     ]
@@ -175450,7 +169654,6 @@ func init() {
                       {
                         "host_name": "string",
                         "key_vault_certificate_id": "string",
-                        "key_vault_id": "string",
                         "negotiate_client_certificate": "bool"
                       }
                     ]
@@ -175462,7 +169665,6 @@ func init() {
                       {
                         "host_name": "string",
                         "key_vault_certificate_id": "string",
-                        "key_vault_id": "string",
                         "negotiate_client_certificate": "bool"
                       }
                     ]
@@ -175475,7 +169677,6 @@ func init() {
                         "default_ssl_binding": "bool",
                         "host_name": "string",
                         "key_vault_certificate_id": "string",
-                        "key_vault_id": "string",
                         "negotiate_client_certificate": "bool"
                       }
                     ]
@@ -175487,7 +169688,6 @@ func init() {
                       {
                         "host_name": "string",
                         "key_vault_certificate_id": "string",
-                        "key_vault_id": "string",
                         "negotiate_client_certificate": "bool"
                       }
                     ]
@@ -176146,6 +170346,12 @@ func init() {
             "force_new": false
           },
           {
+            "name": "description",
+            "type": "string",
+            "computed": true,
+            "force_new": false
+          },
+          {
             "name": "display_name",
             "type": "string",
             "computed": true,
@@ -176479,301 +170685,6 @@ func init() {
             "type": "string",
             "optional": true,
             "default": "",
-            "force_new": false
-          }
-        ]
-      }
-    },
-    "azurerm_app_service": {
-      "block": {
-        "attributes": [
-          {
-            "name": "app_service_plan_id",
-            "type": "string",
-            "computed": true,
-            "force_new": false
-          },
-          {
-            "name": "app_settings",
-            "type": [
-              "map",
-              "string"
-            ],
-            "computed": true,
-            "force_new": false
-          },
-          {
-            "name": "client_affinity_enabled",
-            "type": "bool",
-            "computed": true,
-            "force_new": false
-          },
-          {
-            "name": "client_cert_enabled",
-            "type": "bool",
-            "computed": true,
-            "force_new": false
-          },
-          {
-            "name": "connection_string",
-            "type": [
-              "list",
-              [
-                "object",
-                {
-                  "name": "string",
-                  "type": "string",
-                  "value": "string"
-                }
-              ]
-            ],
-            "computed": true,
-            "force_new": false
-          },
-          {
-            "name": "custom_domain_verification_id",
-            "type": "string",
-            "computed": true,
-            "force_new": false
-          },
-          {
-            "name": "default_site_hostname",
-            "type": "string",
-            "computed": true,
-            "force_new": false
-          },
-          {
-            "name": "enabled",
-            "type": "bool",
-            "computed": true,
-            "force_new": false
-          },
-          {
-            "name": "https_only",
-            "type": "bool",
-            "computed": true,
-            "force_new": false
-          },
-          {
-            "name": "location",
-            "type": "string",
-            "computed": true,
-            "force_new": false
-          },
-          {
-            "name": "name",
-            "type": "string",
-            "required": true,
-            "force_new": false
-          },
-          {
-            "name": "outbound_ip_address_list",
-            "type": [
-              "list",
-              "string"
-            ],
-            "computed": true,
-            "force_new": false
-          },
-          {
-            "name": "outbound_ip_addresses",
-            "type": "string",
-            "computed": true,
-            "force_new": false
-          },
-          {
-            "name": "possible_outbound_ip_address_list",
-            "type": [
-              "list",
-              "string"
-            ],
-            "computed": true,
-            "force_new": false
-          },
-          {
-            "name": "possible_outbound_ip_addresses",
-            "type": "string",
-            "computed": true,
-            "force_new": false
-          },
-          {
-            "name": "resource_group_name",
-            "type": "string",
-            "required": true,
-            "force_new": false
-          },
-          {
-            "name": "site_config",
-            "type": [
-              "list",
-              [
-                "object",
-                {
-                  "acr_use_managed_identity_credentials": "bool",
-                  "acr_user_managed_identity_client_id": "string",
-                  "always_on": "bool",
-                  "app_command_line": "string",
-                  "cors": [
-                    "list",
-                    [
-                      "object",
-                      {
-                        "allowed_origins": [
-                          "set",
-                          "string"
-                        ],
-                        "support_credentials": "bool"
-                      }
-                    ]
-                  ],
-                  "default_documents": [
-                    "list",
-                    "string"
-                  ],
-                  "dotnet_framework_version": "string",
-                  "ftps_state": "string",
-                  "health_check_path": "string",
-                  "http2_enabled": "bool",
-                  "ip_restriction": [
-                    "list",
-                    [
-                      "object",
-                      {
-                        "action": "string",
-                        "headers": [
-                          "list",
-                          [
-                            "object",
-                            {
-                              "x_azure_fdid": [
-                                "set",
-                                "string"
-                              ],
-                              "x_fd_health_probe": [
-                                "set",
-                                "string"
-                              ],
-                              "x_forwarded_for": [
-                                "set",
-                                "string"
-                              ],
-                              "x_forwarded_host": [
-                                "set",
-                                "string"
-                              ]
-                            }
-                          ]
-                        ],
-                        "ip_address": "string",
-                        "name": "string",
-                        "priority": "number",
-                        "service_tag": "string",
-                        "virtual_network_subnet_id": "string"
-                      }
-                    ]
-                  ],
-                  "java_container": "string",
-                  "java_container_version": "string",
-                  "java_version": "string",
-                  "linux_fx_version": "string",
-                  "local_mysql_enabled": "bool",
-                  "managed_pipeline_mode": "string",
-                  "min_tls_version": "string",
-                  "number_of_workers": "number",
-                  "php_version": "string",
-                  "python_version": "string",
-                  "remote_debugging_enabled": "bool",
-                  "remote_debugging_version": "string",
-                  "scm_ip_restriction": [
-                    "list",
-                    [
-                      "object",
-                      {
-                        "action": "string",
-                        "headers": [
-                          "list",
-                          [
-                            "object",
-                            {
-                              "x_azure_fdid": [
-                                "set",
-                                "string"
-                              ],
-                              "x_fd_health_probe": [
-                                "set",
-                                "string"
-                              ],
-                              "x_forwarded_for": [
-                                "set",
-                                "string"
-                              ],
-                              "x_forwarded_host": [
-                                "set",
-                                "string"
-                              ]
-                            }
-                          ]
-                        ],
-                        "ip_address": "string",
-                        "name": "string",
-                        "priority": "number",
-                        "service_tag": "string",
-                        "virtual_network_subnet_id": "string"
-                      }
-                    ]
-                  ],
-                  "scm_type": "string",
-                  "scm_use_main_ip_restriction": "bool",
-                  "use_32_bit_worker_process": "bool",
-                  "vnet_route_all_enabled": "bool",
-                  "websockets_enabled": "bool",
-                  "windows_fx_version": "string"
-                }
-              ]
-            ],
-            "computed": true,
-            "force_new": false
-          },
-          {
-            "name": "site_credential",
-            "type": [
-              "list",
-              [
-                "object",
-                {
-                  "password": "string",
-                  "username": "string"
-                }
-              ]
-            ],
-            "computed": true,
-            "force_new": false
-          },
-          {
-            "name": "source_control",
-            "type": [
-              "list",
-              [
-                "object",
-                {
-                  "branch": "string",
-                  "manual_integration": "bool",
-                  "repo_url": "string",
-                  "rollback_enabled": "bool",
-                  "use_mercurial": "bool"
-                }
-              ]
-            ],
-            "computed": true,
-            "force_new": false
-          },
-          {
-            "name": "tags",
-            "type": [
-              "map",
-              "string"
-            ],
-            "computed": true,
             "force_new": false
           }
         ]
@@ -177154,121 +171065,9 @@ func init() {
         ]
       }
     },
-    "azurerm_app_service_plan": {
-      "block": {
-        "attributes": [
-          {
-            "name": "app_service_environment_id",
-            "type": "string",
-            "computed": true,
-            "force_new": false
-          },
-          {
-            "name": "is_xenon",
-            "type": "bool",
-            "computed": true,
-            "force_new": false
-          },
-          {
-            "name": "kind",
-            "type": "string",
-            "computed": true,
-            "force_new": false
-          },
-          {
-            "name": "location",
-            "type": "string",
-            "computed": true,
-            "force_new": false
-          },
-          {
-            "name": "maximum_elastic_worker_count",
-            "type": "number",
-            "computed": true,
-            "force_new": false
-          },
-          {
-            "name": "maximum_number_of_workers",
-            "type": "number",
-            "computed": true,
-            "force_new": false
-          },
-          {
-            "name": "name",
-            "type": "string",
-            "required": true,
-            "force_new": false
-          },
-          {
-            "name": "per_site_scaling",
-            "type": "bool",
-            "computed": true,
-            "force_new": false
-          },
-          {
-            "name": "reserved",
-            "type": "bool",
-            "computed": true,
-            "force_new": false
-          },
-          {
-            "name": "resource_group_name",
-            "type": "string",
-            "required": true,
-            "force_new": false
-          },
-          {
-            "name": "sku",
-            "type": [
-              "list",
-              [
-                "object",
-                {
-                  "capacity": "number",
-                  "size": "string",
-                  "tier": "string"
-                }
-              ]
-            ],
-            "computed": true,
-            "force_new": false
-          },
-          {
-            "name": "tags",
-            "type": [
-              "map",
-              "string"
-            ],
-            "computed": true,
-            "force_new": false
-          },
-          {
-            "name": "zone_redundant",
-            "type": "bool",
-            "computed": true,
-            "force_new": false
-          }
-        ]
-      }
-    },
     "azurerm_application_gateway": {
       "block": {
         "attributes": [
-          {
-            "name": "authentication_certificate",
-            "type": [
-              "list",
-              [
-                "object",
-                {
-                  "id": "string",
-                  "name": "string"
-                }
-              ]
-            ],
-            "computed": true,
-            "force_new": false
-          },
           {
             "name": "autoscale_configuration",
             "type": [
@@ -177341,16 +171140,6 @@ func init() {
                 "object",
                 {
                   "affinity_cookie_name": "string",
-                  "authentication_certificate": [
-                    "list",
-                    [
-                      "object",
-                      {
-                        "id": "string",
-                        "name": "string"
-                      }
-                    ]
-                  ],
                   "certificate_chain_validation_enabled": "bool",
                   "connection_draining": [
                     "list",
@@ -177888,6 +171677,7 @@ func init() {
               [
                 "object",
                 {
+                  "client_authentication_mode": "string",
                   "id": "string",
                   "name": "string",
                   "ssl_policy": [
@@ -178580,9 +172370,27 @@ func init() {
             "force_new": false
           },
           {
+            "name": "open_enclave_policy_base64",
+            "type": "string",
+            "computed": true,
+            "force_new": false
+          },
+          {
             "name": "resource_group_name",
             "type": "string",
             "required": true,
+            "force_new": false
+          },
+          {
+            "name": "sev_snp_policy_base64",
+            "type": "string",
+            "computed": true,
+            "force_new": false
+          },
+          {
+            "name": "sgx_enclave_policy_base64",
+            "type": "string",
+            "computed": true,
             "force_new": false
           },
           {
@@ -178591,6 +172399,12 @@ func init() {
               "map",
               "string"
             ],
+            "computed": true,
+            "force_new": false
+          },
+          {
+            "name": "tpm_policy_base64",
+            "type": "string",
             "computed": true,
             "force_new": false
           },
@@ -178606,6 +172420,41 @@ func init() {
     "azurerm_automation_account": {
       "block": {
         "attributes": [
+          {
+            "name": "dsc_primary_access_key",
+            "type": "string",
+            "computed": true,
+            "sensitive": true,
+            "force_new": false
+          },
+          {
+            "name": "dsc_secondary_access_key",
+            "type": "string",
+            "computed": true,
+            "sensitive": true,
+            "force_new": false
+          },
+          {
+            "name": "dsc_server_endpoint",
+            "type": "string",
+            "computed": true,
+            "force_new": false
+          },
+          {
+            "name": "encryption",
+            "type": [
+              "list",
+              [
+                "object",
+                {
+                  "key_vault_key_id": "string",
+                  "user_assigned_identity_id": "string"
+                }
+              ]
+            ],
+            "computed": true,
+            "force_new": false
+          },
           {
             "name": "endpoint",
             "type": "string",
@@ -178639,6 +172488,18 @@ func init() {
             "force_new": false
           },
           {
+            "name": "local_authentication_enabled",
+            "type": "bool",
+            "computed": true,
+            "force_new": false
+          },
+          {
+            "name": "location",
+            "type": "string",
+            "computed": true,
+            "force_new": false
+          },
+          {
             "name": "name",
             "type": "string",
             "required": true,
@@ -178666,6 +172527,12 @@ func init() {
             "force_new": false
           },
           {
+            "name": "public_network_access_enabled",
+            "type": "bool",
+            "computed": true,
+            "force_new": false
+          },
+          {
             "name": "resource_group_name",
             "type": "string",
             "required": true,
@@ -178674,6 +172541,21 @@ func init() {
           {
             "name": "secondary_key",
             "type": "string",
+            "computed": true,
+            "force_new": false
+          },
+          {
+            "name": "sku_name",
+            "type": "string",
+            "computed": true,
+            "force_new": false
+          },
+          {
+            "name": "tags",
+            "type": [
+              "map",
+              "string"
+            ],
             "computed": true,
             "force_new": false
           }
@@ -179456,54 +173338,6 @@ func init() {
         ]
       }
     },
-    "azurerm_batch_certificate": {
-      "block": {
-        "attributes": [
-          {
-            "name": "account_name",
-            "type": "string",
-            "required": true,
-            "force_new": false
-          },
-          {
-            "name": "format",
-            "type": "string",
-            "computed": true,
-            "force_new": false
-          },
-          {
-            "name": "name",
-            "type": "string",
-            "required": true,
-            "force_new": false
-          },
-          {
-            "name": "public_data",
-            "type": "string",
-            "computed": true,
-            "force_new": false
-          },
-          {
-            "name": "resource_group_name",
-            "type": "string",
-            "required": true,
-            "force_new": false
-          },
-          {
-            "name": "thumbprint",
-            "type": "string",
-            "computed": true,
-            "force_new": false
-          },
-          {
-            "name": "thumbprint_algorithm",
-            "type": "string",
-            "computed": true,
-            "force_new": false
-          }
-        ]
-      }
-    },
     "azurerm_batch_pool": {
       "block": {
         "attributes": [
@@ -179522,26 +173356,6 @@ func init() {
                 {
                   "evaluation_interval": "string",
                   "formula": "string"
-                }
-              ]
-            ],
-            "computed": true,
-            "force_new": false
-          },
-          {
-            "name": "certificate",
-            "type": [
-              "list",
-              [
-                "object",
-                {
-                  "id": "string",
-                  "store_location": "string",
-                  "store_name": "string",
-                  "visibility": [
-                    "set",
-                    "string"
-                  ]
                 }
               ]
             ],
@@ -180178,6 +173992,439 @@ func init() {
         ]
       }
     },
+    "azurerm_cdn_frontdoor_batch_rule_set": {
+      "block": {
+        "attributes": [
+          {
+            "name": "cdn_frontdoor_profile_id",
+            "type": "string",
+            "computed": true,
+            "force_new": false
+          },
+          {
+            "name": "name",
+            "type": "string",
+            "required": true,
+            "force_new": false
+          },
+          {
+            "name": "profile_name",
+            "type": "string",
+            "required": true,
+            "force_new": false
+          },
+          {
+            "name": "resource_group_name",
+            "type": "string",
+            "required": true,
+            "force_new": false
+          },
+          {
+            "name": "rules",
+            "type": [
+              "list",
+              [
+                "object",
+                {
+                  "actions": [
+                    "list",
+                    [
+                      "object",
+                      {
+                        "modify_request_header": [
+                          "list",
+                          [
+                            "object",
+                            {
+                              "header_name": "string",
+                              "header_value": "string",
+                              "operator": "string"
+                            }
+                          ]
+                        ],
+                        "modify_response_header": [
+                          "list",
+                          [
+                            "object",
+                            {
+                              "header_name": "string",
+                              "header_value": "string",
+                              "operator": "string"
+                            }
+                          ]
+                        ],
+                        "route_configuration_override": [
+                          "list",
+                          [
+                            "object",
+                            {
+                              "caching": [
+                                "list",
+                                [
+                                  "object",
+                                  {
+                                    "behaviour": "string",
+                                    "compression_enabled": "bool",
+                                    "duration": "string",
+                                    "query_string_behaviour": "string",
+                                    "query_string_parameters": [
+                                      "list",
+                                      "string"
+                                    ]
+                                  }
+                                ]
+                              ],
+                              "origin_group": [
+                                "list",
+                                [
+                                  "object",
+                                  {
+                                    "cdn_frontdoor_origin_group_id": "string",
+                                    "forwarding_protocol": "string"
+                                  }
+                                ]
+                              ]
+                            }
+                          ]
+                        ],
+                        "url_redirect": [
+                          "list",
+                          [
+                            "object",
+                            {
+                              "destination_fragment": "string",
+                              "destination_host_name": "string",
+                              "destination_path": "string",
+                              "query_string": "string",
+                              "redirect_protocol": "string",
+                              "redirect_type": "string"
+                            }
+                          ]
+                        ],
+                        "url_rewrite": [
+                          "list",
+                          [
+                            "object",
+                            {
+                              "destination_path": "string",
+                              "preserve_unmatched_path_enabled": "bool",
+                              "source_pattern": "string"
+                            }
+                          ]
+                        ]
+                      }
+                    ]
+                  ],
+                  "behaviour_on_match": "string",
+                  "conditions": [
+                    "list",
+                    [
+                      "object",
+                      {
+                        "client_port": [
+                          "list",
+                          [
+                            "object",
+                            {
+                              "operator": "string",
+                              "values": [
+                                "list",
+                                "string"
+                              ]
+                            }
+                          ]
+                        ],
+                        "device_type": [
+                          "list",
+                          [
+                            "object",
+                            {
+                              "operator": "string",
+                              "values": [
+                                "list",
+                                "string"
+                              ]
+                            }
+                          ]
+                        ],
+                        "host_name": [
+                          "list",
+                          [
+                            "object",
+                            {
+                              "operator": "string",
+                              "transforms": [
+                                "set",
+                                "string"
+                              ],
+                              "values": [
+                                "list",
+                                "string"
+                              ]
+                            }
+                          ]
+                        ],
+                        "http_version": [
+                          "list",
+                          [
+                            "object",
+                            {
+                              "operator": "string",
+                              "values": [
+                                "set",
+                                "string"
+                              ]
+                            }
+                          ]
+                        ],
+                        "post_argument": [
+                          "list",
+                          [
+                            "object",
+                            {
+                              "name": "string",
+                              "operator": "string",
+                              "transforms": [
+                                "set",
+                                "string"
+                              ],
+                              "values": [
+                                "list",
+                                "string"
+                              ]
+                            }
+                          ]
+                        ],
+                        "query_string": [
+                          "list",
+                          [
+                            "object",
+                            {
+                              "operator": "string",
+                              "transforms": [
+                                "set",
+                                "string"
+                              ],
+                              "values": [
+                                "list",
+                                "string"
+                              ]
+                            }
+                          ]
+                        ],
+                        "remote_address": [
+                          "list",
+                          [
+                            "object",
+                            {
+                              "operator": "string",
+                              "values": [
+                                "list",
+                                "string"
+                              ]
+                            }
+                          ]
+                        ],
+                        "request_body": [
+                          "list",
+                          [
+                            "object",
+                            {
+                              "operator": "string",
+                              "transforms": [
+                                "set",
+                                "string"
+                              ],
+                              "values": [
+                                "list",
+                                "string"
+                              ]
+                            }
+                          ]
+                        ],
+                        "request_cookies": [
+                          "list",
+                          [
+                            "object",
+                            {
+                              "name": "string",
+                              "operator": "string",
+                              "transforms": [
+                                "set",
+                                "string"
+                              ],
+                              "values": [
+                                "list",
+                                "string"
+                              ]
+                            }
+                          ]
+                        ],
+                        "request_file_extension": [
+                          "list",
+                          [
+                            "object",
+                            {
+                              "operator": "string",
+                              "transforms": [
+                                "set",
+                                "string"
+                              ],
+                              "values": [
+                                "list",
+                                "string"
+                              ]
+                            }
+                          ]
+                        ],
+                        "request_filename": [
+                          "list",
+                          [
+                            "object",
+                            {
+                              "operator": "string",
+                              "transforms": [
+                                "set",
+                                "string"
+                              ],
+                              "values": [
+                                "list",
+                                "string"
+                              ]
+                            }
+                          ]
+                        ],
+                        "request_header": [
+                          "list",
+                          [
+                            "object",
+                            {
+                              "name": "string",
+                              "operator": "string",
+                              "transforms": [
+                                "set",
+                                "string"
+                              ],
+                              "values": [
+                                "list",
+                                "string"
+                              ]
+                            }
+                          ]
+                        ],
+                        "request_method": [
+                          "list",
+                          [
+                            "object",
+                            {
+                              "operator": "string",
+                              "values": [
+                                "set",
+                                "string"
+                              ]
+                            }
+                          ]
+                        ],
+                        "request_path": [
+                          "list",
+                          [
+                            "object",
+                            {
+                              "operator": "string",
+                              "transforms": [
+                                "set",
+                                "string"
+                              ],
+                              "values": [
+                                "list",
+                                "string"
+                              ]
+                            }
+                          ]
+                        ],
+                        "request_scheme": [
+                          "list",
+                          [
+                            "object",
+                            {
+                              "operator": "string",
+                              "values": [
+                                "list",
+                                "string"
+                              ]
+                            }
+                          ]
+                        ],
+                        "request_url": [
+                          "list",
+                          [
+                            "object",
+                            {
+                              "operator": "string",
+                              "transforms": [
+                                "set",
+                                "string"
+                              ],
+                              "values": [
+                                "list",
+                                "string"
+                              ]
+                            }
+                          ]
+                        ],
+                        "server_port": [
+                          "list",
+                          [
+                            "object",
+                            {
+                              "operator": "string",
+                              "values": [
+                                "set",
+                                "string"
+                              ]
+                            }
+                          ]
+                        ],
+                        "socket_address": [
+                          "list",
+                          [
+                            "object",
+                            {
+                              "operator": "string",
+                              "values": [
+                                "list",
+                                "string"
+                              ]
+                            }
+                          ]
+                        ],
+                        "ssl_protocol": [
+                          "list",
+                          [
+                            "object",
+                            {
+                              "operator": "string",
+                              "values": [
+                                "set",
+                                "string"
+                              ]
+                            }
+                          ]
+                        ]
+                      }
+                    ]
+                  ],
+                  "name": "string",
+                  "order": "number"
+                }
+              ]
+            ],
+            "computed": true,
+            "force_new": false
+          }
+        ]
+      }
+    },
     "azurerm_cdn_frontdoor_custom_domain": {
       "block": {
         "attributes": [
@@ -180257,7 +174504,6 @@ func init() {
                       }
                     ]
                   ],
-                  "minimum_tls_version": "string",
                   "minimum_version": "string"
                 }
               ]
@@ -181860,7 +176106,6 @@ func init() {
                               "interval_seconds": "number",
                               "path": "string",
                               "port": "number",
-                              "termination_grace_period_seconds": "number",
                               "timeout": "number",
                               "transport": "string"
                             }
@@ -181916,7 +176161,6 @@ func init() {
                               "interval_seconds": "number",
                               "path": "string",
                               "port": "number",
-                              "termination_grace_period_seconds": "number",
                               "timeout": "number",
                               "transport": "string"
                             }
@@ -182611,7 +176855,10 @@ func init() {
           },
           {
             "name": "ip_range_filter",
-            "type": "string",
+            "type": [
+              "list",
+              "string"
+            ],
             "computed": true,
             "force_new": false
           },
@@ -186393,12 +180640,6 @@ func init() {
             "force_new": false
           },
           {
-            "name": "metric_arm_resource_id",
-            "type": "string",
-            "computed": true,
-            "force_new": false
-          },
-          {
             "name": "metric_resource_id",
             "type": "string",
             "computed": true,
@@ -186414,12 +180655,6 @@ func init() {
             "name": "resource_group_name",
             "type": "string",
             "required": true,
-            "force_new": false
-          },
-          {
-            "name": "source_arm_resource_id",
-            "type": "string",
-            "computed": true,
             "force_new": false
           },
           {
@@ -187033,6 +181268,64 @@ func init() {
             "force_new": false
           },
           {
+            "name": "ipv6",
+            "type": [
+              "list",
+              [
+                "object",
+                {
+                  "enabled": "bool",
+                  "microsoft_peering": [
+                    "list",
+                    [
+                      "object",
+                      {
+                        "advertised_communities": [
+                          "list",
+                          "string"
+                        ],
+                        "advertised_public_prefixes": [
+                          "list",
+                          "string"
+                        ],
+                        "customer_asn": "number",
+                        "routing_registry_name": "string"
+                      }
+                    ]
+                  ],
+                  "primary_peer_address_prefix": "string",
+                  "route_filter_id": "string",
+                  "secondary_peer_address_prefix": "string"
+                }
+              ]
+            ],
+            "computed": true,
+            "force_new": false
+          },
+          {
+            "name": "microsoft_peering_config",
+            "type": [
+              "list",
+              [
+                "object",
+                {
+                  "advertised_communities": [
+                    "list",
+                    "string"
+                  ],
+                  "advertised_public_prefixes": [
+                    "list",
+                    "string"
+                  ],
+                  "customer_asn": "number",
+                  "routing_registry_name": "string"
+                }
+              ]
+            ],
+            "computed": true,
+            "force_new": false
+          },
+          {
             "name": "peer_asn",
             "type": "number",
             "computed": true,
@@ -187431,285 +181724,6 @@ func init() {
             "name": "threat_intelligence_mode",
             "type": "string",
             "computed": true,
-            "force_new": false
-          }
-        ]
-      }
-    },
-    "azurerm_function_app": {
-      "block": {
-        "attributes": [
-          {
-            "name": "app_service_plan_id",
-            "type": "string",
-            "computed": true,
-            "force_new": false
-          },
-          {
-            "name": "app_settings",
-            "type": [
-              "map",
-              "string"
-            ],
-            "computed": true,
-            "force_new": false
-          },
-          {
-            "name": "client_cert_mode",
-            "type": "string",
-            "computed": true,
-            "force_new": false
-          },
-          {
-            "name": "connection_string",
-            "type": [
-              "list",
-              [
-                "object",
-                {
-                  "name": "string",
-                  "type": "string",
-                  "value": "string"
-                }
-              ]
-            ],
-            "computed": true,
-            "force_new": false
-          },
-          {
-            "name": "custom_domain_verification_id",
-            "type": "string",
-            "computed": true,
-            "force_new": false
-          },
-          {
-            "name": "default_hostname",
-            "type": "string",
-            "computed": true,
-            "force_new": false
-          },
-          {
-            "name": "enabled",
-            "type": "bool",
-            "computed": true,
-            "force_new": false
-          },
-          {
-            "name": "identity",
-            "type": [
-              "list",
-              [
-                "object",
-                {
-                  "identity_ids": [
-                    "list",
-                    "string"
-                  ],
-                  "principal_id": "string",
-                  "tenant_id": "string",
-                  "type": "string"
-                }
-              ]
-            ],
-            "computed": true,
-            "force_new": false
-          },
-          {
-            "name": "location",
-            "type": "string",
-            "computed": true,
-            "force_new": false
-          },
-          {
-            "name": "name",
-            "type": "string",
-            "required": true,
-            "force_new": false
-          },
-          {
-            "name": "os_type",
-            "type": "string",
-            "computed": true,
-            "force_new": false
-          },
-          {
-            "name": "outbound_ip_addresses",
-            "type": "string",
-            "computed": true,
-            "force_new": false
-          },
-          {
-            "name": "possible_outbound_ip_addresses",
-            "type": "string",
-            "computed": true,
-            "force_new": false
-          },
-          {
-            "name": "resource_group_name",
-            "type": "string",
-            "required": true,
-            "force_new": false
-          },
-          {
-            "name": "site_config",
-            "type": [
-              "list",
-              [
-                "object",
-                {
-                  "always_on": "bool",
-                  "app_scale_limit": "number",
-                  "auto_swap_slot_name": "string",
-                  "cors": [
-                    "list",
-                    [
-                      "object",
-                      {
-                        "allowed_origins": [
-                          "set",
-                          "string"
-                        ],
-                        "support_credentials": "bool"
-                      }
-                    ]
-                  ],
-                  "dotnet_framework_version": "string",
-                  "elastic_instance_minimum": "number",
-                  "ftps_state": "string",
-                  "health_check_path": "string",
-                  "http2_enabled": "bool",
-                  "ip_restriction": [
-                    "list",
-                    [
-                      "object",
-                      {
-                        "action": "string",
-                        "headers": [
-                          "list",
-                          [
-                            "object",
-                            {
-                              "x_azure_fdid": [
-                                "set",
-                                "string"
-                              ],
-                              "x_fd_health_probe": [
-                                "set",
-                                "string"
-                              ],
-                              "x_forwarded_for": [
-                                "set",
-                                "string"
-                              ],
-                              "x_forwarded_host": [
-                                "set",
-                                "string"
-                              ]
-                            }
-                          ]
-                        ],
-                        "ip_address": "string",
-                        "name": "string",
-                        "priority": "number",
-                        "service_tag": "string",
-                        "virtual_network_subnet_id": "string"
-                      }
-                    ]
-                  ],
-                  "java_version": "string",
-                  "linux_fx_version": "string",
-                  "min_tls_version": "string",
-                  "pre_warmed_instance_count": "number",
-                  "runtime_scale_monitoring_enabled": "bool",
-                  "scm_ip_restriction": [
-                    "list",
-                    [
-                      "object",
-                      {
-                        "action": "string",
-                        "headers": [
-                          "list",
-                          [
-                            "object",
-                            {
-                              "x_azure_fdid": [
-                                "set",
-                                "string"
-                              ],
-                              "x_fd_health_probe": [
-                                "set",
-                                "string"
-                              ],
-                              "x_forwarded_for": [
-                                "set",
-                                "string"
-                              ],
-                              "x_forwarded_host": [
-                                "set",
-                                "string"
-                              ]
-                            }
-                          ]
-                        ],
-                        "ip_address": "string",
-                        "name": "string",
-                        "priority": "number",
-                        "service_tag": "string",
-                        "virtual_network_subnet_id": "string"
-                      }
-                    ]
-                  ],
-                  "scm_type": "string",
-                  "scm_use_main_ip_restriction": "bool",
-                  "use_32_bit_worker_process": "bool",
-                  "vnet_route_all_enabled": "bool",
-                  "websockets_enabled": "bool"
-                }
-              ]
-            ],
-            "computed": true,
-            "force_new": false
-          },
-          {
-            "name": "site_credential",
-            "type": [
-              "list",
-              [
-                "object",
-                {
-                  "password": "string",
-                  "username": "string"
-                }
-              ]
-            ],
-            "computed": true,
-            "force_new": false
-          },
-          {
-            "name": "source_control",
-            "type": [
-              "list",
-              [
-                "object",
-                {
-                  "branch": "string",
-                  "manual_integration": "bool",
-                  "repo_url": "string",
-                  "rollback_enabled": "bool",
-                  "use_mercurial": "bool"
-                }
-              ]
-            ],
-            "computed": true,
-            "force_new": false
-          },
-          {
-            "name": "tags",
-            "type": [
-              "map",
-              "string"
-            ],
-            "optional": true,
             "force_new": false
           }
         ]
@@ -188803,6 +182817,24 @@ func init() {
             "force_new": false
           },
           {
+            "name": "firewall_ids",
+            "type": [
+              "list",
+              "string"
+            ],
+            "computed": true,
+            "force_new": false
+          },
+          {
+            "name": "firewall_policy_ids",
+            "type": [
+              "list",
+              "string"
+            ],
+            "computed": true,
+            "force_new": false
+          },
+          {
             "name": "location",
             "type": "string",
             "computed": true,
@@ -188915,12 +182947,6 @@ func init() {
                 }
               ]
             ],
-            "computed": true,
-            "force_new": false
-          },
-          {
-            "name": "enable_rbac_authorization",
-            "type": "bool",
             "computed": true,
             "force_new": false
           },
@@ -189945,6 +183971,261 @@ func init() {
         ]
       }
     },
+    "azurerm_kubernetes_automatic_cluster": {
+      "block": {
+        "attributes": [
+          {
+            "name": "api_server_access",
+            "type": [
+              "list",
+              [
+                "object",
+                {
+                  "authorized_ip_ranges": [
+                    "list",
+                    "string"
+                  ],
+                  "subnet_id": "string"
+                }
+              ]
+            ],
+            "computed": true,
+            "force_new": false
+          },
+          {
+            "name": "current_kubernetes_version",
+            "type": "string",
+            "computed": true,
+            "force_new": false
+          },
+          {
+            "name": "dns_prefix",
+            "type": "string",
+            "computed": true,
+            "force_new": false
+          },
+          {
+            "name": "fully_qualified_domain_name",
+            "type": "string",
+            "computed": true,
+            "force_new": false
+          },
+          {
+            "name": "hosted_system",
+            "type": [
+              "list",
+              [
+                "object",
+                {
+                  "node_subnet_id": "string",
+                  "system_node_subnet_id": "string"
+                }
+              ]
+            ],
+            "computed": true,
+            "force_new": false
+          },
+          {
+            "name": "identity",
+            "type": [
+              "list",
+              [
+                "object",
+                {
+                  "identity_ids": [
+                    "list",
+                    "string"
+                  ],
+                  "principal_id": "string",
+                  "tenant_id": "string",
+                  "type": "string"
+                }
+              ]
+            ],
+            "computed": true,
+            "force_new": false
+          },
+          {
+            "name": "kube_config",
+            "type": [
+              "list",
+              [
+                "object",
+                {
+                  "client_certificate": "string",
+                  "client_key": "string",
+                  "cluster_ca_certificate": "string",
+                  "host": "string",
+                  "password": "string",
+                  "username": "string"
+                }
+              ]
+            ],
+            "computed": true,
+            "sensitive": true,
+            "force_new": false
+          },
+          {
+            "name": "kube_config_raw",
+            "type": "string",
+            "computed": true,
+            "sensitive": true,
+            "force_new": false
+          },
+          {
+            "name": "kubelet_identity",
+            "type": [
+              "list",
+              [
+                "object",
+                {
+                  "client_id": "string",
+                  "object_id": "string",
+                  "user_assigned_identity_id": "string"
+                }
+              ]
+            ],
+            "computed": true,
+            "force_new": false
+          },
+          {
+            "name": "kubernetes_version",
+            "type": "string",
+            "computed": true,
+            "force_new": false
+          },
+          {
+            "name": "location",
+            "type": "string",
+            "computed": true,
+            "force_new": false
+          },
+          {
+            "name": "name",
+            "type": "string",
+            "required": true,
+            "force_new": false
+          },
+          {
+            "name": "node_resource_group",
+            "type": "string",
+            "computed": true,
+            "force_new": false
+          },
+          {
+            "name": "node_resource_group_id",
+            "type": "string",
+            "computed": true,
+            "force_new": false
+          },
+          {
+            "name": "portal_fully_qualified_domain_name",
+            "type": "string",
+            "computed": true,
+            "force_new": false
+          },
+          {
+            "name": "private_cluster",
+            "type": [
+              "list",
+              [
+                "object",
+                {
+                  "private_dns_zone_id": "string",
+                  "public_fully_qualified_domain_name_enabled": "bool"
+                }
+              ]
+            ],
+            "computed": true,
+            "force_new": false
+          },
+          {
+            "name": "private_fully_qualified_domain_name",
+            "type": "string",
+            "computed": true,
+            "force_new": false
+          },
+          {
+            "name": "resource_group_name",
+            "type": "string",
+            "required": true,
+            "force_new": false
+          },
+          {
+            "name": "service_mesh",
+            "type": [
+              "list",
+              [
+                "object",
+                {
+                  "certificate_authority": [
+                    "list",
+                    [
+                      "object",
+                      {
+                        "certificate_chain_object_name": "string",
+                        "certificate_object_name": "string",
+                        "key_object_name": "string",
+                        "key_vault_id": "string",
+                        "root_certificate_object_name": "string"
+                      }
+                    ]
+                  ],
+                  "external_ingress_gateway_enabled": "bool",
+                  "internal_ingress_gateway_enabled": "bool",
+                  "proxy_redirect_mechanism": "string",
+                  "revisions": [
+                    "list",
+                    "string"
+                  ]
+                }
+              ]
+            ],
+            "computed": true,
+            "force_new": false
+          },
+          {
+            "name": "tags",
+            "type": [
+              "map",
+              "string"
+            ],
+            "computed": true,
+            "force_new": false
+          },
+          {
+            "name": "web_app_routing_ingress",
+            "type": [
+              "list",
+              [
+                "object",
+                {
+                  "default_nginx_controller": "string",
+                  "dns_zone_ids": [
+                    "list",
+                    "string"
+                  ],
+                  "istio_enabled": "bool",
+                  "web_app_routing_identity": [
+                    "list",
+                    [
+                      "object",
+                      {
+                        "client_id": "string",
+                        "object_id": "string",
+                        "user_assigned_identity_id": "string"
+                      }
+                    ]
+                  ]
+                }
+              ]
+            ],
+            "computed": true,
+            "force_new": false
+          }
+        ]
+      }
+    },
     "azurerm_kubernetes_cluster": {
       "block": {
         "attributes": [
@@ -190382,7 +184663,8 @@ func init() {
                         "user_assigned_identity_id": "string"
                       }
                     ]
-                  ]
+                  ],
+                  "retina_flow_logs_enabled": "bool"
                 }
               ]
             ],
@@ -191112,12 +185394,6 @@ func init() {
             "force_new": false
           },
           {
-            "name": "enable_tcp_reset",
-            "type": "bool",
-            "computed": true,
-            "force_new": false
-          },
-          {
             "name": "frontend_ip_configuration",
             "type": [
               "list",
@@ -191182,18 +185458,6 @@ func init() {
           },
           {
             "name": "disable_outbound_snat",
-            "type": "bool",
-            "computed": true,
-            "force_new": false
-          },
-          {
-            "name": "enable_floating_ip",
-            "type": "bool",
-            "computed": true,
-            "force_new": false
-          },
-          {
-            "name": "enable_tcp_reset",
             "type": "bool",
             "computed": true,
             "force_new": false
@@ -192733,8 +186997,7 @@ func init() {
                         "java_version": "string",
                         "node_version": "string",
                         "php_version": "string",
-                        "python_version": "string",
-                        "ruby_version": "string"
+                        "python_version": "string"
                       }
                     ]
                   ],
@@ -193014,6 +187277,12 @@ func init() {
             "force_new": false
           },
           {
+            "name": "virtual_network_image_pull_enabled",
+            "type": "bool",
+            "computed": true,
+            "force_new": false
+          },
+          {
             "name": "virtual_network_subnet_id",
             "type": "string",
             "computed": true,
@@ -193226,6 +187495,18 @@ func init() {
           {
             "name": "daily_quota_gb",
             "type": "number",
+            "computed": true,
+            "force_new": false
+          },
+          {
+            "name": "internet_ingestion_access_type",
+            "type": "string",
+            "computed": true,
+            "force_new": false
+          },
+          {
+            "name": "internet_query_access_type",
+            "type": "string",
             "computed": true,
             "force_new": false
           },
@@ -193586,7 +187867,6 @@ func init() {
                   "linux_fx_version": "string",
                   "min_tls_version": "string",
                   "pre_warmed_instance_count": "number",
-                  "public_network_access_enabled": "bool",
                   "runtime_scale_monitoring_enabled": "bool",
                   "scm_ip_restriction": [
                     "list",
@@ -193669,6 +187949,12 @@ func init() {
           },
           {
             "name": "storage_account_share_name",
+            "type": "string",
+            "computed": true,
+            "force_new": false
+          },
+          {
+            "name": "storage_key_vault_secret_id",
             "type": "string",
             "computed": true,
             "force_new": false
@@ -195727,6 +190013,18 @@ func init() {
             "force_new": false
           },
           {
+            "name": "logs_ingestion_endpoint",
+            "type": "string",
+            "computed": true,
+            "force_new": false
+          },
+          {
+            "name": "metrics_ingestion_endpoint",
+            "type": "string",
+            "computed": true,
+            "force_new": false
+          },
+          {
             "name": "name",
             "type": "string",
             "required": true,
@@ -196410,7 +190708,6 @@ func init() {
               [
                 "object",
                 {
-                  "immutable_backups_enabled": "bool",
                   "monthly_retention": "string",
                   "week_of_year": "number",
                   "weekly_retention": "string",
@@ -197408,6 +191705,12 @@ func init() {
             "force_new": false
           },
           {
+            "name": "breakthrough_mode_enabled",
+            "type": "bool",
+            "computed": true,
+            "force_new": false
+          },
+          {
             "name": "data_protection_advanced_ransomware",
             "type": [
               "list",
@@ -197479,10 +191782,16 @@ func init() {
             "force_new": false
           },
           {
-            "name": "mount_ip_addresses",
+            "name": "mount_target",
             "type": [
               "list",
-              "string"
+              [
+                "object",
+                {
+                  "ip_address": "string",
+                  "smb_server_fqdn": "string"
+                }
+              ]
             ],
             "computed": true,
             "force_new": false
@@ -198112,6 +192421,18 @@ func init() {
             "force_new": false
           },
           {
+            "name": "auxiliary_mode",
+            "type": "string",
+            "computed": true,
+            "force_new": false
+          },
+          {
+            "name": "auxiliary_sku",
+            "type": "string",
+            "computed": true,
+            "force_new": false
+          },
+          {
             "name": "dns_servers",
             "type": [
               "set",
@@ -198121,7 +192442,19 @@ func init() {
             "force_new": false
           },
           {
+            "name": "edge_zone",
+            "type": "string",
+            "computed": true,
+            "force_new": false
+          },
+          {
             "name": "internal_dns_name_label",
+            "type": "string",
+            "computed": true,
+            "force_new": false
+          },
+          {
+            "name": "internal_domain_name_suffix",
             "type": "string",
             "computed": true,
             "force_new": false
@@ -198859,7 +193192,6 @@ func init() {
               [
                 "object",
                 {
-                  "content": "string",
                   "content_hash": "string",
                   "virtual_path": "string"
                 }
@@ -198911,12 +193243,6 @@ func init() {
           {
             "name": "dataplane_api_endpoint",
             "type": "string",
-            "computed": true,
-            "force_new": false
-          },
-          {
-            "name": "diagnose_support_enabled",
-            "type": "bool",
             "computed": true,
             "force_new": false
           },
@@ -198987,27 +193313,6 @@ func init() {
           },
           {
             "name": "location",
-            "type": "string",
-            "computed": true,
-            "force_new": false
-          },
-          {
-            "name": "logging_storage_account",
-            "type": [
-              "list",
-              [
-                "object",
-                {
-                  "container_name": "string",
-                  "name": "string"
-                }
-              ]
-            ],
-            "computed": true,
-            "force_new": false
-          },
-          {
-            "name": "managed_resource_group",
             "type": "string",
             "computed": true,
             "force_new": false
@@ -200725,6 +195030,405 @@ func init() {
         ]
       }
     },
+    "azurerm_oracle_autonomous_database_cross_region_disaster_recovery": {
+      "block": {
+        "attributes": [
+          {
+            "name": "actual_used_data_storage_size_in_tb",
+            "type": "number",
+            "computed": true,
+            "force_new": false
+          },
+          {
+            "name": "allocated_storage_size_in_tb",
+            "type": "number",
+            "computed": true,
+            "force_new": false
+          },
+          {
+            "name": "auto_scaling_enabled",
+            "type": "bool",
+            "computed": true,
+            "force_new": false
+          },
+          {
+            "name": "auto_scaling_for_storage_enabled",
+            "type": "bool",
+            "computed": true,
+            "force_new": false
+          },
+          {
+            "name": "available_upgrade_versions",
+            "type": [
+              "list",
+              "string"
+            ],
+            "computed": true,
+            "force_new": false
+          },
+          {
+            "name": "backup_retention_period_in_days",
+            "type": "number",
+            "computed": true,
+            "force_new": false
+          },
+          {
+            "name": "character_set",
+            "type": "string",
+            "computed": true,
+            "force_new": false
+          },
+          {
+            "name": "compute_count",
+            "type": "number",
+            "computed": true,
+            "force_new": false
+          },
+          {
+            "name": "cpu_core_count",
+            "type": "number",
+            "computed": true,
+            "force_new": false
+          },
+          {
+            "name": "customer_contacts",
+            "type": [
+              "list",
+              "string"
+            ],
+            "computed": true,
+            "force_new": false
+          },
+          {
+            "name": "data_storage_size_in_gb",
+            "type": "number",
+            "computed": true,
+            "force_new": false
+          },
+          {
+            "name": "data_storage_size_in_tb",
+            "type": "number",
+            "computed": true,
+            "force_new": false
+          },
+          {
+            "name": "database_type",
+            "type": "string",
+            "computed": true,
+            "force_new": false
+          },
+          {
+            "name": "database_version",
+            "type": "string",
+            "computed": true,
+            "force_new": false
+          },
+          {
+            "name": "database_workload",
+            "type": "string",
+            "computed": true,
+            "force_new": false
+          },
+          {
+            "name": "display_name",
+            "type": "string",
+            "computed": true,
+            "force_new": false
+          },
+          {
+            "name": "failed_data_recovery_in_seconds",
+            "type": "number",
+            "computed": true,
+            "force_new": false
+          },
+          {
+            "name": "in_memory_area_in_gb",
+            "type": "number",
+            "computed": true,
+            "force_new": false
+          },
+          {
+            "name": "license_model",
+            "type": "string",
+            "computed": true,
+            "force_new": false
+          },
+          {
+            "name": "lifecycle_details",
+            "type": "string",
+            "computed": true,
+            "force_new": false
+          },
+          {
+            "name": "local_adg_auto_failover_maximum_data_loss_limit_in_seconds",
+            "type": "number",
+            "computed": true,
+            "force_new": false
+          },
+          {
+            "name": "local_data_guard_enabled",
+            "type": "bool",
+            "computed": true,
+            "force_new": false
+          },
+          {
+            "name": "location",
+            "type": "string",
+            "computed": true,
+            "force_new": false
+          },
+          {
+            "name": "memory_per_oracle_compute_unit_in_gb",
+            "type": "number",
+            "computed": true,
+            "force_new": false
+          },
+          {
+            "name": "mtls_connection_required",
+            "type": "bool",
+            "computed": true,
+            "force_new": false
+          },
+          {
+            "name": "name",
+            "type": "string",
+            "required": true,
+            "force_new": false
+          },
+          {
+            "name": "national_character_set",
+            "type": "string",
+            "computed": true,
+            "force_new": false
+          },
+          {
+            "name": "next_long_term_backup_timestamp_in_utc",
+            "type": "string",
+            "computed": true,
+            "force_new": false
+          },
+          {
+            "name": "oci_url",
+            "type": "string",
+            "computed": true,
+            "force_new": false
+          },
+          {
+            "name": "ocid",
+            "type": "string",
+            "computed": true,
+            "force_new": false
+          },
+          {
+            "name": "peer_database_ids",
+            "type": [
+              "list",
+              "string"
+            ],
+            "computed": true,
+            "force_new": false
+          },
+          {
+            "name": "preview",
+            "type": "bool",
+            "computed": true,
+            "force_new": false
+          },
+          {
+            "name": "preview_version_with_service_terms_accepted",
+            "type": "bool",
+            "computed": true,
+            "force_new": false
+          },
+          {
+            "name": "private_endpoint_ip",
+            "type": "string",
+            "computed": true,
+            "force_new": false
+          },
+          {
+            "name": "private_endpoint_label",
+            "type": "string",
+            "computed": true,
+            "force_new": false
+          },
+          {
+            "name": "private_endpoint_url",
+            "type": "string",
+            "computed": true,
+            "force_new": false
+          },
+          {
+            "name": "provisionable_cpus",
+            "type": [
+              "list",
+              "number"
+            ],
+            "computed": true,
+            "force_new": false
+          },
+          {
+            "name": "remote_data_guard_enabled",
+            "type": "bool",
+            "computed": true,
+            "force_new": false
+          },
+          {
+            "name": "remote_disaster_recovery_type",
+            "type": "string",
+            "computed": true,
+            "force_new": false
+          },
+          {
+            "name": "replicate_automatic_backups_enabled",
+            "type": "bool",
+            "computed": true,
+            "force_new": false
+          },
+          {
+            "name": "resource_group_name",
+            "type": "string",
+            "required": true,
+            "force_new": false
+          },
+          {
+            "name": "service_console_url",
+            "type": "string",
+            "computed": true,
+            "force_new": false
+          },
+          {
+            "name": "source_autonomous_database_id",
+            "type": "string",
+            "computed": true,
+            "force_new": false
+          },
+          {
+            "name": "source_location",
+            "type": "string",
+            "computed": true,
+            "force_new": false
+          },
+          {
+            "name": "source_ocid",
+            "type": "string",
+            "computed": true,
+            "force_new": false
+          },
+          {
+            "name": "source_type",
+            "type": "string",
+            "computed": true,
+            "force_new": false
+          },
+          {
+            "name": "sql_web_developer_url",
+            "type": "string",
+            "computed": true,
+            "force_new": false
+          },
+          {
+            "name": "subnet_id",
+            "type": "string",
+            "computed": true,
+            "force_new": false
+          },
+          {
+            "name": "tags",
+            "type": [
+              "map",
+              "string"
+            ],
+            "computed": true,
+            "force_new": false
+          },
+          {
+            "name": "time_created_in_utc",
+            "type": "string",
+            "computed": true,
+            "force_new": false
+          },
+          {
+            "name": "time_data_guard_role_changed_in_utc",
+            "type": "string",
+            "computed": true,
+            "force_new": false
+          },
+          {
+            "name": "time_deletion_of_free_autonomous_database_in_utc",
+            "type": "string",
+            "computed": true,
+            "force_new": false
+          },
+          {
+            "name": "time_local_data_guard_enabled_in_utc",
+            "type": "string",
+            "computed": true,
+            "force_new": false
+          },
+          {
+            "name": "time_maintenance_begin_in_utc",
+            "type": "string",
+            "computed": true,
+            "force_new": false
+          },
+          {
+            "name": "time_maintenance_end_in_utc",
+            "type": "string",
+            "computed": true,
+            "force_new": false
+          },
+          {
+            "name": "time_of_last_failover_in_utc",
+            "type": "string",
+            "computed": true,
+            "force_new": false
+          },
+          {
+            "name": "time_of_last_refresh_in_utc",
+            "type": "string",
+            "computed": true,
+            "force_new": false
+          },
+          {
+            "name": "time_of_last_refresh_point_in_utc",
+            "type": "string",
+            "computed": true,
+            "force_new": false
+          },
+          {
+            "name": "time_of_last_switchover_in_utc",
+            "type": "string",
+            "computed": true,
+            "force_new": false
+          },
+          {
+            "name": "time_reclamation_of_free_autonomous_database_in_utc",
+            "type": "string",
+            "computed": true,
+            "force_new": false
+          },
+          {
+            "name": "used_data_storage_size_in_gb",
+            "type": "number",
+            "computed": true,
+            "force_new": false
+          },
+          {
+            "name": "used_data_storage_size_in_tb",
+            "type": "number",
+            "computed": true,
+            "force_new": false
+          },
+          {
+            "name": "virtual_network_id",
+            "type": "string",
+            "computed": true,
+            "force_new": false
+          }
+        ]
+      }
+    },
     "azurerm_oracle_cloud_vm_cluster": {
       "block": {
         "attributes": [
@@ -202065,6 +196769,51 @@ func init() {
         ]
       }
     },
+    "azurerm_playwright_workspace": {
+      "block": {
+        "attributes": [
+          {
+            "name": "dataplane_uri",
+            "type": "string",
+            "computed": true,
+            "force_new": false
+          },
+          {
+            "name": "location",
+            "type": "string",
+            "computed": true,
+            "force_new": false
+          },
+          {
+            "name": "name",
+            "type": "string",
+            "required": true,
+            "force_new": false
+          },
+          {
+            "name": "resource_group_name",
+            "type": "string",
+            "required": true,
+            "force_new": false
+          },
+          {
+            "name": "tags",
+            "type": [
+              "map",
+              "string"
+            ],
+            "computed": true,
+            "force_new": false
+          },
+          {
+            "name": "uuid",
+            "type": "string",
+            "computed": true,
+            "force_new": false
+          }
+        ]
+      }
+    },
     "azurerm_policy_assignment": {
       "block": {
         "attributes": [
@@ -202660,79 +197409,6 @@ func init() {
           },
           {
             "name": "zone",
-            "type": "string",
-            "computed": true,
-            "force_new": false
-          }
-        ]
-      }
-    },
-    "azurerm_postgresql_server": {
-      "block": {
-        "attributes": [
-          {
-            "name": "administrator_login",
-            "type": "string",
-            "computed": true,
-            "force_new": false
-          },
-          {
-            "name": "fqdn",
-            "type": "string",
-            "computed": true,
-            "force_new": false
-          },
-          {
-            "name": "identity",
-            "type": [
-              "list",
-              [
-                "object",
-                {
-                  "principal_id": "string",
-                  "tenant_id": "string",
-                  "type": "string"
-                }
-              ]
-            ],
-            "computed": true,
-            "force_new": false
-          },
-          {
-            "name": "location",
-            "type": "string",
-            "computed": true,
-            "force_new": false
-          },
-          {
-            "name": "name",
-            "type": "string",
-            "required": true,
-            "force_new": false
-          },
-          {
-            "name": "resource_group_name",
-            "type": "string",
-            "required": true,
-            "force_new": false
-          },
-          {
-            "name": "sku_name",
-            "type": "string",
-            "computed": true,
-            "force_new": false
-          },
-          {
-            "name": "tags",
-            "type": [
-              "map",
-              "string"
-            ],
-            "computed": true,
-            "force_new": false
-          },
-          {
-            "name": "version",
             "type": "string",
             "computed": true,
             "force_new": false
@@ -203662,8 +198338,17 @@ func init() {
             "force_new": false
           },
           {
-            "name": "enable_proxy_protocol",
-            "type": "bool",
+            "name": "destination_ip_address",
+            "type": "string",
+            "computed": true,
+            "force_new": false
+          },
+          {
+            "name": "fqdns",
+            "type": [
+              "list",
+              "string"
+            ],
             "computed": true,
             "force_new": false
           },
@@ -203850,6 +198535,18 @@ func init() {
             "force_new": false
           },
           {
+            "name": "domain_name_label_scope",
+            "type": "string",
+            "computed": true,
+            "force_new": false
+          },
+          {
+            "name": "edge_zone",
+            "type": "string",
+            "computed": true,
+            "force_new": false
+          },
+          {
             "name": "fqdn",
             "type": "string",
             "computed": true,
@@ -203895,6 +198592,12 @@ func init() {
             "force_new": false
           },
           {
+            "name": "public_ip_prefix_id",
+            "type": "string",
+            "computed": true,
+            "force_new": false
+          },
+          {
             "name": "resource_group_name",
             "type": "string",
             "required": true,
@@ -203908,6 +198611,12 @@ func init() {
           },
           {
             "name": "sku",
+            "type": "string",
+            "computed": true,
+            "force_new": false
+          },
+          {
+            "name": "sku_tier",
             "type": "string",
             "computed": true,
             "force_new": false
@@ -203937,7 +198646,19 @@ func init() {
       "block": {
         "attributes": [
           {
+            "name": "custom_ip_prefix_id",
+            "type": "string",
+            "computed": true,
+            "force_new": false
+          },
+          {
             "name": "ip_prefix",
+            "type": "string",
+            "computed": true,
+            "force_new": false
+          },
+          {
+            "name": "ip_version",
             "type": "string",
             "computed": true,
             "force_new": false
@@ -204339,53 +199060,6 @@ func init() {
         ]
       }
     },
-    "azurerm_redis_enterprise_database": {
-      "block": {
-        "attributes": [
-          {
-            "name": "cluster_id",
-            "type": "string",
-            "required": true,
-            "force_new": false
-          },
-          {
-            "name": "linked_database_group_nickname",
-            "type": "string",
-            "computed": true,
-            "force_new": false
-          },
-          {
-            "name": "linked_database_id",
-            "type": [
-              "list",
-              "string"
-            ],
-            "computed": true,
-            "force_new": false
-          },
-          {
-            "name": "name",
-            "type": "string",
-            "required": true,
-            "force_new": false
-          },
-          {
-            "name": "primary_access_key",
-            "type": "string",
-            "computed": true,
-            "sensitive": true,
-            "force_new": false
-          },
-          {
-            "name": "secondary_access_key",
-            "type": "string",
-            "computed": true,
-            "sensitive": true,
-            "force_new": false
-          }
-        ]
-      }
-    },
     "azurerm_resource_group": {
       "block": {
         "attributes": [
@@ -204625,6 +199299,12 @@ func init() {
               "name",
               "role_definition_id"
             ]
+          },
+          {
+            "name": "role_definition_resource_id",
+            "type": "string",
+            "computed": true,
+            "force_new": false
           },
           {
             "name": "scope",
@@ -205475,6 +200155,12 @@ func init() {
             "force_new": false
           },
           {
+            "name": "premium_plan_auto_scale_enabled",
+            "type": "bool",
+            "computed": true,
+            "force_new": false
+          },
+          {
             "name": "reserved",
             "type": "bool",
             "computed": true,
@@ -205613,24 +200299,8 @@ func init() {
           {
             "name": "namespace_id",
             "type": "string",
-            "optional": true,
-            "force_new": false,
-            "at_least_one_of": [
-              "namespace_id",
-              "resource_group_name",
-              "namespace_name"
-            ]
-          },
-          {
-            "name": "namespace_name",
-            "type": "string",
-            "optional": true,
-            "force_new": false,
-            "at_least_one_of": [
-              "namespace_id",
-              "resource_group_name",
-              "namespace_name"
-            ]
+            "required": true,
+            "force_new": false
           },
           {
             "name": "primary_connection_string",
@@ -205652,17 +200322,6 @@ func init() {
             "computed": true,
             "sensitive": true,
             "force_new": false
-          },
-          {
-            "name": "resource_group_name",
-            "type": "string",
-            "optional": true,
-            "force_new": false,
-            "at_least_one_of": [
-              "namespace_id",
-              "resource_group_name",
-              "namespace_name"
-            ]
           },
           {
             "name": "secondary_connection_string",
@@ -205720,26 +200379,8 @@ func init() {
           {
             "name": "namespace_id",
             "type": "string",
-            "optional": true,
-            "computed": true,
-            "force_new": false,
-            "at_least_one_of": [
-              "resource_group_name",
-              "namespace_name",
-              "namespace_id"
-            ]
-          },
-          {
-            "name": "namespace_name",
-            "type": "string",
-            "optional": true,
-            "computed": true,
-            "force_new": false,
-            "at_least_one_of": [
-              "resource_group_name",
-              "namespace_name",
-              "namespace_id"
-            ]
+            "required": true,
+            "force_new": false
           },
           {
             "name": "partner_namespace_id",
@@ -205753,18 +200394,6 @@ func init() {
             "computed": true,
             "sensitive": true,
             "force_new": false
-          },
-          {
-            "name": "resource_group_name",
-            "type": "string",
-            "optional": true,
-            "computed": true,
-            "force_new": false,
-            "at_least_one_of": [
-              "resource_group_name",
-              "namespace_name",
-              "namespace_id"
-            ]
           },
           {
             "name": "secondary_connection_string_alias",
@@ -205810,24 +200439,6 @@ func init() {
             "force_new": false
           },
           {
-            "name": "enable_batched_operations",
-            "type": "bool",
-            "computed": true,
-            "force_new": false
-          },
-          {
-            "name": "enable_express",
-            "type": "bool",
-            "computed": true,
-            "force_new": false
-          },
-          {
-            "name": "enable_partitioning",
-            "type": "bool",
-            "computed": true,
-            "force_new": false
-          },
-          {
             "name": "express_enabled",
             "type": "bool",
             "computed": true,
@@ -205864,6 +200475,12 @@ func init() {
             "force_new": false
           },
           {
+            "name": "maximum_message_size_in_kb",
+            "type": "number",
+            "computed": true,
+            "force_new": false
+          },
+          {
             "name": "name",
             "type": "string",
             "required": true,
@@ -205872,24 +200489,8 @@ func init() {
           {
             "name": "namespace_id",
             "type": "string",
-            "optional": true,
-            "force_new": false,
-            "at_least_one_of": [
-              "namespace_id",
-              "namespace_name",
-              "resource_group_name"
-            ]
-          },
-          {
-            "name": "namespace_name",
-            "type": "string",
-            "optional": true,
-            "force_new": false,
-            "at_least_one_of": [
-              "namespace_id",
-              "namespace_name",
-              "resource_group_name"
-            ]
+            "required": true,
+            "force_new": false
           },
           {
             "name": "partitioning_enabled",
@@ -205908,17 +200509,6 @@ func init() {
             "type": "bool",
             "computed": true,
             "force_new": false
-          },
-          {
-            "name": "resource_group_name",
-            "type": "string",
-            "optional": true,
-            "force_new": false,
-            "at_least_one_of": [
-              "namespace_id",
-              "namespace_name",
-              "resource_group_name"
-            ]
           },
           {
             "name": "status",
@@ -206083,12 +200673,6 @@ func init() {
             "force_new": false
           },
           {
-            "name": "enable_batched_operations",
-            "type": "bool",
-            "computed": true,
-            "force_new": false
-          },
-          {
             "name": "forward_dead_lettered_messages_to",
             "type": "string",
             "computed": true,
@@ -206119,58 +200703,16 @@ func init() {
             "force_new": false
           },
           {
-            "name": "namespace_name",
-            "type": "string",
-            "optional": true,
-            "force_new": false,
-            "at_least_one_of": [
-              "topic_id",
-              "topic_name",
-              "resource_group_name",
-              "namespace_name"
-            ]
-          },
-          {
             "name": "requires_session",
             "type": "bool",
             "computed": true,
             "force_new": false
           },
           {
-            "name": "resource_group_name",
-            "type": "string",
-            "optional": true,
-            "force_new": false,
-            "at_least_one_of": [
-              "topic_id",
-              "topic_name",
-              "resource_group_name",
-              "namespace_name"
-            ]
-          },
-          {
             "name": "topic_id",
             "type": "string",
-            "optional": true,
-            "force_new": false,
-            "at_least_one_of": [
-              "topic_id",
-              "topic_name",
-              "resource_group_name",
-              "namespace_name"
-            ]
-          },
-          {
-            "name": "topic_name",
-            "type": "string",
-            "optional": true,
-            "force_new": false,
-            "at_least_one_of": [
-              "topic_id",
-              "topic_name",
-              "resource_group_name",
-              "namespace_name"
-            ]
+            "required": true,
+            "force_new": false
           }
         ]
       }
@@ -206203,24 +200745,6 @@ func init() {
             "force_new": false
           },
           {
-            "name": "enable_batched_operations",
-            "type": "bool",
-            "computed": true,
-            "force_new": false
-          },
-          {
-            "name": "enable_express",
-            "type": "bool",
-            "computed": true,
-            "force_new": false
-          },
-          {
-            "name": "enable_partitioning",
-            "type": "bool",
-            "computed": true,
-            "force_new": false
-          },
-          {
             "name": "express_enabled",
             "type": "bool",
             "computed": true,
@@ -206228,6 +200752,12 @@ func init() {
           },
           {
             "name": "max_size_in_megabytes",
+            "type": "number",
+            "computed": true,
+            "force_new": false
+          },
+          {
+            "name": "maximum_message_size_in_kb",
             "type": "number",
             "computed": true,
             "force_new": false
@@ -206241,24 +200771,8 @@ func init() {
           {
             "name": "namespace_id",
             "type": "string",
-            "optional": true,
-            "force_new": false,
-            "at_least_one_of": [
-              "namespace_id",
-              "resource_group_name",
-              "namespace_name"
-            ]
-          },
-          {
-            "name": "namespace_name",
-            "type": "string",
-            "optional": true,
-            "force_new": false,
-            "at_least_one_of": [
-              "namespace_id",
-              "resource_group_name",
-              "namespace_name"
-            ]
+            "required": true,
+            "force_new": false
           },
           {
             "name": "partitioning_enabled",
@@ -206271,17 +200785,6 @@ func init() {
             "type": "bool",
             "computed": true,
             "force_new": false
-          },
-          {
-            "name": "resource_group_name",
-            "type": "string",
-            "optional": true,
-            "force_new": false,
-            "at_least_one_of": [
-              "namespace_id",
-              "resource_group_name",
-              "namespace_name"
-            ]
           },
           {
             "name": "status",
@@ -206807,14 +201310,80 @@ func init() {
             "force_new": false
           },
           {
+            "name": "connectivity_logs_enabled",
+            "type": "bool",
+            "computed": true,
+            "force_new": false
+          },
+          {
+            "name": "cors",
+            "type": [
+              "list",
+              [
+                "object",
+                {
+                  "allowed_origins": [
+                    "set",
+                    "string"
+                  ]
+                }
+              ]
+            ],
+            "computed": true,
+            "force_new": false
+          },
+          {
             "name": "hostname",
             "type": "string",
             "computed": true,
             "force_new": false
           },
           {
+            "name": "http_request_logs_enabled",
+            "type": "bool",
+            "computed": true,
+            "force_new": false
+          },
+          {
+            "name": "identity",
+            "type": [
+              "list",
+              [
+                "object",
+                {
+                  "identity_ids": [
+                    "list",
+                    "string"
+                  ],
+                  "principal_id": "string",
+                  "tenant_id": "string",
+                  "type": "string"
+                }
+              ]
+            ],
+            "computed": true,
+            "force_new": false
+          },
+          {
             "name": "ip_address",
             "type": "string",
+            "computed": true,
+            "force_new": false
+          },
+          {
+            "name": "live_trace",
+            "type": [
+              "list",
+              [
+                "object",
+                {
+                  "connectivity_logs_enabled": "bool",
+                  "enabled": "bool",
+                  "http_request_logs_enabled": "bool",
+                  "messaging_logs_enabled": "bool"
+                }
+              ]
+            ],
             "computed": true,
             "force_new": false
           },
@@ -206827,6 +201396,12 @@ func init() {
           {
             "name": "location",
             "type": "string",
+            "computed": true,
+            "force_new": false
+          },
+          {
+            "name": "messaging_logs_enabled",
+            "type": "bool",
             "computed": true,
             "force_new": false
           },
@@ -206895,6 +201470,27 @@ func init() {
             "force_new": false
           },
           {
+            "name": "service_mode",
+            "type": "string",
+            "computed": true,
+            "force_new": false
+          },
+          {
+            "name": "sku",
+            "type": [
+              "list",
+              [
+                "object",
+                {
+                  "capacity": "number",
+                  "name": "string"
+                }
+              ]
+            ],
+            "computed": true,
+            "force_new": false
+          },
+          {
             "name": "tags",
             "type": [
               "map",
@@ -206906,6 +201502,33 @@ func init() {
           {
             "name": "tls_client_cert_enabled",
             "type": "bool",
+            "computed": true,
+            "force_new": false
+          },
+          {
+            "name": "upstream_endpoint",
+            "type": [
+              "set",
+              [
+                "object",
+                {
+                  "category_pattern": [
+                    "list",
+                    "string"
+                  ],
+                  "event_pattern": [
+                    "list",
+                    "string"
+                  ],
+                  "hub_pattern": [
+                    "list",
+                    "string"
+                  ],
+                  "url_template": "string",
+                  "user_assigned_identity_id": "string"
+                }
+              ]
+            ],
             "computed": true,
             "force_new": false
           }
@@ -208151,6 +202774,12 @@ func init() {
             "force_new": false
           },
           {
+            "name": "public_network_access",
+            "type": "string",
+            "computed": true,
+            "force_new": false
+          },
+          {
             "name": "queue_encryption_key_type",
             "type": "string",
             "computed": true,
@@ -208776,11 +203405,41 @@ func init() {
         ]
       }
     },
+    "azurerm_storage_account_static_website": {
+      "block": {
+        "attributes": [
+          {
+            "name": "error_404_document",
+            "type": "string",
+            "computed": true,
+            "force_new": false
+          },
+          {
+            "name": "index_document",
+            "type": "string",
+            "computed": true,
+            "force_new": false
+          },
+          {
+            "name": "storage_account_id",
+            "type": "string",
+            "required": true,
+            "force_new": false
+          }
+        ]
+      }
+    },
     "azurerm_storage_blob": {
       "block": {
         "attributes": [
           {
             "name": "access_tier",
+            "type": "string",
+            "computed": true,
+            "force_new": false
+          },
+          {
+            "name": "cache_control",
             "type": "string",
             "computed": true,
             "force_new": false
@@ -208820,35 +203479,16 @@ func init() {
             "force_new": false
           },
           {
-            "name": "storage_account_name",
+            "name": "source_uri",
             "type": "string",
-            "optional": true,
             "computed": true,
-            "force_new": false,
-            "conflicts_with": [
-              "storage_container_id"
-            ]
+            "force_new": false
           },
           {
             "name": "storage_container_id",
             "type": "string",
-            "optional": true,
-            "computed": true,
-            "force_new": false,
-            "conflicts_with": [
-              "storage_account_name",
-              "storage_container_name"
-            ]
-          },
-          {
-            "name": "storage_container_name",
-            "type": "string",
-            "optional": true,
-            "computed": true,
-            "force_new": false,
-            "conflicts_with": [
-              "storage_container_id"
-            ]
+            "required": true,
+            "force_new": false
           },
           {
             "name": "type",
@@ -208915,30 +203555,10 @@ func init() {
             "force_new": false
           },
           {
-            "name": "resource_manager_id",
-            "type": "string",
-            "computed": true,
-            "force_new": false
-          },
-          {
             "name": "storage_account_id",
             "type": "string",
-            "optional": true,
-            "force_new": false,
-            "exactly_one_of": [
-              "storage_account_name",
-              "storage_account_id"
-            ]
-          },
-          {
-            "name": "storage_account_name",
-            "type": "string",
-            "optional": true,
-            "force_new": false,
-            "exactly_one_of": [
-              "storage_account_name",
-              "storage_account_id"
-            ]
+            "required": true,
+            "force_new": false
           },
           {
             "name": "url",
@@ -209143,30 +203763,10 @@ func init() {
             "force_new": false
           },
           {
-            "name": "resource_manager_id",
-            "type": "string",
-            "computed": true,
-            "force_new": false
-          },
-          {
             "name": "storage_account_id",
             "type": "string",
-            "optional": true,
-            "force_new": false,
-            "exactly_one_of": [
-              "storage_account_id",
-              "storage_account_name"
-            ]
-          },
-          {
-            "name": "storage_account_name",
-            "type": "string",
-            "optional": true,
-            "force_new": false,
-            "exactly_one_of": [
-              "storage_account_id",
-              "storage_account_name"
-            ]
+            "required": true,
+            "force_new": false
           },
           {
             "name": "url",
@@ -209209,30 +203809,10 @@ func init() {
             "force_new": false
           },
           {
-            "name": "resource_manager_id",
-            "type": "string",
-            "computed": true,
-            "force_new": false
-          },
-          {
             "name": "storage_account_id",
             "type": "string",
-            "optional": true,
-            "force_new": false,
-            "exactly_one_of": [
-              "storage_account_name",
-              "storage_account_id"
-            ]
-          },
-          {
-            "name": "storage_account_name",
-            "type": "string",
-            "optional": true,
-            "force_new": false,
-            "exactly_one_of": [
-              "storage_account_name",
-              "storage_account_id"
-            ]
+            "required": true,
+            "force_new": false
           }
         ],
         "block_types": [
@@ -209379,22 +203959,8 @@ func init() {
           {
             "name": "storage_account_id",
             "type": "string",
-            "optional": true,
-            "computed": true,
-            "force_new": false,
-            "conflicts_with": [
-              "storage_account_name"
-            ]
-          },
-          {
-            "name": "storage_account_name",
-            "type": "string",
-            "optional": true,
-            "computed": true,
-            "force_new": false,
-            "conflicts_with": [
-              "storage_account_id"
-            ]
+            "required": true,
+            "force_new": false
           }
         ]
       }
@@ -209661,10 +204227,16 @@ func init() {
             "force_new": false
           },
           {
-            "name": "service_endpoints",
+            "name": "service_endpoint",
             "type": [
               "list",
-              "string"
+              [
+                "object",
+                {
+                  "network_identifier": "string",
+                  "service": "string"
+                }
+              ]
             ],
             "computed": true,
             "force_new": false
@@ -209983,6 +204555,12 @@ func init() {
           {
             "name": "fqdn",
             "type": "string",
+            "computed": true,
+            "force_new": false
+          },
+          {
+            "name": "maximum_return",
+            "type": "number",
             "computed": true,
             "force_new": false
           },
@@ -210764,14 +205342,13 @@ func init() {
               [
                 "object",
                 {
+                  "accelerated_networking_enabled": "bool",
                   "auxiliary_mode": "string",
                   "auxiliary_sku": "string",
                   "dns_servers": [
                     "list",
                     "string"
                   ],
-                  "enable_accelerated_networking": "bool",
-                  "enable_ip_forwarding": "bool",
                   "ip_configuration": [
                     "list",
                     [
@@ -210823,6 +205400,7 @@ func init() {
                       }
                     ]
                   ],
+                  "ip_forwarding_enabled": "bool",
                   "name": "string",
                   "network_security_group_id": "string",
                   "primary": "bool"
@@ -210980,12 +205558,6 @@ func init() {
             "force_new": false
           },
           {
-            "name": "enable_bgp",
-            "type": "bool",
-            "computed": true,
-            "force_new": false
-          },
-          {
             "name": "generation",
             "type": "string",
             "computed": true,
@@ -211120,6 +205692,12 @@ func init() {
             "force_new": false
           },
           {
+            "name": "bgp_enabled",
+            "type": "bool",
+            "computed": true,
+            "force_new": false
+          },
+          {
             "name": "connection_protocol",
             "type": "string",
             "computed": true,
@@ -211134,12 +205712,6 @@ func init() {
           {
             "name": "egress_bytes_transferred",
             "type": "number",
-            "computed": true,
-            "force_new": false
-          },
-          {
-            "name": "enable_bgp",
-            "type": "bool",
             "computed": true,
             "force_new": false
           },
@@ -211901,6 +206473,43 @@ func init() {
           {
             "name": "hostname",
             "type": "string",
+            "computed": true,
+            "force_new": false
+          },
+          {
+            "name": "identity",
+            "type": [
+              "list",
+              [
+                "object",
+                {
+                  "identity_ids": [
+                    "list",
+                    "string"
+                  ],
+                  "principal_id": "string",
+                  "tenant_id": "string",
+                  "type": "string"
+                }
+              ]
+            ],
+            "computed": true,
+            "force_new": false
+          },
+          {
+            "name": "live_trace",
+            "type": [
+              "list",
+              [
+                "object",
+                {
+                  "connectivity_logs_enabled": "bool",
+                  "enabled": "bool",
+                  "http_request_logs_enabled": "bool",
+                  "messaging_logs_enabled": "bool"
+                }
+              ]
+            ],
             "computed": true,
             "force_new": false
           },
@@ -213794,5 +208403,5 @@ func init() {
         fmt.Fprintf(os.Stderr, "unmarshalling the provider schema (azurerm): %s", err)
 		os.Exit(1)
 	}
-    ProviderSchemaInfo.Version = "4.80.0"
+    ProviderSchemaInfo.Version = "5.11.0"
 }
